@@ -1,8 +1,16 @@
 {
-  "updatedAt": "2026-12-20T18:55:00Z",
+  "updatedAt": "2026-12-20T22:34:24.068Z",
   "generalNotebookUrl": "",
   "notebookLinks": {
-    "atrfb": {},
+    "atrfb": {
+      "at1": [
+        {
+          "title": "Caderno Completo",
+          "url": "https://notebooklm.google.com/notebook/46c22fb6-cbfd-47c6-8a6d-96d98e510c5a",
+          "level": "all"
+        }
+      ]
+    },
     "afrfb": {}
   },
   "revokedEmails": []
