@@ -1,0 +1,2809 @@
+<!DOCTYPE html>
+<html lang="pt-BR" class="dark"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Portal RFB — Dashboard de Estudos, Acesso &amp; NotebookLM</title>
+  <!-- Tailwind CSS via CDN -->
+  <link rel="stylesheet" crossorigin="anonymous" href="https://gc.kis.v2.scr.kaspersky-labs.com/E3E8934C-235A-4B0E-825A-35A08381A191/abn/main.css?attr=aHR0cHM6Ly9yYWluYm93LWN1Y3VydWNoby0yMmI0Y2MubmV0bGlmeS5hcHAv"><script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
+  <!-- QR Code SVG generator -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcode-generator/1.4.4/qrcode.min.js" crossorigin="anonymous"></script>
+
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    body {
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+    }
+
+    ::-webkit-scrollbar { width: 7px; height: 7px; }
+    ::-webkit-scrollbar-track { background: transparent; }
+    ::-webkit-scrollbar-thumb { background: rgba(148, 163, 184, 0.35); border-radius: 9999px; }
+    ::-webkit-scrollbar-thumb:hover { background: rgba(148, 163, 184, 0.55); }
+
+    input[type="number"]::-webkit-inner-spin-button,
+    input[type="number"]::-webkit-outer-spin-button { -webkit-appearance: none; margin: 0; }
+    input[type="number"] { -moz-appearance: textfield; }
+
+    .toast-anim {
+      animation: toastSlide 0.25s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+    @keyframes toastSlide {
+      from { opacity: 0; transform: translateY(14px) scale(0.97); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+  </style>
+</head>
+<body class="bg-slate-50 dark:bg-slate-950 text-slate-900 dark:text-slate-100 antialiased min-h-screen transition-colors duration-200">
+
+  <!-- =================================================================== -->
+  <!-- PORTÃO DE ACESSO (GATEKEEPER) PARA TERCEIROS                        -->
+  <!-- =================================================================== -->
+  <div id="access-gate-overlay" class="fixed inset-0 z-50 bg-slate-950/90 backdrop-blur-md flex items-center justify-center p-4 overflow-y-auto hidden">
+    <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-3xl w-full max-w-md p-6 sm:p-7 shadow-2xl space-y-5 my-auto">
+      <div class="flex items-center gap-3">
+        <div class="w-11 h-11 rounded-2xl bg-gradient-to-br from-sky-500 to-indigo-600 flex items-center justify-center text-white font-extrabold shadow-lg shadow-sky-500/25 shrink-0">
+          RFB
+        </div>
+        <div>
+          <span class="inline-flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wider text-sky-600 dark:text-sky-400">
+            Ambiente Privado de Estudos
+          </span>
+          <h1 class="text-lg font-extrabold text-slate-900 dark:text-white leading-tight">Acesso Autorizado por E-mail</h1>
+        </div>
+      </div>
+
+      <p class="text-xs text-slate-600 dark:text-slate-400 leading-relaxed">
+        Este portal reúne provas oficiais FGV, simulado 4h30, plano incremental e cadernos do <strong>NotebookLM</strong>. Solicite liberação ao administrador ou informe seu convite.
+      </p>
+
+      <!-- Abas do Portão -->
+      <div class="grid grid-cols-2 gap-1 p-1 rounded-xl bg-slate-100 dark:bg-slate-950 border border-slate-200 dark:border-slate-800">
+        <button id="gate-tab-request" type="button" onclick="switchGateTab('request')" class="py-2 rounded-lg text-xs font-bold cursor-pointer bg-white dark:bg-slate-800 text-sky-600 dark:text-sky-300 shadow-sm">
+          Solicitar Acesso
+        </button>
+        <button id="gate-tab-code" type="button" onclick="switchGateTab('code')" class="py-2 rounded-lg text-xs font-semibold cursor-pointer text-slate-500 dark:text-slate-400">
+          Já tenho Código
+        </button>
+      </div>
+
+      <!-- Painel 1: Solicitar Acesso -->
+      <div id="gate-panel-request" class="space-y-3">
+        <div>
+          <label for="req-name" class="block text-xs font-bold text-slate-600 dark:text-slate-300 mb-1">Seu Nome</label>
+          <input id="req-name" type="text" placeholder="Ex.: Maria Silva" class="w-full bg-slate-50 dark:bg-slate-950 border border-slate-300 dark:border-slate-700 focus:border-sky-500 rounded-xl px-3.5 py-2.5 text-xs text-slate-900 dark:text-white focus:outline-none">
+        </div>
+        <div>
+          <label for="req-email" class="block text-xs font-bold text-slate-600 dark:text-slate-300 mb-1">Seu E-mail (preferencialmente Gmail p/ NotebookLM)</label>
+          <input id="req-email" type="email" placeholder="seu.email@gmail.com" class="w-full bg-slate-50 dark:bg-slate-950 border border-slate-300 dark:border-slate-700 focus:border-sky-500 rounded-xl px-3.5 py-2.5 text-xs text-slate-900 dark:text-white focus:outline-none">
+        </div>
+        <div>
+          <label for="req-role" class="block text-xs font-bold text-slate-600 dark:text-slate-300 mb-1">Cargo de Interesse</label>
+          <select id="req-role" class="w-full bg-slate-50 dark:bg-slate-950 border border-slate-300 dark:border-slate-700 focus:border-sky-500 rounded-xl px-3.5 py-2.5 text-xs text-slate-900 dark:text-white focus:outline-none">
+            <option value="Analista-Tributário (ATRFB)">Analista-Tributário (ATRFB)</option>
+            <option value="Auditor-Fiscal (AFRFB)">Auditor-Fiscal (AFRFB)</option>
+            <option value="Ambos (ATRFB e AFRFB)">Ambos (ATRFB e AFRFB)</option>
+          </select>
+        </div>
+        <div class="pt-1 flex flex-col gap-2">
+          <div class="grid grid-cols-2 gap-2">
+            <button type="button" onclick="sendAccessRequestVia('gmail')" class="py-2.5 px-3 rounded-xl bg-sky-600 hover:bg-sky-500 text-white text-xs font-bold transition-colors cursor-pointer">
+              📧 Gmail Web ↗
+            </button>
+            <button type="button" onclick="sendAccessRequestVia('outlook')" class="py-2.5 px-3 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white text-xs font-bold transition-colors cursor-pointer">
+              📨 Outlook Web ↗
+            </button>
+          </div>
+          <div class="grid grid-cols-2 gap-2">
+            <button type="button" onclick="sendAccessRequestEmail()" class="py-2 px-3 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 text-xs font-semibold transition-colors cursor-pointer">
+              ✉️ App de E-mail
+            </button>
+            <button type="button" onclick="copyAccessRequestMessage()" class="py-2 px-3 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 text-xs font-semibold transition-colors cursor-pointer">
+              📋 Copiar Pedido
+            </button>
+          </div>
+        </div>
+        <p id="gate-admin-contact-hint" class="text-[11px] text-slate-500 dark:text-slate-400 text-center"></p>
+      </div>
+
+      <!-- Painel 2: Já tenho Código -->
+      <div id="gate-panel-code" class="space-y-3 hidden">
+        <div>
+          <label for="login-email" class="block text-xs font-bold text-slate-600 dark:text-slate-300 mb-1">E-mail Autorizado (ou do Admin)</label>
+          <input id="login-email" type="email" placeholder="seu.email@gmail.com" class="w-full bg-slate-50 dark:bg-slate-950 border border-slate-300 dark:border-slate-700 focus:border-sky-500 rounded-xl px-3.5 py-2.5 text-xs text-slate-900 dark:text-white focus:outline-none">
+        </div>
+        <div>
+          <label for="login-code" class="block text-xs font-bold text-slate-600 dark:text-slate-300 mb-1">Código de Liberação (ou Chave Mestra)</label>
+          <input id="login-code" type="text" placeholder="RFB-XXXX-XXXX ou sua Chave Mestra" class="w-full font-mono bg-slate-50 dark:bg-slate-950 border border-slate-300 dark:border-slate-700 focus:border-sky-500 rounded-xl px-3.5 py-2.5 text-xs text-slate-900 dark:text-white focus:outline-none">
+        </div>
+        <button type="button" onclick="verifyGuestAccessCode()" class="w-full py-2.5 px-4 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold transition-colors cursor-pointer">
+          Desbloquear Acesso
+        </button>
+      </div>
+
+      <!-- Rodapé Admin -->
+      <div class="pt-3 border-t border-slate-200 dark:border-slate-800">
+        <button type="button" onclick="toggleGateAdminBox()" class="w-full py-2 px-3 rounded-xl bg-indigo-500/10 hover:bg-indigo-500/20 text-center text-xs font-bold text-indigo-600 dark:text-indigo-300 transition-colors cursor-pointer">
+          🛡️ Sou o Administrador (Entrar com Chave Mestra)
+        </button>
+        <div id="gate-admin-box" class="hidden mt-3 flex gap-2">
+          <input id="gate-admin-key" type="password" placeholder="Digite sua Chave Mestra" class="flex-1 bg-slate-50 dark:bg-slate-950 border border-slate-300 dark:border-slate-700 focus:border-sky-500 rounded-xl px-3 py-2 text-xs text-slate-900 dark:text-white focus:outline-none">
+          <button type="button" onclick="unlockAsAdminFromGate()" class="px-3.5 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white text-xs font-bold cursor-pointer shrink-0">
+            Entrar
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- =================================================================== -->
+  <!-- LAYOUT PRINCIPAL (SIDEBAR + CONTEÚDO)                               -->
+  <!-- =================================================================== -->
+  <div id="app-shell" class="flex min-h-screen">
+
+    <!-- Overlay Mobile -->
+    <div id="mobile-overlay" onclick="toggleMobileSidebar(false)" class="fixed inset-0 z-30 bg-slate-950/60 backdrop-blur-sm hidden lg:hidden"></div>
+
+    <!-- SIDEBAR -->
+    <aside id="sidebar" class="fixed lg:sticky top-0 left-0 z-40 h-screen w-72 shrink-0 bg-white dark:bg-slate-900 border-r border-slate-200 dark:border-slate-800 flex flex-col justify-between p-5 transform -translate-x-full lg:translate-x-0 transition-transform duration-200 ease-out overflow-y-auto">
+      <div class="space-y-6">
+        <!-- Marca -->
+        <div class="flex items-center justify-between">
+          <div class="flex items-center gap-3">
+            <div class="w-10 h-10 rounded-2xl bg-gradient-to-br from-sky-500 to-indigo-600 flex items-center justify-center text-white font-extrabold text-sm shadow-lg shadow-sky-500/20">
+              RFB
+            </div>
+            <div>
+              <div class="text-sm font-extrabold text-slate-900 dark:text-white leading-tight">Portal RFB</div>
+              <div class="text-[11px] font-medium text-slate-500 dark:text-slate-400">Estudos &amp; NotebookLM</div>
+            </div>
+          </div>
+          <button type="button" onclick="toggleMobileSidebar(false)" class="lg:hidden p-1.5 rounded-xl text-slate-400 hover:text-slate-900 dark:hover:text-white cursor-pointer" aria-label="Fechar menu">
+            ✕
+          </button>
+        </div>
+
+        <!-- Seletor de Cargo -->
+        <div class="p-1 rounded-2xl bg-slate-100 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 grid grid-cols-2 gap-1">
+          <button id="side-role-atrfb" type="button" onclick="selectRole('atrfb')" class="py-2 px-2 rounded-xl text-xs font-bold transition-all cursor-pointer bg-white dark:bg-slate-800 text-sky-600 dark:text-sky-300 shadow-sm">
+            Analista (ATRFB)
+          </button>
+          <button id="side-role-afrfb" type="button" onclick="selectRole('afrfb')" class="py-2 px-2 rounded-xl text-xs font-semibold transition-all cursor-pointer text-slate-500 dark:text-slate-400 hover:text-slate-800 dark:hover:text-white">
+            Auditor (AFRFB)
+          </button>
+        </div>
+
+        <!-- Menu de Navegação -->
+        <nav class="space-y-1.5">
+          <button id="nav-overview" type="button" onclick="switchView('overview')" class="w-full flex items-center justify-between gap-3 px-3.5 py-2.5 rounded-xl text-sm font-bold bg-sky-500/15 text-sky-700 dark:text-sky-300 transition-all cursor-pointer">
+            <span class="flex items-center gap-2.5"><span>📊</span> Visão Geral</span>
+          </button>
+          <button id="nav-notebook" type="button" onclick="switchView('notebook')" class="w-full flex items-center justify-between gap-3 px-3.5 py-2.5 rounded-xl text-sm font-semibold text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800/70 hover:text-slate-900 dark:hover:text-white transition-all cursor-pointer">
+            <span class="flex items-center gap-2.5"><span>🧠</span> Plano &amp; NotebookLM</span>
+            <span id="nav-notebook-pill" class="px-2 py-0.5 rounded-full text-[11px] font-bold bg-indigo-500/15 text-indigo-600 dark:text-indigo-300">0/12</span>
+          </button>
+          <button id="nav-pdfs" type="button" onclick="switchView('pdfs')" class="w-full flex items-center justify-between gap-3 px-3.5 py-2.5 rounded-xl text-sm font-semibold text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800/70 hover:text-slate-900 dark:hover:text-white transition-all cursor-pointer">
+            <span class="flex items-center gap-2.5"><span>📄</span> Provas &amp; Gabaritos</span>
+          </button>
+          <button id="nav-focus" type="button" onclick="switchView('focus')" class="w-full flex items-center justify-between gap-3 px-3.5 py-2.5 rounded-xl text-sm font-semibold text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800/70 hover:text-slate-900 dark:hover:text-white transition-all cursor-pointer">
+            <span class="flex items-center gap-2.5"><span>⏱️</span> Simulado 4h30</span>
+            <span id="nav-checklist-pill" class="px-2 py-0.5 rounded-full text-[11px] font-bold bg-slate-200 dark:bg-slate-800 text-slate-600 dark:text-slate-300">0/4</span>
+          </button>
+          <button id="nav-plan" type="button" onclick="switchView('plan')" class="w-full flex items-center justify-between gap-3 px-3.5 py-2.5 rounded-xl text-sm font-semibold text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800/70 hover:text-slate-900 dark:hover:text-white transition-all cursor-pointer">
+            <span class="flex items-center gap-2.5"><span>📈</span> Planilha &amp; Horas</span>
+          </button>
+        </nav>
+
+        <!-- Card de Sessão / Acesso Atual -->
+        <div class="p-3.5 rounded-2xl bg-slate-50 dark:bg-slate-950/70 border border-slate-200 dark:border-slate-800 space-y-2">
+          <div class="flex items-center justify-between">
+            <span class="text-[11px] font-bold uppercase tracking-wider text-slate-400">Acesso Atual</span>
+            <span id="session-badge" class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-indigo-500/15 text-indigo-700 dark:text-indigo-300">Admin</span>
+          </div>
+          <div id="session-user-label" class="text-xs font-semibold text-slate-700 dark:text-slate-200 truncate">j.maiamendes28@gmail.com</div>
+          <button id="btn-logout-session" type="button" onclick="logoutSession()" class="w-full py-1.5 rounded-lg bg-slate-200/70 dark:bg-slate-800 hover:bg-rose-500/15 hover:text-rose-600 dark:hover:text-rose-400 text-[11px] font-bold text-slate-600 dark:text-slate-300 transition-colors cursor-pointer">
+            Sair / Trocar Conta
+          </button>
+        </div>
+      </div>
+
+      <!-- Rodapé Sidebar -->
+      <div class="pt-4 mt-4 border-t border-slate-200 dark:border-slate-800 space-y-2">
+        <button type="button" onclick="openAccessModal()" class="admin-only w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white text-xs font-bold shadow-md shadow-indigo-500/20 transition-all cursor-pointer">
+          <span class="flex items-center gap-2"><span>🛡️</span> Administrar Acessos</span>
+          <span id="side-access-count" class="px-2 py-0.5 rounded-full bg-white/15 text-[11px]">1</span>
+        </button>
+
+        <button type="button" onclick="toggleTheme()" class="w-full flex items-center justify-between px-3.5 py-2 rounded-xl bg-slate-100 dark:bg-slate-800/80 hover:bg-slate-200 dark:hover:bg-slate-800 text-xs font-semibold text-slate-700 dark:text-slate-200 transition-colors cursor-pointer">
+          <span id="theme-label">Modo Claro</span>
+          <span id="theme-icon">☀️</span>
+        </button>
+      </div>
+    </aside>
+
+    <!-- ÁREA PRINCIPAL -->
+    <div class="flex-1 flex flex-col min-w-0">
+
+      <!-- TOPBAR -->
+      <header class="sticky top-0 z-20 h-16 bg-white/85 dark:bg-slate-950/85 backdrop-blur-md border-b border-slate-200/80 dark:border-slate-800/80 px-4 sm:px-6 lg:px-8 flex items-center justify-between gap-3">
+        <div class="flex items-center gap-3 min-w-0">
+          <button type="button" onclick="toggleMobileSidebar(true)" class="lg:hidden p-2 rounded-xl bg-slate-100 dark:bg-slate-900 text-slate-700 dark:text-slate-200 cursor-pointer" aria-label="Abrir menu">
+            ☰
+          </button>
+          <div class="min-w-0">
+            <h1 id="topbar-title" class="text-base sm:text-lg font-extrabold text-slate-900 dark:text-white truncate">Visão Geral</h1>
+            <p id="topbar-subtitle" class="text-[11px] sm:text-xs text-slate-500 dark:text-slate-400 truncate">Analista-Tributário (ATRFB) • 70 Q Manhã + 70 Q &amp; 1 Disc. Tarde</p>
+          </div>
+        </div>
+
+        <div class="flex items-center gap-2 shrink-0">
+          <!-- Botão Inteligente Redefinir (aparece só com alterações) -->
+          <button id="btn-reset-changes" type="button" onclick="openResetModal()" class="hidden items-center gap-1.5 px-3 py-2 rounded-xl bg-amber-500/15 hover:bg-amber-500/25 text-amber-700 dark:text-amber-300 border border-amber-500/30 text-xs font-bold transition-colors cursor-pointer" title="Restaurar dados padrão">
+            <span>↺</span>
+            <span class="hidden sm:inline">Redefinir</span>
+          </button>
+
+          <!-- Botão Administrar Acessos -->
+          <button type="button" onclick="openAccessModal()" class="admin-only inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white text-xs font-bold shadow-sm transition-colors cursor-pointer">
+            <span>🛡️</span>
+            <span class="hidden md:inline">Administrar Acessos</span>
+          </button>
+
+          <!-- Botão Compartilhar / Publicar HTML -->
+          <button type="button" onclick="openPublishModal()" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-sky-600 hover:bg-sky-500 text-white text-xs font-bold shadow-sm transition-colors cursor-pointer">
+            <span>🌐</span>
+            <span class="hidden sm:inline">Compartilhar</span>
+          </button>
+        </div>
+      </header>
+
+      <!-- CONTEÚDO DAS VIEWS -->
+      <main class="flex-1 p-4 sm:p-6 lg:p-8 max-w-6xl w-full mx-auto space-y-6">
+
+        <!-- =============================================================== -->
+        <!-- VIEW 1: VISÃO GERAL                                             -->
+        <!-- =============================================================== -->
+        <section id="view-overview" class="space-y-6">
+          <!-- Hero Card -->
+          <div class="relative overflow-hidden rounded-3xl bg-gradient-to-br from-slate-900 via-slate-900 to-indigo-950 border border-slate-800 p-6 sm:p-7 text-white shadow-xl">
+            <div class="absolute -right-16 -top-16 w-64 h-64 rounded-full bg-sky-500/20 blur-3xl pointer-events-none"></div>
+            <div class="relative flex flex-col md:flex-row md:items-center justify-between gap-5">
+              <div class="space-y-2 max-w-xl">
+                <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-sky-500/20 border border-sky-400/30 text-sky-300 text-[11px] font-bold uppercase tracking-wider">
+                  Diagnóstico FGV 2022/2023 + NotebookLM
+                </span>
+                <h2 class="text-xl sm:text-2xl font-extrabold tracking-tight">Central Compartilhável de Estudos RFB</h2>
+                <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">
+                  <strong>Ressalva obrigatória:</strong> o formato e os pesos mudaram no edital atual; a prova FGV aplicada em 19/03/2023 serve para <strong>diagnóstico de nível por matéria</strong>, não para simular a nota de 2027.
+                </p>
+              </div>
+              <div class="flex flex-wrap gap-2.5 shrink-0">
+                <button type="button" onclick="switchView('notebook')" class="px-4 py-2.5 rounded-xl bg-sky-500 hover:bg-sky-400 text-slate-950 text-xs font-extrabold transition-colors cursor-pointer">
+                  Abrir Hub NotebookLM →
+                </button>
+                <button type="button" onclick="openPublishModal()" class="px-4 py-2.5 rounded-xl bg-white/10 hover:bg-white/15 border border-white/15 text-white text-xs font-bold transition-colors cursor-pointer">
+                  Publicar / Gerar Link 🌐
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- KPIs -->
+          <div class="grid grid-cols-2 lg:grid-cols-4 gap-4">
+            <div class="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-4 sm:p-5">
+              <div class="text-[11px] font-bold uppercase tracking-wider text-slate-400">Protocolo</div>
+              <div id="ov-steps" class="text-2xl font-extrabold text-slate-900 dark:text-white mt-1">0/4</div>
+              <div class="w-full h-1.5 rounded-full bg-slate-200 dark:bg-slate-800 mt-3 overflow-hidden">
+                <div id="ov-steps-bar" class="h-full bg-emerald-500 transition-all duration-300" style="width: 0%"></div>
+              </div>
+            </div>
+            <div class="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-4 sm:p-5">
+              <div class="text-[11px] font-bold uppercase tracking-wider text-slate-400">Aproveitamento</div>
+              <div id="ov-accuracy" class="text-2xl font-extrabold text-sky-600 dark:text-sky-400 mt-1">0%</div>
+              <div id="ov-answered" class="text-xs text-slate-500 dark:text-slate-400 mt-1">0 questões corrigidas</div>
+            </div>
+            <div class="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-4 sm:p-5">
+              <div class="text-[11px] font-bold uppercase tracking-wider text-slate-400">Cadernos NotebookLM</div>
+              <div id="ov-notebooks" class="text-2xl font-extrabold text-indigo-600 dark:text-indigo-400 mt-1">0/12</div>
+              <div id="ov-blocks" class="text-xs text-slate-500 dark:text-slate-400 mt-1">0 bloco(s) concluído(s)</div>
+            </div>
+            <div class="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-4 sm:p-5">
+              <div class="text-[11px] font-bold uppercase tracking-wider text-slate-400">Cronômetro / Meta</div>
+              <div class="flex items-baseline gap-2 mt-1">
+                <span id="ov-timer" class="text-2xl font-extrabold font-mono text-slate-900 dark:text-white">04:30</span>
+                <span id="ov-hours" class="text-xs font-bold text-emerald-600 dark:text-emerald-400">20h/sem</span>
+              </div>
+              <div class="text-xs text-slate-500 dark:text-slate-400 mt-1">Bloco oficial 4h30</div>
+            </div>
+          </div>
+
+          <!-- Próximo Passo + Atalhos Rápidos -->
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+            <div class="lg:col-span-5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-5 flex flex-col justify-between gap-4">
+              <div>
+                <span class="inline-block px-2.5 py-0.5 rounded-full bg-sky-500/15 text-sky-600 dark:text-sky-300 text-[11px] font-bold mb-2">Próximo Passo</span>
+                <h3 id="next-step-title" class="text-base font-bold text-slate-900 dark:text-white">1. Bloco 1 (Manhã)</h3>
+                <p id="next-step-desc" class="text-xs text-slate-600 dark:text-slate-400 mt-1.5 leading-relaxed">Resolva o caderno da manhã em até 4h30 sem consulta. Anote chutes e tempo por matéria.</p>
+              </div>
+              <div class="flex gap-2">
+                <button type="button" onclick="switchView('focus')" class="px-3.5 py-2 rounded-xl bg-sky-600 hover:bg-sky-500 text-white text-xs font-bold cursor-pointer">
+                  Ir para Simulado 4h30
+                </button>
+                <button type="button" onclick="switchView('plan')" class="px-3.5 py-2 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 text-xs font-semibold cursor-pointer">
+                  Abrir Planilha
+                </button>
+              </div>
+            </div>
+
+            <div class="lg:col-span-7 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-5">
+              <div class="flex items-center justify-between mb-3">
+                <h3 class="text-sm font-bold text-slate-900 dark:text-white">Acesso Rápido às Provas PDF</h3>
+                <button type="button" onclick="switchView('pdfs')" class="text-xs font-bold text-sky-600 dark:text-sky-400 hover:underline cursor-pointer">Ver todos →</button>
+              </div>
+              <div id="overview-quick-pdfs" class="grid grid-cols-1 sm:grid-cols-3 gap-3"></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- =============================================================== -->
+        <!-- VIEW 2: PLANO INCREMENTAL & HUB NOTEBOOKLM                      -->
+        <!-- =============================================================== -->
+        <section id="view-notebook" class="hidden space-y-6">
+          <!-- Banner Hub NotebookLM -->
+          <div class="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-5 sm:p-6 space-y-4">
+            <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
+              <div>
+                <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-indigo-500/15 text-indigo-600 dark:text-indigo-300 text-[11px] font-bold mb-1.5">
+                  Hub NotebookLM por Matéria • Manhã &amp; Tarde
+                </span>
+                <h2 class="text-lg font-extrabold text-slate-900 dark:text-white">Ambiente de Estudos no Google NotebookLM</h2>
+                <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">
+                  Cada matéria reúne seus temas principais e os links dos cadernos no <strong>NotebookLM</strong> (Chat com PDFs, Resumo em Áudio, Guia de Estudos e Flashcards).
+                </p>
+              </div>
+              <div class="flex flex-wrap gap-2 shrink-0">
+                <button type="button" onclick="copyApprovedEmailsForNotebookLM()" class="admin-only px-3.5 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white text-xs font-bold cursor-pointer">
+                  📋 Copiar E-mails p/ NotebookLM
+                </button>
+                <button type="button" onclick="exportNotebookGuideHtml()" class="px-3.5 py-2 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 text-xs font-bold cursor-pointer">
+                  Exportar Guia HTML ↗
+                </button>
+              </div>
+            </div>
+
+            <!-- Barra Rápida Admin (aparece quando Admin altera links) -->
+            <div id="notebook-admin-bar" class="hidden admin-only p-3.5 rounded-xl bg-sky-50 dark:bg-sky-500/10 border border-sky-200 dark:border-sky-500/30 flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
+              <div class="text-xs text-sky-900 dark:text-sky-200">
+                <strong>Você alterou links/temas do NotebookLM.</strong> Baixe o arquivo atualizado e arraste no Netlify para liberar para todos os convidados.
+              </div>
+              <button type="button" onclick="downloadPublishableHtml()" class="px-3.5 py-2 rounded-xl bg-sky-600 hover:bg-sky-500 text-white text-xs font-bold shrink-0 cursor-pointer">
+                ⬇️ Baixar index.html com Links
+              </button>
+            </div>
+
+            <!-- Aviso Edital Atual (nº 1/2026-RFB) -->
+            <div class="p-3 rounded-xl bg-amber-50 dark:bg-amber-500/10 border border-amber-200 dark:border-amber-500/30 text-[11px] text-amber-900 dark:text-amber-200 leading-relaxed">
+              <strong>Atenção:</strong> o mapa de matérias abaixo usa a prova anterior (Edital nº 1/2022, FGV). No edital atual (<strong>nº 1/2026-RFB</strong>, prova em 21/03/2027), os específicos da tarde valem <strong>2 pontos por questão</strong>.
+            </div>
+
+            <!-- Caderno Geral Opcional -->
+            <div class="p-4 rounded-2xl bg-slate-50 dark:bg-slate-950/70 border border-slate-200 dark:border-slate-800 flex flex-col sm:flex-row sm:items-center gap-3">
+              <div class="flex-1 min-w-0">
+                <label for="general-notebook-url" class="block text-[11px] font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-1">
+                  Caderno Geral / Guia do Edital (opcional)
+                </label>
+                <input id="general-notebook-url" type="url" placeholder="https://notebooklm.google.com/notebook/..." onchange="updateGeneralNotebookUrl(this.value)" class="admin-only w-full bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 focus:border-indigo-500 rounded-xl px-3 py-2 text-xs text-slate-900 dark:text-white focus:outline-none">
+                <p id="general-notebook-guest-hint" class="hidden text-xs text-slate-500 dark:text-slate-400">Clique ao lado para abrir o caderno geral com o guia do edital.</p>
+              </div>
+              <div class="flex items-end gap-2 shrink-0 sm:pt-5">
+                <button type="button" onclick="openGeneralNotebook()" class="px-4 py-2 rounded-xl bg-sky-600 hover:bg-sky-500 text-white text-xs font-bold cursor-pointer">
+                  Abrir Caderno Geral ↗
+                </button>
+              </div>
+            </div>
+
+            <!-- Filtros por Módulo, Material, Nível e Busca -->
+            <div class="flex flex-col gap-3 pt-2 border-t border-slate-200 dark:border-slate-800">
+              <div class="flex flex-col md:flex-row md:items-center justify-between gap-2.5">
+                <div class="flex flex-wrap gap-1.5">
+                  <button id="filter-mod-all" type="button" onclick="setModuleFilter('all')" class="px-3 py-1.5 rounded-lg text-xs font-bold bg-indigo-600 text-white cursor-pointer">Todas</button>
+                  <button id="filter-mod-manha" type="button" onclick="setModuleFilter('manha')" class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 cursor-pointer">☀️ Manhã (Mód. I)</button>
+                  <button id="filter-mod-tarde" type="button" onclick="setModuleFilter('tarde')" class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 cursor-pointer">🌆 Tarde (Mód. II)</button>
+                  <button id="filter-mod-linked" type="button" onclick="setModuleFilter('linked')" class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 cursor-pointer">📚 Com Material</button>
+                </div>
+                <input id="notebook-search" type="search" placeholder="Buscar matéria ou tema (ex.: crase)..." oninput="setNotebookSearch(this.value)" class="w-full md:w-64 bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 focus:border-sky-500 rounded-xl px-3 py-1.5 text-xs text-slate-900 dark:text-white focus:outline-none">
+              </div>
+              <div class="flex flex-wrap gap-1.5">
+                <button id="filter-lvl-all" type="button" onclick="setLevelFilter('all')" class="px-2.5 py-1 rounded-lg text-[11px] font-bold bg-sky-600 text-white cursor-pointer">Todos os níveis</button>
+                <button id="filter-lvl-1" type="button" onclick="setLevelFilter(1)" class="px-2.5 py-1 rounded-lg text-[11px] font-semibold bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 cursor-pointer">N1: Iniciante (0–4)</button>
+                <button id="filter-lvl-2" type="button" onclick="setLevelFilter(2)" class="px-2.5 py-1 rounded-lg text-[11px] font-semibold bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 cursor-pointer">N2: Intermediário (5–9)</button>
+                <button id="filter-lvl-3" type="button" onclick="setLevelFilter(3)" class="px-2.5 py-1 rounded-lg text-[11px] font-semibold bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 cursor-pointer">N3: Avançado FGV (10+)</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Container de Matérias agrupadas por Módulo (Manhã / Tarde) -->
+          <div id="notebook-subjects-grid" class="space-y-6"></div>
+        </section>
+
+        <!-- =============================================================== -->
+        <!-- VIEW 3: PROVAS & GABARITOS PDF                                  -->
+        <!-- =============================================================== -->
+        <section id="view-pdfs" class="hidden space-y-6">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div>
+              <h2 class="text-lg font-extrabold text-slate-900 dark:text-white">Provas &amp; Gabaritos Oficiais (FGV 2022/2023)</h2>
+              <p class="text-xs text-slate-500 dark:text-slate-400">Cadernos Tipo 1 Branca (aplicados em 19/03/2023) — links oficiais e cópias locais em <code>conteudo/</code>.</p>
+            </div>
+            <div class="flex gap-1 p-1 rounded-xl bg-slate-100 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 self-start">
+              <button id="pdf-tab-atrfb" type="button" onclick="selectRole('atrfb')" class="px-3 py-1.5 rounded-lg text-xs font-bold cursor-pointer bg-white dark:bg-slate-800 text-sky-600 dark:text-sky-300 shadow-sm">ATRFB</button>
+              <button id="pdf-tab-afrfb" type="button" onclick="selectRole('afrfb')" class="px-3 py-1.5 rounded-lg text-xs font-semibold cursor-pointer text-slate-500 dark:text-slate-400">AFRFB</button>
+            </div>
+          </div>
+
+          <!-- Cards PDFs -->
+          <div id="pdfs-main-grid" class="grid grid-cols-1 md:grid-cols-3 gap-4"></div>
+
+          <!-- Alerta Obrigatório ATRFB (WARN-006) -->
+          <div id="pdfs-atrfb-extras" class="rounded-2xl bg-amber-50 dark:bg-amber-500/10 border border-amber-200 dark:border-amber-500/30 p-5">
+            <div class="flex items-start gap-3">
+              <span class="text-lg">⚠️</span>
+              <div class="space-y-1.5">
+                <h3 class="text-sm font-extrabold text-amber-900 dark:text-amber-200">Atenção na Correção do Analista-Tributário (ATRFB)</h3>
+                <p class="text-xs text-amber-900/90 dark:text-amber-100/90 leading-relaxed">
+                  <strong>Q61 (Manhã) anulada</strong> no gabarito definitivo oficial. Além disso, há uma divergência conhecida de cabeçalho na <strong>pág. 2 da cópia de reserva</strong> (onde constam Q62 e Q69 anuladas). Sempre confira visualmente o PDF oficial da FGV e lance as anuladas na coluna separada da planilha.
+                </p>
+                <label class="mt-3 inline-flex items-center gap-2.5 px-3.5 py-2 rounded-xl bg-white dark:bg-slate-950/70 border border-amber-300 dark:border-amber-500/40 cursor-pointer select-none">
+                  <input id="chk-visual-pdf" type="checkbox" onchange="toggleVisualCheck(this.checked)" class="w-4 h-4 rounded text-amber-500 focus:ring-amber-400 cursor-pointer">
+                  <span class="text-xs font-semibold text-amber-900 dark:text-amber-200">Já conferi o PDF oficial da FGV (pág. 2)</span>
+                </label>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- =============================================================== -->
+        <!-- VIEW 4: SIMULADO 4H30 & PROTOCOLO                               -->
+        <!-- =============================================================== -->
+        <section id="view-focus" class="hidden grid-cols-1 lg:grid-cols-12 gap-6">
+          <!-- Cronômetro -->
+          <div class="lg:col-span-5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-6 flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between mb-4">
+                <h2 class="text-base font-bold text-slate-900 dark:text-white">Cronômetro Oficial</h2>
+                <span class="px-2.5 py-0.5 rounded-full bg-sky-500/15 text-sky-600 dark:text-sky-300 text-xs font-bold">4h30</span>
+              </div>
+
+              <div class="grid grid-cols-2 gap-1 p-1 rounded-xl bg-slate-100 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 mb-6">
+                <button id="btn-turn-manha" type="button" onclick="setTimerTurn('manha')" class="py-2 rounded-lg text-xs font-bold cursor-pointer bg-white dark:bg-slate-800 text-sky-600 dark:text-sky-300 shadow-sm">Turno Manhã</button>
+                <button id="btn-turn-tarde" type="button" onclick="setTimerTurn('tarde')" class="py-2 rounded-lg text-xs font-semibold cursor-pointer text-slate-500 dark:text-slate-400">Turno Tarde</button>
+              </div>
+
+              <div class="text-center py-8 px-4 rounded-2xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 mb-6">
+                <div id="focus-turn-label" class="text-xs font-semibold text-sky-600 dark:text-sky-400 uppercase tracking-wider mb-2">Bloco 1 — Manhã (70 Q)</div>
+                <div id="focus-timer-display" class="text-4xl sm:text-5xl font-extrabold font-mono tracking-wider text-slate-900 dark:text-white">04:30:00</div>
+                <div class="w-full h-2 rounded-full bg-slate-200 dark:bg-slate-800 mt-5 overflow-hidden">
+                  <div id="focus-timer-bar" class="h-full bg-sky-500 transition-all duration-300" style="width: 100%"></div>
+                </div>
+              </div>
+            </div>
+
+            <div class="grid grid-cols-3 gap-2.5">
+              <button type="button" onclick="startTimer()" class="py-2.5 rounded-xl bg-sky-600 hover:bg-sky-500 text-white text-sm font-bold transition-colors cursor-pointer">Iniciar</button>
+              <button type="button" onclick="pauseTimer()" class="py-2.5 rounded-xl bg-slate-200 dark:bg-slate-800 hover:bg-slate-300 dark:hover:bg-slate-700 text-slate-800 dark:text-slate-100 text-sm font-semibold transition-colors cursor-pointer">Pausar</button>
+              <button type="button" onclick="resetTimer()" class="py-2.5 rounded-xl bg-slate-100 dark:bg-slate-950 hover:bg-slate-200 dark:hover:bg-slate-800 text-slate-600 dark:text-slate-300 text-sm font-semibold border border-slate-200 dark:border-slate-800 transition-colors cursor-pointer">Resetar</button>
+            </div>
+          </div>
+
+          <!-- Protocolo em 4 Passos -->
+          <div class="lg:col-span-7 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-6">
+            <div class="flex items-center justify-between mb-4">
+              <div>
+                <h2 class="text-base font-bold text-slate-900 dark:text-white">Protocolo do Diagnóstico</h2>
+                <p class="text-xs text-slate-500 dark:text-slate-400">Marque cada etapa conforme for concluindo.</p>
+              </div>
+              <span id="focus-steps-badge" class="px-3 py-1 rounded-full bg-emerald-500/15 text-emerald-600 dark:text-emerald-300 text-xs font-bold">0/4 concluídas</span>
+            </div>
+            <div id="focus-checklist-list" class="space-y-3"></div>
+          </div>
+        </section>
+
+        <!-- =============================================================== -->
+        <!-- VIEW 5: DIAGNÓSTICO & PLANO SEMANAL                             -->
+        <!-- =============================================================== -->
+        <section id="view-plan" class="hidden space-y-6">
+          <div class="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-5 sm:p-6">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-5">
+              <div>
+                <h2 class="text-base sm:text-lg font-bold text-slate-900 dark:text-white">Desempenho por Matéria</h2>
+                <p class="text-xs text-slate-500 dark:text-slate-400">Preencha após corrigir pelo Tipo 1. Anuladas ficam separadas para não distorcer o aproveitamento.</p>
+              </div>
+              <div class="flex flex-wrap gap-2">
+                <button type="button" onclick="addSubject()" class="px-3.5 py-2 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 text-xs font-semibold cursor-pointer">
+                  + Matéria
+                </button>
+                <button type="button" onclick="copyMarkdownReport()" class="px-3.5 py-2 rounded-xl bg-sky-600 hover:bg-sky-500 text-white text-xs font-bold cursor-pointer">
+                  Copiar Resumo Markdown
+                </button>
+              </div>
+            </div>
+
+            <div class="overflow-x-auto -mx-5 sm:mx-0">
+              <div class="inline-block min-w-full align-middle px-5 sm:px-0">
+                <table class="min-w-full divide-y divide-slate-200 dark:divide-slate-800 text-sm">
+                  <thead>
+                    <tr class="text-left text-[11px] font-bold uppercase tracking-wider text-slate-400">
+                      <th class="py-3 pr-3 min-w-[190px]">Matéria</th>
+                      <th class="py-3 px-2 text-center">Total</th>
+                      <th class="py-3 px-2 text-center text-emerald-500">Acertos</th>
+                      <th class="py-3 px-2 text-center text-rose-500">Erros</th>
+                      <th class="py-3 px-2 text-center text-amber-500">Chutes</th>
+                      <th class="py-3 px-2 text-center">Anul.</th>
+                      <th class="py-3 px-2 text-center">Min</th>
+                      <th class="py-3 px-3 min-w-[130px]">Nível</th>
+                      <th class="py-3 pl-2 text-right"></th>
+                    </tr>
+                  </thead>
+                  <tbody id="plan-subjects-tbody" class="divide-y divide-slate-100 dark:divide-slate-800/70"></tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+
+          <!-- Recalibração Semanal -->
+          <div class="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-5 sm:p-6">
+            <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-5">
+              <div>
+                <h2 class="text-base sm:text-lg font-bold text-slate-900 dark:text-white">Plano Semanal Recalibrado</h2>
+                <p class="text-xs text-slate-500 dark:text-slate-400">Ajuste suas horas disponíveis na semana para ver a distribuição automática.</p>
+              </div>
+              <div class="flex flex-wrap items-center gap-2">
+                <div class="flex items-center gap-2 px-3 py-1.5 rounded-xl bg-slate-100 dark:bg-slate-950 border border-slate-200 dark:border-slate-800">
+                  <span class="text-xs font-semibold text-slate-500">Meta:</span>
+                  <input id="weekly-hours-slider" type="range" min="10" max="50" step="1" value="20" oninput="setWeeklyHours(this.value)" class="w-24 accent-sky-600 cursor-pointer">
+                  <span id="weekly-hours-label" class="text-sm font-extrabold text-sky-600 dark:text-sky-400 w-9 text-right">20h</span>
+                </div>
+                <div class="flex gap-1">
+                  <button type="button" onclick="setWeeklyHours(15)" class="px-2.5 py-1.5 rounded-lg bg-slate-100 dark:bg-slate-800 text-xs font-semibold cursor-pointer">15h</button>
+                  <button type="button" onclick="setWeeklyHours(20)" class="px-2.5 py-1.5 rounded-lg bg-slate-100 dark:bg-slate-800 text-xs font-semibold cursor-pointer">20h</button>
+                  <button type="button" onclick="setWeeklyHours(30)" class="px-2.5 py-1.5 rounded-lg bg-slate-100 dark:bg-slate-800 text-xs font-semibold cursor-pointer">30h</button>
+                </div>
+              </div>
+            </div>
+            <div id="plan-distribution-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3"></div>
+          </div>
+        </section>
+
+      </main>
+    </div>
+  </div>
+
+  <!-- =================================================================== -->
+  <!-- MODAL 1: ADMINISTRAR ACESSOS POR E-MAIL                             -->
+  <!-- =================================================================== -->
+  <div id="access-modal" class="fixed inset-0 z-50 bg-slate-950/75 backdrop-blur-sm flex items-center justify-center p-4 overflow-y-auto hidden">
+    <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-3xl w-full max-w-2xl p-6 shadow-2xl space-y-5 my-auto max-h-[90vh] overflow-y-auto">
+      <div class="flex items-start justify-between gap-3">
+        <div>
+          <h2 class="text-lg font-extrabold text-slate-900 dark:text-white">🛡️ Administrar Acessos por E-mail</h2>
+          <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">Autorize terceiros, envie o link mágico por e-mail e copie a lista para o NotebookLM.</p>
+        </div>
+        <button type="button" onclick="closeAccessModal()" class="p-1.5 rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-500 hover:text-slate-900 dark:hover:text-white cursor-pointer">✕</button>
+      </div>
+
+      <!-- Bloqueio por Chave Mestra (quando visitante tenta abrir) -->
+      <div id="admin-lock-screen" class="hidden p-5 rounded-2xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 space-y-3">
+        <div class="text-sm font-bold text-slate-900 dark:text-white">Área Restrita ao Administrador</div>
+        <p class="text-xs text-slate-500 dark:text-slate-400">Informe sua Chave Mestra para gerenciar os acessos autorizados.</p>
+        <div class="flex gap-2">
+          <input id="modal-admin-key-input" type="password" placeholder="Sua Chave Mestra" class="flex-1 bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 focus:border-indigo-500 rounded-xl px-3.5 py-2 text-xs text-slate-900 dark:text-white focus:outline-none">
+          <button type="button" onclick="unlockAdminModal()" class="px-4 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white text-xs font-bold cursor-pointer">
+            Desbloquear
+          </button>
+        </div>
+      </div>
+
+      <!-- Conteúdo do Painel Admin -->
+      <div id="admin-panel-content" class="space-y-5">
+        <!-- 1. Liberar Acesso Rápido (1 Clique) -->
+        <div class="p-4 sm:p-5 rounded-2xl bg-white dark:bg-slate-900 border-2 border-emerald-500/30 dark:border-emerald-500/40 space-y-3.5">
+          <div>
+            <h3 class="text-xs font-extrabold uppercase tracking-wider text-emerald-700 dark:text-emerald-300">1. Liberar Acesso para Convidado (1 Clique)</h3>
+            <p class="text-[11px] text-slate-500 dark:text-slate-400 mt-0.5">Digite o nome e o e-mail da pessoa para gerar o <strong>Link Direto</strong> (ela entra automaticamente ao clicar).</p>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+            <input id="invite-name" type="text" placeholder="Nome da pessoa" class="bg-slate-50 dark:bg-slate-950 border border-slate-300 dark:border-slate-700 focus:border-emerald-500 rounded-xl px-3 py-2 text-xs text-slate-900 dark:text-white focus:outline-none">
+            <input id="invite-email" type="email" placeholder="email.da.pessoa@gmail.com" class="bg-slate-50 dark:bg-slate-950 border border-slate-300 dark:border-slate-700 focus:border-emerald-500 rounded-xl px-3 py-2 text-xs text-slate-900 dark:text-white focus:outline-none">
+            <button type="button" onclick="authorizeUserByEmail()" class="py-2 px-4 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold cursor-pointer">
+              ✨ Gerar Link de Acesso
+            </button>
+          </div>
+
+          <!-- Resultado do último convite gerado -->
+          <div id="latest-invite-box" class="hidden p-4 rounded-xl bg-emerald-50 dark:bg-emerald-500/10 border border-emerald-200 dark:border-emerald-500/30 space-y-3">
+            <div class="flex items-center justify-between gap-2">
+              <span class="text-xs font-bold text-emerald-800 dark:text-emerald-300">Acesso pronto para <span id="latest-invite-email"></span></span>
+              <span id="latest-invite-code" class="font-mono text-xs font-extrabold px-2 py-0.5 rounded bg-white dark:bg-slate-900 text-emerald-700 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-500/30"></span>
+            </div>
+
+            <!-- URL Direta visível para conferência -->
+            <div>
+              <label for="latest-invite-url-preview" class="block text-[10px] font-bold uppercase tracking-wider text-emerald-700 dark:text-emerald-300 mb-1">Link Direto do Convidado</label>
+              <input id="latest-invite-url-preview" type="text" readonly onclick="this.select()" class="w-full font-mono text-[11px] bg-white dark:bg-slate-950 border border-emerald-300 dark:border-emerald-500/40 rounded-lg px-2.5 py-2 text-slate-700 dark:text-slate-200 focus:outline-none">
+            </div>
+
+            <!-- Botão Primário + Canais de Envio -->
+            <div class="space-y-2">
+              <button type="button" onclick="copyLatestInviteLink()" class="w-full py-2.5 px-4 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-extrabold shadow-sm cursor-pointer">
+                📋 Copiar Link Direto (Recomendado — entra em 1 clique)
+              </button>
+              <div class="flex flex-wrap gap-2">
+                <a id="latest-invite-whatsapp" href="#" target="_blank" rel="noopener noreferrer" class="flex-1 text-center px-3 py-2 rounded-lg bg-emerald-500/20 hover:bg-emerald-500/30 text-emerald-800 dark:text-emerald-200 text-[11px] font-bold">
+                  💬 Enviar no WhatsApp ↗
+                </a>
+                <a id="latest-invite-gmail" href="#" target="_blank" rel="noopener noreferrer" class="flex-1 text-center px-3 py-2 rounded-lg bg-sky-600 hover:bg-sky-500 text-white text-[11px] font-bold">
+                  📧 Enviar pelo Gmail Web ↗
+                </a>
+                <a id="latest-invite-outlook" href="#" target="_blank" rel="noopener noreferrer" class="px-3 py-2 rounded-lg bg-indigo-600 hover:bg-indigo-500 text-white text-[11px] font-bold">
+                  📨 Outlook Web ↗
+                </a>
+              </div>
+              <div class="flex flex-wrap gap-2 pt-0.5">
+                <button type="button" onclick="copyLatestInviteText()" class="px-3 py-1.5 rounded-lg bg-white dark:bg-slate-900 border border-emerald-300 dark:border-emerald-500/40 text-emerald-800 dark:text-emerald-200 text-[11px] font-semibold cursor-pointer">
+                  📄 Copiar Mensagem Completa
+                </button>
+                <a id="latest-invite-mailto" href="#" class="px-3 py-1.5 rounded-lg bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300 text-[11px] font-semibold">
+                  ✉️ App de E-mail
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 2. Lista de Pessoas Autorizadas -->
+        <div class="space-y-2.5">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <h3 class="text-xs font-extrabold uppercase tracking-wider text-slate-600 dark:text-slate-300">2. Pessoas Autorizadas</h3>
+            <button type="button" onclick="copyApprovedEmailsForNotebookLM()" class="px-3 py-1.5 rounded-lg bg-indigo-500/15 hover:bg-indigo-500/25 text-indigo-700 dark:text-indigo-300 text-[11px] font-bold cursor-pointer">
+              📋 Copiar E-mails Ativos (p/ NotebookLM)
+            </button>
+          </div>
+          <div id="authorized-users-list" class="divide-y divide-slate-200 dark:divide-slate-800 rounded-2xl border border-slate-200 dark:border-slate-800 overflow-hidden bg-slate-50/50 dark:bg-slate-950/50"></div>
+        </div>
+
+        <!-- 3. Configurações Avançadas do Portal (Recolhível) -->
+        <details class="group rounded-2xl bg-slate-50 dark:bg-slate-950/70 border border-slate-200 dark:border-slate-800 p-4">
+          <summary class="flex items-center justify-between cursor-pointer select-none text-xs font-extrabold uppercase tracking-wider text-slate-600 dark:text-slate-300">
+            <span>⚙️ Configurações Avançadas do Portal</span>
+            <span class="text-[11px] font-semibold text-slate-400">Expandir ▾</span>
+          </summary>
+          <div class="mt-4 space-y-3.5 pt-3 border-t border-slate-200 dark:border-slate-800">
+            <label class="inline-flex items-center gap-2 cursor-pointer select-none">
+              <input id="adm-gate-toggle" type="checkbox" onchange="toggleGateProtection(this.checked)" class="w-4 h-4 rounded text-indigo-600 focus:ring-indigo-500 cursor-pointer">
+              <span class="text-xs font-bold text-slate-700 dark:text-slate-200">Exigir autorização de terceiros</span>
+            </label>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <div>
+                <label for="adm-email-input" class="block text-[11px] font-bold text-slate-500 dark:text-slate-400 mb-1">Seu E-mail (recebe os pedidos)</label>
+                <input id="adm-email-input" type="email" placeholder="seu.email@gmail.com" class="w-full bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 focus:border-indigo-500 rounded-xl px-3 py-2 text-xs text-slate-900 dark:text-white focus:outline-none">
+              </div>
+              <div>
+                <label for="adm-master-key-input" class="block text-[11px] font-bold text-slate-500 dark:text-slate-400 mb-1">Trocar Chave Mestra (opcional)</label>
+                <input id="adm-master-key-input" type="password" placeholder="Deixe vazio para manter a atual" class="w-full bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 focus:border-indigo-500 rounded-xl px-3 py-2 text-xs text-slate-900 dark:text-white focus:outline-none">
+              </div>
+              <div class="sm:col-span-2">
+                <label for="adm-public-url-input" class="block text-[11px] font-bold text-sky-600 dark:text-sky-400 mb-1">Link Oficial do seu Site no Netlify</label>
+                <input id="adm-public-url-input" type="url" placeholder="https://rainbow-cucurucho-22b4cc.netlify.app" class="w-full bg-white dark:bg-slate-900 border border-sky-400/60 dark:border-sky-500/50 focus:border-sky-500 rounded-xl px-3 py-2 text-xs text-slate-900 dark:text-white focus:outline-none">
+              </div>
+            </div>
+            <div class="flex flex-wrap items-center justify-between gap-2 pt-1">
+              <button type="button" onclick="saveAdminSettings()" class="px-4 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white text-xs font-bold cursor-pointer">
+                Salvar Configuração
+              </button>
+              <button type="button" onclick="downloadPublishableHtml()" class="px-4 py-2 rounded-xl bg-sky-600 hover:bg-sky-500 text-white text-xs font-bold cursor-pointer">
+                ⬇️ Baixar index.html Publicável
+              </button>
+            </div>
+          </div>
+        </details>
+      </div>
+    </div>
+  </div>
+
+  <!-- =================================================================== -->
+  <!-- MODAL 2: COMPARTILHAR & PUBLICAR (NETLIFY DROP / TIINY.HOST)        -->
+  <!-- =================================================================== -->
+  <div id="publish-modal" class="fixed inset-0 z-50 bg-slate-950/75 backdrop-blur-sm flex items-center justify-center p-4 overflow-y-auto hidden">
+    <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-3xl w-full max-w-lg p-6 shadow-2xl space-y-5 my-auto">
+      <div class="flex items-start justify-between gap-3">
+        <div>
+          <h2 class="text-lg font-extrabold text-slate-900 dark:text-white">🌐 Compartilhar Página Web</h2>
+          <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">Publique gratuitamente em segundos e salve o link público oficial.</p>
+        </div>
+        <button type="button" onclick="closePublishModal()" class="p-1.5 rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-500 hover:text-slate-900 dark:hover:text-white cursor-pointer">✕</button>
+      </div>
+
+      <!-- Passo a passo -->
+      <div class="p-3.5 rounded-2xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 text-xs text-slate-600 dark:text-slate-300 space-y-1.5">
+        <div><strong>1.</strong> Clique em <strong>Baixar index.html Publicável</strong> (já leva seus links do NotebookLM e a proteção de acesso).</div>
+        <div><strong>2.</strong> Arraste o arquivo (ou a pasta com <code>01_PDF/</code>) no <strong>Netlify Drop</strong> ou <strong>Tiiny.host</strong>.</div>
+        <div><strong>3.</strong> Cole abaixo o link <code>https://...</code> gerado para criar o QR Code e links mágicos de convite.</div>
+      </div>
+
+      <!-- Campo de Link Público -->
+      <div>
+        <label for="public-html-url-input" class="block text-xs font-bold text-slate-600 dark:text-slate-300 mb-1.5">
+          Link Público Hospedado (HTTPS)
+        </label>
+        <div class="flex gap-2">
+          <input id="public-html-url-input" type="url" placeholder="https://seu-portal-rfb.netlify.app" class="flex-1 bg-slate-50 dark:bg-slate-950 border border-slate-300 dark:border-slate-700 focus:border-sky-500 rounded-xl px-3.5 py-2 text-xs text-slate-900 dark:text-white focus:outline-none">
+          <button type="button" onclick="savePublicHtmlUrl()" class="px-4 py-2 rounded-xl bg-sky-600 hover:bg-sky-500 text-white text-xs font-bold cursor-pointer shrink-0">
+            Salvar
+          </button>
+        </div>
+      </div>
+
+      <!-- QR Code -->
+      <div id="modal-qr-box" class="hidden p-4 rounded-2xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 flex items-center gap-4">
+        <div id="modal-qr-svg" class="bg-white p-2 rounded-xl shrink-0 border border-slate-200"></div>
+        <div class="min-w-0 flex-1">
+          <div class="text-[11px] font-bold uppercase text-emerald-600 dark:text-emerald-400">Link Público Ativo</div>
+          <a id="modal-active-link" href="#" target="_blank" rel="noopener noreferrer" class="block text-xs font-semibold text-sky-600 dark:text-sky-400 truncate underline mt-0.5"></a>
+          <div class="flex gap-2 mt-2.5">
+            <button type="button" onclick="copySavedHtmlLink()" class="px-3 py-1.5 rounded-lg bg-sky-600 hover:bg-sky-500 text-white text-[11px] font-bold cursor-pointer">Copiar Link</button>
+            <a id="modal-wa-link" href="#" target="_blank" rel="noopener noreferrer" class="px-3 py-1.5 rounded-lg bg-emerald-500/15 text-emerald-700 dark:text-emerald-300 text-[11px] font-bold">WhatsApp ↗</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Ações -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 pt-2 border-t border-slate-200 dark:border-slate-800">
+        <button type="button" onclick="downloadPublishableHtml()" class="sm:col-span-2 py-2.5 px-3 rounded-xl bg-sky-600 hover:bg-sky-500 text-white text-xs font-bold cursor-pointer">
+          ⬇️ Baixar index.html Publicável
+        </button>
+        <a href="https://app.netlify.com/drop" target="_blank" rel="noopener noreferrer" class="py-2 px-3 rounded-xl bg-slate-50 dark:bg-slate-950 hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-600 dark:text-slate-300 text-[11px] font-semibold border border-slate-200 dark:border-slate-800 text-center">
+          Abrir Netlify Drop ↗
+        </a>
+        <a href="https://tiiny.host" target="_blank" rel="noopener noreferrer" class="py-2 px-3 rounded-xl bg-slate-50 dark:bg-slate-950 hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-600 dark:text-slate-300 text-[11px] font-semibold border border-slate-200 dark:border-slate-800 text-center">
+          Abrir Tiiny.host ↗
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- =================================================================== -->
+  <!-- MODAL 3: CONFIRMAÇÃO DE REDEFINIR                                   -->
+  <!-- =================================================================== -->
+  <div id="reset-modal" class="fixed inset-0 z-50 bg-slate-950/75 backdrop-blur-sm flex items-center justify-center p-4 hidden">
+    <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-3xl w-full max-w-md p-6 shadow-2xl space-y-4">
+      <h2 class="text-base font-extrabold text-slate-900 dark:text-white">Redefinir Dados de Estudo?</h2>
+      <p class="text-xs text-slate-600 dark:text-slate-400 leading-relaxed">
+        Isso restaurará o cronômetro, o checklist, a planilha de desempenho e os blocos concluídos para o padrão inicial. Suas configurações de <strong>Administrar Acessos</strong> e links publicados serão preservados.
+      </p>
+      <div class="flex justify-end gap-2 pt-2">
+        <button type="button" onclick="closeResetModal()" class="px-4 py-2 rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 text-xs font-semibold cursor-pointer">Cancelar</button>
+        <button type="button" onclick="confirmResetStudyData()" class="px-4 py-2 rounded-xl bg-rose-600 hover:bg-rose-500 text-white text-xs font-bold cursor-pointer">Sim, Redefinir</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Container -->
+  <div id="toast-box" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2 pointer-events-none"></div>
+
+  <script>
+    // =========================================================================
+    // CONFIGURAÇÃO PÚBLICA EMBUTIDA (ATUALIZADA AUTOMATICAMENTE NA EXPORTAÇÃO)
+    // =========================================================================
+    /* PUBLIC_CONFIG_START */
+    const PUBLIC_CONFIG = {
+  "adminEmail": "j.maiamendes28@gmail.com",
+  "publicUrl": "https://maiagit2024.github.io/Receita_federal",
+  "gateEnabled": true,
+  "salt": "rfb-portal-2026-v1",
+  "adminKeyHash": "562dd231405e00b53494ba4e7166d9d199effd0e82c9076a1015f78834ea5d26",
+  "inviteSeed": "seed-ober22symxw0i6y6",
+  "revokedEmails": [],
+  "generalNotebookUrl": "",
+  "notebookLinks": {
+    "atrfb": {},
+    "afrfb": {}
+  }
+};
+    /* PUBLIC_CONFIG_END */
+
+    const DEFAULT_PUBLIC_URL = 'https://maiagit2024.github.io/Receita_federal';
+    const STORE_KEY = 'rfb_portal_ux_v5';
+    const SESSION_KEY = 'rfb_portal_session_v3';
+    const LIMIT_SECONDS = 4 * 3600 + 30 * 60;
+
+    const PDF_DATA = {
+      atrfb: [
+        {
+          badge: 'Manhã • Módulo I',
+          color: 'sky',
+          title: 'Caderno da Manhã — Tipo 1 Branca',
+          meta: '70 questões objetivas • 4h30',
+          url: 'https://conhecimento.fgv.br/sites/default/files/concursos/cns102-analista-tributario-da-receita-federal-do-brasil-atrfbcns102-tipo-1.pdf',
+          localPath: 'conteudo/AnalistaTributario/ANALISTATributario_tipo_manha.pdf'
+        },
+        {
+          badge: 'Tarde • Módulo II',
+          color: 'indigo',
+          title: 'Caderno da Tarde — Tipo 1 Branca',
+          meta: '70 questões + 1 discursiva • 4h30',
+          url: 'https://conhecimento.fgv.br/sites/default/files/concursos/cns202-analista-tributario-da-receita-federal-do-brasil-atrfbcns202-tipo-1.pdf',
+          localPath: 'conteudo/AnalistaTributario/ANALISTATRIBUTARIOTIPOBRANCA_tarde.pdf'
+        },
+        {
+          badge: 'Gabarito Definitivo',
+          color: 'emerald',
+          title: 'Gabarito Definitivo do Analista',
+          meta: 'Arquivo único (Manhã + Tarde • Q61 anulada)',
+          url: 'https://conhecimento.fgv.br/sites/default/files/concursos/gabarito-definitivo-rfb_analista.pdf',
+          localPath: 'conteudo/AnalistaTributario/gabarito-definitivo-rfb_analista.pdf'
+        }
+      ],
+      afrfb: [
+        {
+          badge: 'Manhã • Módulo I',
+          color: 'sky',
+          title: 'Caderno da Manhã — Tipo 1 Branca',
+          meta: '80 questões objetivas • 4h30',
+          url: 'https://dhg1h5j42swfq.cloudfront.net/2023/03/21092732/auditor-manha.pdf',
+          localPath: 'conteudo/AuditorFiscal/auditor-manha.pdf'
+        },
+        {
+          badge: 'Tarde • Módulo II',
+          color: 'indigo',
+          title: 'Caderno da Tarde — Tipo 1 Branca',
+          meta: '60 questões + 2 discursivas • 4h30',
+          url: 'https://dhg1h5j42swfq.cloudfront.net/2023/03/21092725/auditor-tarde.pdf',
+          localPath: 'conteudo/AuditorFiscal/auditor-tarde.pdf'
+        },
+        {
+          badge: 'Gabarito Retificado',
+          color: 'emerald',
+          title: 'Gabarito Definitivo do Auditor',
+          meta: 'Manhã + Tarde (Q21 manhã anulada)',
+          url: 'https://dhg1h5j42swfq.cloudfront.net/2023/05/16104933/serfb-gabarito-defintivo-auditor.pdf',
+          localPath: 'conteudo/AuditorFiscal/serfb-gabarito-defintivo-auditor.pdf'
+        }
+      ]
+    };
+
+    const STEPS = [
+      { id: 's1', title: '1. Bloco 1 (Manhã)', desc: 'Resolva o caderno da manhã em até 4h30 sem consulta. Anote chutes e tempo por matéria.' },
+      { id: 's2', title: '2. Bloco 2 (Tarde)', desc: 'Em outro momento, resolva o caderno da tarde + discursiva(s), também em até 4h30.' },
+      { id: 's3', title: '3. Correção pelo Tipo 1', desc: 'Só depois dos dois blocos abra o gabarito. Anuladas entram separadas na planilha.' },
+      { id: 's4', title: '4. Recalibração de Horas', desc: 'Lance acertos, erros, chutes e tempo para recalibrar sua carga semanal.' }
+    ];
+
+    const DEFAULT_SUBJECTS = {
+      atrfb: [
+        // Manhã — Módulo I, Conhecimentos Básicos (70 questões)
+        { id: 'at1', module: 'manha', scopeTag: 'comum', name: 'Língua Portuguesa', total: 15, topics: 'Construção e interpretação do texto, gênero textual, semântica, morfologia, sintaxe, concordância, regência, colocação pronominal, coesão, ortografia, acentuação, crase, pontuação, reescrita de frases', hits: 0, errors: 0, guesses: 0, annulled: 0, time: 0, blocks: 0, levelOverride: null, notebookUrl: '', notebooks: [] },
+        { id: 'at2', module: 'manha', scopeTag: 'comum', name: 'Fluência em Dados', total: 15, topics: 'Conceitos, atributos, métricas, transformação e análise de dados, agrupamentos, tendências, projeções, Analytics, aprendizado de máquina, IA, PLN, governança de dados, Big Data, nuvem, Python, R, NoSQL', hits: 0, errors: 0, guesses: 0, annulled: 0, time: 0, blocks: 0, levelOverride: null, notebookUrl: '', notebooks: [] },
+        { id: 'at3', module: 'manha', scopeTag: 'comum', name: 'Língua Inglesa', total: 10, topics: 'Interpretação de textos, vocabulário, estrutura da língua, ideias explícitas e implícitas, gramática para o sentido, equivalentes, referência', hits: 0, errors: 0, guesses: 0, annulled: 0, time: 0, blocks: 0, levelOverride: null, notebookUrl: '', notebooks: [] },
+        { id: 'at4', module: 'manha', scopeTag: 'comum', name: 'Raciocínio Lógico-Matemático e Estatística', total: 10, topics: 'Lógica, proposições, conectivos, equivalências, conjuntos, porcentagem, juros, proporcionalidade, gráficos e tabelas, contagem, probabilidade, geometria básica, estatística descritiva, inferência, séries temporais, regressão', hits: 0, errors: 0, guesses: 0, annulled: 0, time: 0, blocks: 0, levelOverride: null, notebookUrl: '', notebooks: [] },
+        { id: 'at5', module: 'manha', scopeTag: 'atrfb', name: 'Contabilidade Geral', total: 10, topics: 'Matéria incluída pela 1ª retificação, no lugar da Estatística separada (foco em Contabilidade Geral, sem Contabilidade Pública)', hits: 0, errors: 0, guesses: 0, annulled: 0, time: 0, blocks: 0, levelOverride: null, notebookUrl: '', notebooks: [] },
+        { id: 'at6', module: 'manha', scopeTag: 'comum', name: 'Administração Geral e Pública', total: 10, topics: 'Teoria da administração, planejamento, organização, direção, controle, gestão de pessoas, qualidade, projetos, processos, reformas do Estado, transparência, accountability, licitações, governança, gestão de riscos, políticas públicas', hits: 0, errors: 0, guesses: 0, annulled: 0, time: 0, blocks: 0, levelOverride: null, notebookUrl: '', notebooks: [] },
+        // Tarde — Módulo II, Conhecimentos Específicos (70 questões + 1 discursiva)
+        { id: 'at7', module: 'tarde', scopeTag: 'atrfb', name: 'Direito Tributário e Previdenciário', total: 16, topics: 'Competência tributária, limitações ao poder de tributar, imunidades, tributos da União/estados/municípios, obrigação e crédito tributário, lançamento, suspensão, extinção, fiscalização, dívida ativa, sigilo fiscal, processo administrativo fiscal, crimes tributários, seguridade social, RGPS, custeio', hits: 0, errors: 0, guesses: 0, annulled: 0, time: 0, blocks: 0, levelOverride: null, notebookUrl: '', notebooks: [] },
+        { id: 'at8', module: 'tarde', scopeTag: 'comum', name: 'Direito Constitucional', total: 14, topics: 'Teoria da Constituição, direitos e garantias fundamentais, organização do Estado e dos Poderes, administração pública, servidores, controle externo e TCU, Ministério Público, tributação e orçamento, ordem econômica, ordem social', hits: 0, errors: 0, guesses: 0, annulled: 0, time: 0, blocks: 0, levelOverride: null, notebookUrl: '', notebooks: [] },
+        { id: 'at9', module: 'tarde', scopeTag: 'comum', name: 'Legislação Tributária', total: 14, topics: 'II, IE, ITR, Imposto de Renda pessoa física e jurídica, lucro real/presumido/arbitrado, IPI, IOF, PIS/Pasep, COFINS, CSLL, CIDE-Combustíveis, CIDE/FNDCT', hits: 0, errors: 0, guesses: 0, annulled: 0, time: 0, blocks: 0, levelOverride: null, notebookUrl: '', notebooks: [] },
+        { id: 'at10', module: 'tarde', scopeTag: 'comum', name: 'Legislação Aduaneira', total: 14, topics: 'Jurisdição aduaneira, recintos alfandegados, tributos na importação/exportação, regimes especiais (drawback, admissão temporária, entreposto, Repetro), despacho aduaneiro, infrações, perdimento, processo fiscal aduaneiro', hits: 0, errors: 0, guesses: 0, annulled: 0, time: 0, blocks: 0, levelOverride: null, notebookUrl: '', notebooks: [] },
+        { id: 'at11', module: 'tarde', scopeTag: 'comum', name: 'Direito Administrativo', total: 12, topics: 'Princípios, poderes administrativos, ato administrativo, organização administrativa, servidores e Lei nº 8.112/1990, processo administrativo, controle, responsabilidade do Estado, improbidade, licitações, serviços públicos, bens públicos', hits: 0, errors: 0, guesses: 0, annulled: 0, time: 0, blocks: 0, levelOverride: null, notebookUrl: '', notebooks: [] }
+      ],
+      afrfb: [
+        // Manhã — Módulo I, Conhecimentos Básicos (80 questões)
+        { id: 'af1', module: 'manha', scopeTag: 'comum', name: 'Língua Portuguesa', total: 10, topics: 'Construção e interpretação do texto, semântica, morfologia, sintaxe, concordância, regência, coesão, ortografia, crase, pontuação, reescrita', hits: 0, errors: 0, guesses: 0, annulled: 0, time: 0, blocks: 0, levelOverride: null, notebookUrl: '', notebooks: [] },
+        { id: 'af2', module: 'manha', scopeTag: 'comum', name: 'Fluência em Dados', total: 10, topics: 'Métricas, transformação e análise de dados, Analytics, aprendizado de máquina, IA, PLN, governança de dados, Big Data, nuvem, Python, R, NoSQL', hits: 0, errors: 0, guesses: 0, annulled: 0, time: 0, blocks: 0, levelOverride: null, notebookUrl: '', notebooks: [] },
+        { id: 'af3', module: 'manha', scopeTag: 'comum', name: 'Língua Inglesa', total: 8, topics: 'Interpretação de textos, vocabulário, gramática para o sentido, equivalentes, referência', hits: 0, errors: 0, guesses: 0, annulled: 0, time: 0, blocks: 0, levelOverride: null, notebookUrl: '', notebooks: [] },
+        { id: 'af4', module: 'manha', scopeTag: 'comum', name: 'Raciocínio Lógico-Matemático', total: 8, topics: 'Lógica, conjuntos, porcentagem, juros, proporcionalidade, gráficos e tabelas, contagem, probabilidade, geometria básica, plano cartesiano', hits: 0, errors: 0, guesses: 0, annulled: 0, time: 0, blocks: 0, levelOverride: null, notebookUrl: '', notebooks: [] },
+        { id: 'af5', module: 'manha', scopeTag: 'afrfb', name: 'Administração Geral', total: 8, topics: 'Teoria da administração, planejamento estratégico/tático/operacional, estrutura organizacional, decisão, comportamento organizacional, gestão de pessoas, qualidade, projetos, processos, administração financeira', hits: 0, errors: 0, guesses: 0, annulled: 0, time: 0, blocks: 0, levelOverride: null, notebookUrl: '', notebooks: [] },
+        { id: 'af6', module: 'manha', scopeTag: 'afrfb', name: 'Administração Pública', total: 8, topics: 'Reformas administrativas, papel do Estado, participação, governo eletrônico, transparência, accountability, licitações e contratos, governança, gestão de riscos, políticas públicas', hits: 0, errors: 0, guesses: 0, annulled: 0, time: 0, blocks: 0, levelOverride: null, notebookUrl: '', notebooks: [] },
+        { id: 'af7', module: 'manha', scopeTag: 'afrfb', name: 'Auditoria', total: 8, topics: 'Normas de auditoria NBC TA e NBC PA, amostragem, testes de observância e substantivos, evidências, procedimentos, fraudes na escrita contábil, auditoria de contas', hits: 0, errors: 0, guesses: 0, annulled: 0, time: 0, blocks: 0, levelOverride: null, notebookUrl: '', notebooks: [] },
+        { id: 'af8', module: 'manha', scopeTag: 'afrfb', name: 'Contabilidade Geral e Pública', total: 8, topics: 'Contabilidade geral e aplicada ao setor público, demonstrações, custos no setor público', hits: 0, errors: 0, guesses: 0, annulled: 0, time: 0, blocks: 0, levelOverride: null, notebookUrl: '', notebooks: [] },
+        { id: 'af9', module: 'manha', scopeTag: 'afrfb', name: 'Estatística', total: 6, topics: 'Estatística descritiva, probabilidade e distribuições, inferência, estimação, testes de hipóteses, séries temporais, regressão linear e logística', hits: 0, errors: 0, guesses: 0, annulled: 0, time: 0, blocks: 0, levelOverride: null, notebookUrl: '', notebooks: [] },
+        { id: 'af10', module: 'manha', scopeTag: 'afrfb', name: 'Economia e Finanças Públicas', total: 6, topics: 'Microeconomia, demanda e oferta, elasticidades, consumidor, produção, mercados, falhas de mercado, macroeconomia, contas nacionais, inflação, políticas monetária e fiscal, funções do Estado, orçamento público, carga tributária', hits: 0, errors: 0, guesses: 0, annulled: 0, time: 0, blocks: 0, levelOverride: null, notebookUrl: '', notebooks: [] },
+        // Tarde — Módulo II, Conhecimentos Específicos (60 questões + 2 discursivas)
+        { id: 'af11', module: 'tarde', scopeTag: 'comum', name: 'Direito Tributário', total: 10, topics: 'Competência, limitações ao poder de tributar, imunidades, tributos, obrigação e crédito tributário, lançamento, suspensão, extinção, fiscalização, processo administrativo fiscal, crimes tributários, planejamento tributário', hits: 0, errors: 0, guesses: 0, annulled: 0, time: 0, blocks: 0, levelOverride: null, notebookUrl: '', notebooks: [] },
+        { id: 'af12', module: 'tarde', scopeTag: 'comum', name: 'Legislação Aduaneira', total: 10, topics: 'Jurisdição aduaneira, recintos alfandegados, tributos no comércio exterior, regimes especiais, despacho aduaneiro, infrações, perdimento, processo fiscal aduaneiro', hits: 0, errors: 0, guesses: 0, annulled: 0, time: 0, blocks: 0, levelOverride: null, notebookUrl: '', notebooks: [] },
+        { id: 'af13', module: 'tarde', scopeTag: 'comum', name: 'Direito Administrativo', total: 8, topics: 'Princípios, poderes, ato administrativo, organização administrativa, servidores, processo administrativo, controle, responsabilidade do Estado, improbidade, licitações, serviços públicos, bens públicos, LGPD', hits: 0, errors: 0, guesses: 0, annulled: 0, time: 0, blocks: 0, levelOverride: null, notebookUrl: '', notebooks: [] },
+        { id: 'af14', module: 'tarde', scopeTag: 'comum', name: 'Direito Constitucional', total: 8, topics: 'Direitos fundamentais, organização do Estado e dos Poderes, administração pública, controle externo, tributação e orçamento, ordem econômica e social', hits: 0, errors: 0, guesses: 0, annulled: 0, time: 0, blocks: 0, levelOverride: null, notebookUrl: '', notebooks: [] },
+        { id: 'af15', module: 'tarde', scopeTag: 'comum', name: 'Direito Previdenciário', total: 8, topics: 'Seguridade social, princípios constitucionais, legislação previdenciária, Regime Geral de Previdência Social, Lei nº 8.212/1991 (custeio), segurados, filiação e inscrição', hits: 0, errors: 0, guesses: 0, annulled: 0, time: 0, blocks: 0, levelOverride: null, notebookUrl: '', notebooks: [] },
+        { id: 'af16', module: 'tarde', scopeTag: 'comum', name: 'Legislação Tributária', total: 8, topics: 'II, IE, ITR, Imposto de Renda pessoa física e jurídica, IPI, IOF, PIS/Pasep, COFINS, CSLL, CIDEs', hits: 0, errors: 0, guesses: 0, annulled: 0, time: 0, blocks: 0, levelOverride: null, notebookUrl: '', notebooks: [] },
+        { id: 'af17', module: 'tarde', scopeTag: 'afrfb', name: 'Comércio Internacional', total: 8, topics: 'Matéria incluída pela 1ª retificação para Auditor-Fiscal', hits: 0, errors: 0, guesses: 0, annulled: 0, time: 0, blocks: 0, levelOverride: null, notebookUrl: '', notebooks: [] }
+      ]
+    };
+
+    const LEVEL_META = {
+      1: {
+        short: 'Nível 1 • Iniciante',
+        label: 'Nível 1 — Iniciante (Massificação)',
+        badgeCls: 'bg-sky-500/15 text-sky-700 dark:text-sky-300',
+        desc: 'Questões diretas sobre o conteúdo programático para fixar a base.'
+      },
+      2: {
+        short: 'Nível 2 • Intermediário',
+        label: 'Nível 2 — Intermediário (Reformulações)',
+        badgeCls: 'bg-amber-500/15 text-amber-700 dark:text-amber-300',
+        desc: 'Mesmos conceitos cobrados sob ângulos diferentes e mini-casos.'
+      },
+      3: {
+        short: 'Nível 3 • Avançado FGV',
+        label: 'Nível 3 — Avançado (Padrão FGV)',
+        badgeCls: 'bg-indigo-500/15 text-indigo-700 dark:text-indigo-300',
+        desc: 'Interpretação densa e blindagem contra pegadinhas clássicas da FGV.'
+      }
+    };
+
+    function normalizeNotebookUrl(raw) {
+      let val = String(raw || '').trim();
+      if (!val) return '';
+      if (!/^https?:\/\//i.test(val)) {
+        val = 'https://' + val;
+      }
+      // Corrige erro comum de digitação: notebook.google.com -> notebooklm.google.com
+      return val.replace(/^https?:\/\/notebook\.google\.com(\/|$)/i, 'https://notebooklm.google.com$1');
+    }
+
+    function parsePublicNotebookEntry(entry) {
+      if (!entry) return { notebookUrl: '', notebooks: [] };
+      if (typeof entry === 'string') {
+        const clean = normalizeNotebookUrl(entry);
+        return { notebookUrl: clean, notebooks: clean ? [{ id: 'nb_main', title: 'Caderno Completo', url: clean, level: 'all' }] : [] };
+      }
+      if (Array.isArray(entry)) {
+        const list = entry
+          .filter((n) => n && n.url)
+          .map((n, idx) => ({
+            id: n.id || ('nb_' + idx + '_' + Date.now()),
+            title: String(n.title || 'Caderno').trim(),
+            url: normalizeNotebookUrl(n.url),
+            level: n.level || 'all'
+          }));
+        return { notebookUrl: list[0] ? list[0].url : '', notebooks: list };
+      }
+      return { notebookUrl: '', notebooks: [] };
+    }
+
+    function getSubjectNotebooks(sub) {
+      if (Array.isArray(sub.notebooks) && sub.notebooks.length > 0) {
+        return sub.notebooks.filter((n) => n && n.url);
+      }
+      const single = normalizeNotebookUrl(sub.notebookUrl || '');
+      return single ? [{ id: 'nb_main', title: 'Caderno da Matéria', url: single, level: 'all' }] : [];
+    }
+
+    function isAdminSessionActive() {
+      if (!state.access.gateEnabled) return true;
+      const session = getSession();
+      return adminUnlockedInMemory || (session && session.type === 'admin');
+    }
+
+    function getDefaultState() {
+      const cloneRole = (role) => DEFAULT_SUBJECTS[role].map((s) => {
+        const pubEntry = PUBLIC_CONFIG.notebookLinks && PUBLIC_CONFIG.notebookLinks[role] && PUBLIC_CONFIG.notebookLinks[role][s.id];
+        const parsedNb = parsePublicNotebookEntry(pubEntry);
+        return {
+          ...s,
+          notebookUrl: parsedNb.notebookUrl,
+          notebooks: parsedNb.notebooks
+        };
+      });
+
+      return {
+        theme: 'dark',
+        role: 'atrfb',
+        view: 'overview',
+        publicHtmlUrl: PUBLIC_CONFIG.publicUrl || DEFAULT_PUBLIC_URL,
+        generalNotebookUrl: normalizeNotebookUrl(PUBLIC_CONFIG.generalNotebookUrl || ''),
+        visualChecked: false,
+        weeklyHours: 20,
+        notebookModuleFilter: 'all',
+        notebookLevelFilter: 'all',
+        notebookSearch: '',
+        checklist: {
+          atrfb: { s1: false, s2: false, s3: false, s4: false },
+          afrfb: { s1: false, s2: false, s3: false, s4: false }
+        },
+        subjects: {
+          atrfb: cloneRole('atrfb'),
+          afrfb: cloneRole('afrfb')
+        },
+        timer: { turn: 'manha', remaining: LIMIT_SECONDS },
+        access: {
+          adminEmail: PUBLIC_CONFIG.adminEmail || '',
+          gateEnabled: !!PUBLIC_CONFIG.gateEnabled,
+          salt: PUBLIC_CONFIG.salt || 'rfb-portal-2026-v1',
+          adminKeyHash: PUBLIC_CONFIG.adminKeyHash || '',
+          inviteSeed: PUBLIC_CONFIG.inviteSeed || 'rfb-seed-default',
+          approvedUsers: [],
+          revokedEmails: Array.isArray(PUBLIC_CONFIG.revokedEmails) ? [...PUBLIC_CONFIG.revokedEmails] : []
+        }
+      };
+    }
+
+    let state = getDefaultState();
+    let timerHandle = null;
+    let adminUnlockedInMemory = false;
+    let latestInviteCache = null;
+    let editingNotebookSubjectId = null;
+    let expandedTopicsMap = {};
+    let notebookLinksDirty = false;
+
+    // =========================================================================
+    // CRIPTOGRAFIA LEVE (SHA-256) PARA CÓDIGOS DE ACESSO & CHAVE MESTRA
+    // =========================================================================
+    async function sha256Hex(text) {
+      if (window.crypto && window.crypto.subtle) {
+        const enc = new TextEncoder().encode(text);
+        const buf = await window.crypto.subtle.digest('SHA-256', enc);
+        return Array.from(new Uint8Array(buf)).map((b) => b.toString(16).padStart(2, '0')).join('');
+      }
+      // Fallback determinístico caso aberto em contexto sem SubtleCrypto
+      let h1 = 0x811c9dc5;
+      let h2 = 0x01000193;
+      for (let i = 0; i < text.length; i++) {
+        const c = text.charCodeAt(i);
+        h1 = Math.imul(h1 ^ c, 0x01000193) >>> 0;
+        h2 = Math.imul(h2 ^ (c + i), 0x85ebca6b) >>> 0;
+      }
+      return (h1.toString(16).padStart(8, '0') + h2.toString(16).padStart(8, '0')).repeat(4);
+    }
+
+    async function computeAccessCode(email, seed, salt) {
+      const normalized = String(email || '').trim().toLowerCase();
+      const hex = await sha256Hex(`${normalized}::${seed || 'rfb-seed-default'}::${salt || 'rfb-portal-2026-v1'}`);
+      const part1 = hex.slice(0, 4).toUpperCase();
+      const part2 = hex.slice(4, 8).toUpperCase();
+      return `RFB-${part1}-${part2}`;
+    }
+
+    async function computeAdminKeyHash(rawKey, salt) {
+      return sha256Hex(`${String(rawKey || '')}::admin::${salt || 'rfb-portal-2026-v1'}`);
+    }
+
+    // =========================================================================
+    // PERSISTÊNCIA, MERGE SEGURO E DETECÇÃO DE ALTERAÇÕES (BOTÃO REDEFINIR)
+    // =========================================================================
+    function loadState() {
+      const defaults = getDefaultState();
+      try {
+        const raw = localStorage.getItem(STORE_KEY);
+        if (!raw) {
+          state = defaults;
+          return;
+        }
+        const parsed = JSON.parse(raw);
+
+        const mergeSubjects = (role) => {
+          const savedList = parsed.subjects && Array.isArray(parsed.subjects[role]) ? parsed.subjects[role] : defaults.subjects[role];
+          const defById = Object.fromEntries(DEFAULT_SUBJECTS[role].map((d) => [d.id, d]));
+          return savedList.map((s) => {
+            const defMeta = defById[s.id] || {};
+            const pubEntry = PUBLIC_CONFIG.notebookLinks && PUBLIC_CONFIG.notebookLinks[role] && PUBLIC_CONFIG.notebookLinks[role][s.id];
+            const parsedPub = parsePublicNotebookEntry(pubEntry);
+            const savedNbs = Array.isArray(s.notebooks) && s.notebooks.length > 0
+              ? s.notebooks.filter((n) => n && n.url).map((n, idx) => ({
+                  id: n.id || ('nb_' + idx),
+                  title: String(n.title || 'Caderno').trim(),
+                  url: normalizeNotebookUrl(n.url),
+                  level: n.level || 'all'
+                }))
+              : [];
+            const fallbackSingle = normalizeNotebookUrl(s.notebookUrl || '');
+            const finalNbs = savedNbs.length > 0
+              ? savedNbs
+              : (fallbackSingle ? [{ id: 'nb_main', title: 'Caderno Completo', url: fallbackSingle, level: 'all' }] : parsedPub.notebooks);
+            return {
+              id: s.id || ('s_' + Date.now()),
+              module: s.module || defMeta.module || 'tarde',
+              scopeTag: s.scopeTag || defMeta.scopeTag || role,
+              name: s.name || defMeta.name || 'Matéria',
+              topics: s.topics || defMeta.topics || '',
+              total: Number(s.total) || defMeta.total || 0,
+              hits: Number(s.hits) || 0,
+              errors: Number(s.errors) || 0,
+              guesses: Number(s.guesses) || 0,
+              annulled: Number(s.annulled) || 0,
+              time: Number(s.time) || 0,
+              blocks: Number(s.blocks) || 0,
+              levelOverride: s.levelOverride || null,
+              notebookUrl: finalNbs[0] ? finalNbs[0].url : '',
+              notebooks: finalNbs
+            };
+          });
+        };
+
+        const mergedRevoked = Array.from(new Set([
+          ...(PUBLIC_CONFIG.revokedEmails || []),
+          ...((parsed.access && parsed.access.revokedEmails) || [])
+        ].map((e) => String(e).toLowerCase().trim()).filter(Boolean)));
+
+        const rawSavedPub = normalizePublicSiteUrl(parsed.publicHtmlUrl || '');
+        const resolvedPub = (rawSavedPub && !isEphemeralUrl(rawSavedPub))
+          ? rawSavedPub
+          : normalizePublicSiteUrl(PUBLIC_CONFIG.publicUrl || DEFAULT_PUBLIC_URL);
+
+        state = {
+          ...defaults,
+          ...parsed,
+          publicHtmlUrl: resolvedPub || DEFAULT_PUBLIC_URL,
+          generalNotebookUrl: parsed.generalNotebookUrl || PUBLIC_CONFIG.generalNotebookUrl || '',
+          checklist: {
+            atrfb: { ...defaults.checklist.atrfb, ...((parsed.checklist && parsed.checklist.atrfb) || {}) },
+            afrfb: { ...defaults.checklist.afrfb, ...((parsed.checklist && parsed.checklist.afrfb) || {}) }
+          },
+          subjects: {
+            atrfb: mergeSubjects('atrfb'),
+            afrfb: mergeSubjects('afrfb')
+          },
+          timer: { ...defaults.timer, ...(parsed.timer || {}) },
+          access: {
+            ...defaults.access,
+            ...(parsed.access || {}),
+            adminEmail: (parsed.access && parsed.access.adminEmail) || PUBLIC_CONFIG.adminEmail || '',
+            adminKeyHash: (parsed.access && parsed.access.adminKeyHash) || PUBLIC_CONFIG.adminKeyHash || '',
+            inviteSeed: (parsed.access && parsed.access.inviteSeed && parsed.access.inviteSeed !== 'rfb-seed-default')
+              ? parsed.access.inviteSeed
+              : (PUBLIC_CONFIG.inviteSeed || 'seed-ober22symxw0i6y6'),
+            salt: (parsed.access && parsed.access.salt) || PUBLIC_CONFIG.salt || 'rfb-portal-2026-v1',
+            gateEnabled: (parsed.access && typeof parsed.access.gateEnabled === 'boolean') ? parsed.access.gateEnabled : !!PUBLIC_CONFIG.gateEnabled,
+            approvedUsers: (parsed.access && Array.isArray(parsed.access.approvedUsers)) ? parsed.access.approvedUsers : [],
+            revokedEmails: mergedRevoked
+          }
+        };
+      } catch (err) {
+        console.error('Erro ao ler estado:', err);
+        state = defaults;
+      }
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORE_KEY, JSON.stringify(state));
+      } catch (err) {
+        console.error('Erro ao salvar estado:', err);
+      }
+      updateResetButtonVisibility();
+    }
+
+    function hasPageChanges() {
+      const def = getDefaultState();
+      if (state.visualChecked) return true;
+      if (state.weeklyHours !== def.weeklyHours) return true;
+      if (state.timer.remaining !== LIMIT_SECONDS || state.timer.turn !== 'manha') return true;
+
+      for (const role of ['atrfb', 'afrfb']) {
+        const chk = state.checklist[role] || {};
+        if (Object.values(chk).some(Boolean)) return true;
+
+        const list = state.subjects[role] || [];
+        const defList = def.subjects[role];
+        if (list.length !== defList.length) return true;
+        for (let i = 0; i < list.length; i++) {
+          const s = list[i];
+          const d = defList[i];
+          if (
+            s.name !== d.name ||
+            Number(s.total) !== Number(d.total) ||
+            Number(s.hits) > 0 ||
+            Number(s.errors) > 0 ||
+            Number(s.guesses) > 0 ||
+            Number(s.annulled) > 0 ||
+            Number(s.time) > 0 ||
+            Number(s.blocks) > 0 ||
+            s.levelOverride !== null
+          ) {
+            return true;
+          }
+        }
+      }
+      return false;
+    }
+
+    function updateResetButtonVisibility() {
+      const btn = document.getElementById('btn-reset-changes');
+      if (!btn) return;
+      const changed = hasPageChanges();
+      btn.classList.toggle('hidden', !changed);
+      btn.classList.toggle('inline-flex', changed);
+    }
+
+    function openResetModal() {
+      document.getElementById('reset-modal').classList.remove('hidden');
+    }
+
+    function closeResetModal() {
+      document.getElementById('reset-modal').classList.add('hidden');
+    }
+
+    function confirmResetStudyData() {
+      pauseTimer();
+      const def = getDefaultState();
+      // Preserva configurações de acesso, tema e URLs do NotebookLM
+      const keepNotebook = (role) => def.subjects[role].map((d) => {
+        const existing = (state.subjects[role] || []).find((x) => x.id === d.id);
+        return existing ? { ...d, notebookUrl: existing.notebookUrl, notebooks: existing.notebooks } : d;
+      });
+
+      state.visualChecked = false;
+      state.weeklyHours = def.weeklyHours;
+      state.checklist = def.checklist;
+      state.timer = def.timer;
+      state.subjects = {
+        atrfb: keepNotebook('atrfb'),
+        afrfb: keepNotebook('afrfb')
+      };
+
+      closeResetModal();
+      saveState();
+      renderAll();
+      showToast('Dados de estudo redefinidos para o padrão!');
+    }
+
+    // =========================================================================
+    // CONTROLE DE ACESSO (GATEKEEPER + SESSÃO + MODAL ADMIN)
+    // =========================================================================
+    function getSession() {
+      try {
+        const raw = localStorage.getItem(SESSION_KEY);
+        return raw ? JSON.parse(raw) : null;
+      } catch (e) {
+        return null;
+      }
+    }
+
+    function saveSession(sessionObj) {
+      try {
+        localStorage.setItem(SESSION_KEY, JSON.stringify(sessionObj));
+      } catch (e) {}
+    }
+
+    function clearSession() {
+      try {
+        localStorage.removeItem(SESSION_KEY);
+      } catch (e) {}
+      adminUnlockedInMemory = false;
+    }
+
+    function isEmailRevoked(email) {
+      const norm = String(email || '').trim().toLowerCase();
+      return (state.access.revokedEmails || []).includes(norm);
+    }
+
+    async function checkInitialAccess() {
+      const params = new URLSearchParams(window.location.search);
+      const urlEmail = (params.get('email') || '').trim().toLowerCase();
+      const urlCode = (params.get('code') || '').trim().toUpperCase();
+
+      // Auto-login via Link Mágico recebido por e-mail
+      if (urlEmail && urlCode) {
+        if (isEmailRevoked(urlEmail)) {
+          showToast('Este acesso foi revogado pelo administrador.');
+        } else {
+          const expected = await computeAccessCode(urlEmail, state.access.inviteSeed, state.access.salt);
+          if (urlCode === expected) {
+            saveSession({ type: 'guest', email: urlEmail, code: urlCode, at: Date.now() });
+            // Limpa query string da barra de endereço sem recarregar
+            if (window.history && window.history.replaceState) {
+              window.history.replaceState({}, document.title, window.location.pathname);
+            }
+            showToast(`Bem-vindo! Acesso liberado para ${urlEmail}.`);
+          } else {
+            showToast('Código de acesso inválido para este e-mail.');
+          }
+        }
+      }
+
+      enforceAccessGate();
+    }
+
+    function enforceAccessGate() {
+      const overlay = document.getElementById('access-gate-overlay');
+      const session = getSession();
+      const gateOn = !!state.access.gateEnabled;
+
+      // Atualiza badge na sidebar
+      const badge = document.getElementById('session-badge');
+      const userLabel = document.getElementById('session-user-label');
+      const logoutBtn = document.getElementById('btn-logout-session');
+
+      if (!gateOn) {
+        overlay.classList.add('hidden');
+        const shellOpen = document.getElementById('app-shell');
+        if (shellOpen) shellOpen.removeAttribute('inert');
+        document.querySelectorAll('.admin-only').forEach((el) => el.classList.remove('hidden'));
+        badge.textContent = 'Aberto';
+        badge.className = 'px-2 py-0.5 rounded-full text-[10px] font-bold bg-emerald-500/15 text-emerald-700 dark:text-emerald-300';
+        userLabel.textContent = state.access.adminEmail ? `Admin: ${state.access.adminEmail}` : 'Acesso Livre (Configure no Escudo)';
+        logoutBtn.classList.add('hidden');
+        return;
+      }
+
+      // Gate ativado: verifica se sessão é válida
+      let allowed = false;
+      if (adminUnlockedInMemory || (session && session.type === 'admin')) {
+        allowed = true;
+        badge.textContent = 'Admin';
+        badge.className = 'px-2 py-0.5 rounded-full text-[10px] font-bold bg-indigo-500/15 text-indigo-700 dark:text-indigo-300';
+        userLabel.textContent = state.access.adminEmail || 'Administrador';
+        logoutBtn.classList.remove('hidden');
+      } else if (session && session.type === 'guest' && session.email && !isEmailRevoked(session.email)) {
+        allowed = true;
+        badge.textContent = 'Autorizado';
+        badge.className = 'px-2 py-0.5 rounded-full text-[10px] font-bold bg-sky-500/15 text-sky-700 dark:text-sky-300';
+        userLabel.textContent = session.email;
+        logoutBtn.classList.remove('hidden');
+      }
+
+      // Convidados não veem os botões de administração
+      const isGuest = allowed && !(adminUnlockedInMemory || (session && session.type === 'admin'));
+      document.querySelectorAll('.admin-only').forEach((el) => el.classList.toggle('hidden', isGuest));
+
+      const shell = document.getElementById('app-shell');
+      if (allowed) {
+        overlay.classList.add('hidden');
+        if (shell) shell.removeAttribute('inert');
+      } else {
+        badge.textContent = 'Bloqueado';
+        badge.className = 'px-2 py-0.5 rounded-full text-[10px] font-bold bg-rose-500/15 text-rose-600 dark:text-rose-400';
+        userLabel.textContent = 'Aguardando autorização';
+        logoutBtn.classList.add('hidden');
+        // Impede foco por teclado/leitor de tela no conteúdo atrás do portão
+        if (shell) shell.setAttribute('inert', '');
+        overlay.classList.remove('hidden');
+        const hint = document.getElementById('gate-admin-contact-hint');
+        hint.textContent = state.access.adminEmail
+          ? `O pedido será enviado para: ${state.access.adminEmail}`
+          : 'O administrador ainda não definiu o e-mail de contato.';
+      }
+      renderNotebookHub();
+    }
+
+    function switchGateTab(tab) {
+      const isReq = tab === 'request';
+      document.getElementById('gate-panel-request').classList.toggle('hidden', !isReq);
+      document.getElementById('gate-panel-code').classList.toggle('hidden', isReq);
+
+      const active = 'py-2 rounded-lg text-xs font-bold cursor-pointer bg-white dark:bg-slate-800 text-sky-600 dark:text-sky-300 shadow-sm';
+      const inactive = 'py-2 rounded-lg text-xs font-semibold cursor-pointer text-slate-500 dark:text-slate-400';
+      document.getElementById('gate-tab-request').className = isReq ? active : inactive;
+      document.getElementById('gate-tab-code').className = !isReq ? active : inactive;
+    }
+
+    function buildAccessRequestPayload() {
+      const name = (document.getElementById('req-name').value || '').trim();
+      const email = (document.getElementById('req-email').value || '').trim().toLowerCase();
+      const role = document.getElementById('req-role').value || 'Analista-Tributário (ATRFB)';
+      if (!name || !email || !email.includes('@')) {
+        showToast('Preencha seu nome e um e-mail válido.');
+        return null;
+      }
+      const subject = `[Portal RFB] Pedido de Acesso — ${name}`;
+      const body = `Olá!\n\nGostaria de solicitar acesso ao Portal de Estudos RFB e aos cadernos do NotebookLM.\n\n• Nome: ${name}\n• E-mail: ${email}\n• Cargo de interesse: ${role}\n\nAguardo o link/código de liberação. Obrigado!`;
+      return { name, email, role, subject, body };
+    }
+
+    function sendAccessRequestEmail() {
+      const data = buildAccessRequestPayload();
+      if (!data) return;
+      const adminEmail = (state.access.adminEmail || '').trim();
+      if (!adminEmail) {
+        copyToClipboard(data.body, 'Mensagem copiada! Envie para o administrador.');
+        return;
+      }
+      const mailto = `mailto:${encodeURIComponent(adminEmail)}?subject=${encodeURIComponent(data.subject)}&body=${encodeURIComponent(data.body)}`;
+      window.location.href = mailto;
+      showToast('Abrindo seu aplicativo de e-mail...');
+    }
+
+    function sendAccessRequestVia(provider) {
+      const data = buildAccessRequestPayload();
+      if (!data) return;
+      const adminEmail = (state.access.adminEmail || '').trim();
+      if (!adminEmail) {
+        copyToClipboard(data.body, 'E-mail do administrador não configurado. Mensagem copiada!');
+        return;
+      }
+      const url = provider === 'outlook'
+        ? `https://outlook.live.com/mail/0/deeplink/compose?to=${encodeURIComponent(adminEmail)}&subject=${encodeURIComponent(data.subject)}&body=${encodeURIComponent(data.body)}`
+        : `https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(adminEmail)}&su=${encodeURIComponent(data.subject)}&body=${encodeURIComponent(data.body)}`;
+      window.open(url, '_blank', 'noopener,noreferrer');
+      showToast(`Abrindo ${provider === 'outlook' ? 'Outlook Web' : 'Gmail Web'} já preenchido!`);
+    }
+
+    function copyAccessRequestMessage() {
+      const data = buildAccessRequestPayload();
+      if (!data) return;
+      const toLine = state.access.adminEmail ? `Para: ${state.access.adminEmail}\n` : '';
+      copyToClipboard(`${toLine}Assunto: ${data.subject}\n\n${data.body}`, 'Mensagem do pedido copiada!');
+    }
+
+    async function matchesAdminKey(rawInput) {
+      if (!state.access.adminKeyHash || !rawInput) return false;
+      const trimmed = String(rawInput).trim();
+      const hExact = await computeAdminKeyHash(trimmed, state.access.salt);
+      if (hExact === state.access.adminKeyHash) return true;
+      const hLower = await computeAdminKeyHash(trimmed.toLowerCase(), state.access.salt);
+      return hLower === state.access.adminKeyHash;
+    }
+
+    async function verifyGuestAccessCode() {
+      const email = (document.getElementById('login-email').value || '').trim().toLowerCase();
+      const rawSecret = (document.getElementById('login-code').value || '').trim();
+      if (!rawSecret) {
+        showToast('Informe o código de liberação (ou sua Chave Mestra).');
+        return;
+      }
+
+      // Se o administrador digitou sua Chave Mestra aqui mesmo, libera Modo Admin automaticamente!
+      if (await matchesAdminKey(rawSecret)) {
+        adminUnlockedInMemory = true;
+        saveSession({ type: 'admin', email: state.access.adminEmail || email || 'admin', at: Date.now() });
+        document.getElementById('login-code').value = '';
+        enforceAccessGate();
+        showToast('Modo Administrador desbloqueado!');
+        return;
+      }
+
+      if (!email) {
+        showToast('Informe seu e-mail autorizado e o código RFB-XXXX-XXXX.');
+        return;
+      }
+      if (isEmailRevoked(email)) {
+        showToast('Este e-mail teve o acesso revogado pelo administrador.');
+        return;
+      }
+      const code = rawSecret.toUpperCase();
+      const expected = await computeAccessCode(email, state.access.inviteSeed, state.access.salt);
+      if (code === expected) {
+        saveSession({ type: 'guest', email, code, at: Date.now() });
+        enforceAccessGate();
+        showToast('Acesso liberado! Bons estudos.');
+      } else {
+        showToast('Código incorreto para este e-mail. Confira o código RFB-XXXX-XXXX recebido.');
+      }
+    }
+
+    function toggleGateAdminBox() {
+      document.getElementById('gate-admin-box').classList.toggle('hidden');
+    }
+
+    async function unlockAsAdminFromGate() {
+      const rawKey = document.getElementById('gate-admin-key').value || '';
+      if (!rawKey) {
+        showToast('Digite sua Chave Mestra.');
+        return;
+      }
+      if (!state.access.adminKeyHash || (await matchesAdminKey(rawKey))) {
+        adminUnlockedInMemory = true;
+        saveSession({ type: 'admin', email: state.access.adminEmail || 'admin', at: Date.now() });
+        document.getElementById('gate-admin-key').value = '';
+        enforceAccessGate();
+        showToast('Modo Administrador desbloqueado!');
+      } else {
+        showToast('Chave Mestra incorreta.');
+      }
+    }
+
+    function logoutSession() {
+      clearSession();
+      enforceAccessGate();
+      showToast('Sessão encerrada.');
+    }
+
+    // Modal Administrar Acessos
+    function openAccessModal() {
+      const modal = document.getElementById('access-modal');
+      const needsUnlock = !!state.access.adminKeyHash && !adminUnlockedInMemory && !(getSession() && getSession().type === 'admin');
+
+      document.getElementById('admin-lock-screen').classList.toggle('hidden', !needsUnlock);
+      document.getElementById('admin-panel-content').classList.toggle('hidden', needsUnlock);
+
+      if (!needsUnlock) {
+        populateAdminModalFields();
+      }
+      modal.classList.remove('hidden');
+    }
+
+    function closeAccessModal() {
+      document.getElementById('access-modal').classList.add('hidden');
+    }
+
+    async function unlockAdminModal() {
+      const rawKey = document.getElementById('modal-admin-key-input').value || '';
+      if (await matchesAdminKey(rawKey)) {
+        adminUnlockedInMemory = true;
+        saveSession({ type: 'admin', email: state.access.adminEmail || 'admin', at: Date.now() });
+        document.getElementById('modal-admin-key-input').value = '';
+        document.getElementById('admin-lock-screen').classList.add('hidden');
+        document.getElementById('admin-panel-content').classList.remove('hidden');
+        populateAdminModalFields();
+        enforceAccessGate();
+        showToast('Painel de administração desbloqueado!');
+      } else {
+        showToast('Chave Mestra incorreta.');
+      }
+    }
+
+    function normalizePublicSiteUrl(raw) {
+      let val = String(raw || '').trim();
+      if (!val) return '';
+      if (!/^https?:\/\//i.test(val)) {
+        val = 'https://' + val;
+      }
+      try {
+        const u = new URL(val);
+        // 1) Link do painel app.netlify.com/projects/<slug> -> https://<slug>.netlify.app
+        if (u.hostname.toLowerCase() === 'app.netlify.com') {
+          const m = u.pathname.match(/^\/(?:projects|sites)\/([a-z0-9-]+)(?:\/|$)/i);
+          if (m && m[1]) {
+            return `https://${m[1].toLowerCase()}.netlify.app`;
+          }
+        }
+        // 2) Link de deploy preview <deployId>--<slug>.netlify.app -> https://<slug>.netlify.app
+        const cleanHost = u.hostname.toLowerCase().replace(/^[a-z0-9]+--(?=[a-z0-9-]+\.netlify\.app$)/i, '');
+        const cleanPath = u.pathname.replace(/\/index\.html$/i, '').replace(/\/+$/, '');
+        return `${u.protocol}//${cleanHost}${cleanPath}`;
+      } catch (e) {
+        return val.split('?')[0].split('#')[0].replace(/\/+$/, '');
+      }
+    }
+
+    function populateAdminModalFields() {
+      document.getElementById('adm-email-input').value = state.access.adminEmail || '';
+      document.getElementById('adm-gate-toggle').checked = !!state.access.gateEnabled;
+      document.getElementById('adm-master-key-input').value = '';
+      const autoLiveUrl = (window.location.protocol.startsWith('http') && !isEphemeralUrl(window.location.href))
+        ? normalizePublicSiteUrl(window.location.href)
+        : '';
+      document.getElementById('adm-public-url-input').value = state.publicHtmlUrl || autoLiveUrl || '';
+      renderAuthorizedUsersList();
+    }
+
+    function toggleGateProtection(enabled) {
+      if (enabled && !state.access.adminKeyHash && !(document.getElementById('adm-master-key-input').value || '').trim()) {
+        document.getElementById('adm-gate-toggle').checked = false;
+        showToast('Defina e salve sua Chave Mestra antes de ativar o bloqueio para terceiros.');
+        return;
+      }
+      state.access.gateEnabled = !!enabled;
+      saveState();
+      enforceAccessGate();
+      showToast(enabled ? 'Proteção por e-mail ATIVADA!' : 'Acesso aberto (sem bloqueio).');
+    }
+
+    async function saveAdminSettings() {
+      const email = (document.getElementById('adm-email-input').value || '').trim().toLowerCase();
+      const newKey = (document.getElementById('adm-master-key-input').value || '').trim();
+      const rawPubUrl = (document.getElementById('adm-public-url-input').value || '').trim();
+
+      if (email && !email.includes('@')) {
+        showToast('Digite um e-mail de administrador válido.');
+        return;
+      }
+      if (rawPubUrl) {
+        const cleanPub = normalizePublicSiteUrl(rawPubUrl);
+        if (isEphemeralUrl(cleanPub) || /seu-link-publico/i.test(cleanPub)) {
+          showToast('Informe o link real gerado pelo Netlify (clique em View deploy no Netlify e copie o endereço).');
+          return;
+        }
+        state.publicHtmlUrl = cleanPub;
+        document.getElementById('adm-public-url-input').value = cleanPub;
+      } else {
+        state.publicHtmlUrl = '';
+      }
+
+      state.access.adminEmail = email;
+
+      if (newKey) {
+        if (newKey.length < 4) {
+          showToast('Use uma Chave Mestra com pelo menos 4 caracteres.');
+          return;
+        }
+        state.access.adminKeyHash = await computeAdminKeyHash(newKey, state.access.salt);
+        if (state.access.inviteSeed === 'rfb-seed-default') {
+          state.access.inviteSeed = 'seed-' + Math.random().toString(36).slice(2, 10) + Date.now().toString(36);
+        }
+        adminUnlockedInMemory = true;
+        saveSession({ type: 'admin', email: email || 'admin', at: Date.now() });
+        document.getElementById('adm-master-key-input').value = '';
+      }
+
+      saveState();
+      enforceAccessGate();
+      showToast('Configurações de administrador salvas!');
+    }
+
+    function getBasePublicUrl() {
+      const typedInModal = document.getElementById('adm-public-url-input')
+        ? normalizePublicSiteUrl(document.getElementById('adm-public-url-input').value)
+        : '';
+      if (typedInModal && !isEphemeralUrl(typedInModal) && !/seu-link-publico/i.test(typedInModal)) {
+        return typedInModal;
+      }
+      const saved = normalizePublicSiteUrl(state.publicHtmlUrl);
+      if (saved && !isEphemeralUrl(saved) && !/seu-link-publico/i.test(saved)) {
+        return saved;
+      }
+      if (window.location.protocol.startsWith('http') && !isEphemeralUrl(window.location.href)) {
+        return normalizePublicSiteUrl(window.location.href);
+      }
+      return PUBLIC_CONFIG.publicUrl || DEFAULT_PUBLIC_URL;
+    }
+
+    function buildInviteDetails(name, email, code) {
+      const cleanBase = getBasePublicUrl().replace(/\/+$/, '');
+      const magicLink = `${cleanBase}/?email=${encodeURIComponent(email)}&code=${encodeURIComponent(code)}`;
+      const subject = 'Seu acesso ao Portal de Estudos RFB + NotebookLM foi liberado!';
+      const body =
+        `Olá, ${name || 'estudante'}!\n\n` +
+        `Seu acesso ao Portal de Estudos RFB foi aprovado.\n\n` +
+        `🔗 Link direto (basta clicar para entrar):\n${magicLink}\n\n` +
+        `🔑 Ou acesse ${cleanBase} e informe:\n` +
+        `• E-mail: ${email}\n` +
+        `• Código: ${code}\n\n` +
+        `📚 NotebookLM: dentro do portal, abra a aba "Plano & NotebookLM" para acessar os cadernos de cada matéria.\n\n` +
+        `Bons estudos!`;
+      const mailto = `mailto:${encodeURIComponent(email)}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+      const gmailUrl = `https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(email)}&su=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+      const outlookUrl = `https://outlook.live.com/mail/0/deeplink/compose?to=${encodeURIComponent(email)}&subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+      const whatsappUrl = `https://wa.me/?text=${encodeURIComponent(body)}`;
+      return { name, email, code, magicLink, subject, body, mailto, gmailUrl, outlookUrl, whatsappUrl };
+    }
+
+    async function authorizeUserByEmail() {
+      const baseCheck = getBasePublicUrl();
+      if (!baseCheck) {
+        const urlField = document.getElementById('adm-public-url-input');
+        if (urlField) urlField.focus();
+        showToast('Cole primeiro o Link Real do seu site no Netlify (campo azul acima) para o link do e-mail funcionar!');
+        return;
+      }
+      if (baseCheck !== state.publicHtmlUrl) {
+        state.publicHtmlUrl = baseCheck;
+      }
+
+      const name = (document.getElementById('invite-name').value || '').trim() || 'Convidado';
+      const email = (document.getElementById('invite-email').value || '').trim().toLowerCase();
+      if (!email || !email.includes('@')) {
+        showToast('Informe um e-mail válido para autorizar.');
+        return;
+      }
+
+      // Remove da lista de revogados caso já estivesse
+      state.access.revokedEmails = (state.access.revokedEmails || []).filter((e) => e !== email);
+
+      const code = await computeAccessCode(email, state.access.inviteSeed, state.access.salt);
+      const existing = state.access.approvedUsers.find((u) => u.email === email);
+      if (existing) {
+        existing.name = name;
+        existing.code = code;
+        existing.revoked = false;
+        existing.updatedAt = new Date().toLocaleDateString('pt-BR');
+      } else {
+        state.access.approvedUsers.unshift({
+          name,
+          email,
+          code,
+          revoked: false,
+          createdAt: new Date().toLocaleDateString('pt-BR')
+        });
+      }
+
+      document.getElementById('invite-name').value = '';
+      document.getElementById('invite-email').value = '';
+
+      latestInviteCache = buildInviteDetails(name, email, code);
+      document.getElementById('latest-invite-email').textContent = email;
+      document.getElementById('latest-invite-code').textContent = code;
+      const urlPrev = document.getElementById('latest-invite-url-preview');
+      if (urlPrev) urlPrev.value = latestInviteCache.magicLink;
+      document.getElementById('latest-invite-gmail').href = latestInviteCache.gmailUrl;
+      document.getElementById('latest-invite-outlook').href = latestInviteCache.outlookUrl;
+      document.getElementById('latest-invite-whatsapp').href = latestInviteCache.whatsappUrl;
+      document.getElementById('latest-invite-mailto').href = latestInviteCache.mailto;
+      document.getElementById('latest-invite-box').classList.remove('hidden');
+
+      saveState();
+      renderAuthorizedUsersList();
+      showToast(`Acesso gerado para ${email}!`);
+    }
+
+    function copyLatestInviteText() {
+      if (!latestInviteCache) return;
+      copyToClipboard(latestInviteCache.body, 'Mensagem de convite copiada!');
+    }
+
+    function copyLatestInviteLink() {
+      if (!latestInviteCache) return;
+      copyToClipboard(latestInviteCache.magicLink, 'Link mágico copiado!');
+    }
+
+    function renderAuthorizedUsersList() {
+      const list = state.access.approvedUsers || [];
+      const activeCount = list.filter((u) => !u.revoked && !isEmailRevoked(u.email)).length;
+      const sideBadge = document.getElementById('side-access-count');
+      if (sideBadge) sideBadge.textContent = String(activeCount);
+
+      const container = document.getElementById('authorized-users-list');
+      if (!container) return;
+
+      if (list.length === 0) {
+        container.innerHTML = `<div class="p-4 text-center text-xs text-slate-500 dark:text-slate-400">Nenhuma pessoa autorizada ainda. Adicione um e-mail acima para gerar o convite.</div>`;
+        return;
+      }
+
+      container.innerHTML = list.map((u) => {
+        const rev = !!u.revoked || isEmailRevoked(u.email);
+        const inv = buildInviteDetails(u.name, u.email, u.code);
+        return `
+          <div class="p-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 bg-white dark:bg-slate-900">
+            <div class="min-w-0">
+              <div class="flex items-center gap-2">
+                <span class="text-xs font-bold text-slate-900 dark:text-white truncate">${escapeHtml(u.name)}</span>
+                <span class="px-2 py-0.5 rounded-full text-[10px] font-bold ${rev ? 'bg-rose-500/15 text-rose-600 dark:text-rose-400' : 'bg-emerald-500/15 text-emerald-700 dark:text-emerald-300'}">${rev ? 'Revogado' : 'Ativo'}</span>
+              </div>
+              <div class="text-[11px] text-slate-500 dark:text-slate-400 truncate">${escapeHtml(u.email)} • <span class="font-mono font-semibold">${escapeHtml(u.code)}</span></div>
+            </div>
+            <div class="flex flex-wrap items-center gap-1.5 shrink-0">
+              ${!rev ? `
+                <a href="${escapeAttr(inv.gmailUrl)}" target="_blank" rel="noopener noreferrer" class="px-2.5 py-1 rounded-lg bg-emerald-500/15 text-emerald-700 dark:text-emerald-300 text-[11px] font-bold">Gmail ↗</a>
+                <a href="${escapeAttr(inv.outlookUrl)}" target="_blank" rel="noopener noreferrer" class="px-2.5 py-1 rounded-lg bg-sky-500/15 text-sky-700 dark:text-sky-300 text-[11px] font-bold">Outlook ↗</a>
+                <button type="button" onclick="copyUserMagicLink('${escapeAttr(u.email)}')" class="px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 text-[11px] font-semibold cursor-pointer">Copiar Link</button>
+                <button type="button" onclick="toggleRevokeUser('${escapeAttr(u.email)}', true)" class="px-2.5 py-1 rounded-lg bg-rose-500/10 hover:bg-rose-500/20 text-rose-600 dark:text-rose-400 text-[11px] font-bold cursor-pointer">Revogar</button>
+              ` : `
+                <button type="button" onclick="toggleRevokeUser('${escapeAttr(u.email)}', false)" class="px-2.5 py-1 rounded-lg bg-emerald-500/15 text-emerald-700 dark:text-emerald-300 text-[11px] font-bold cursor-pointer">Reativar</button>
+              `}
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function copyUserMagicLink(email) {
+      const u = (state.access.approvedUsers || []).find((x) => x.email === email);
+      if (!u) return;
+      const inv = buildInviteDetails(u.name, u.email, u.code);
+      copyToClipboard(inv.magicLink, `Link mágico de ${u.name} copiado!`);
+    }
+
+    function toggleRevokeUser(email, revoke) {
+      const norm = String(email || '').toLowerCase();
+      const u = (state.access.approvedUsers || []).find((x) => x.email === norm);
+      if (u) u.revoked = !!revoke;
+      if (revoke) {
+        if (!state.access.revokedEmails.includes(norm)) state.access.revokedEmails.push(norm);
+      } else {
+        state.access.revokedEmails = state.access.revokedEmails.filter((e) => e !== norm);
+      }
+      saveState();
+      renderAuthorizedUsersList();
+      showToast(revoke ? 'Acesso revogado! Re-exporte o index.html para aplicar no site publicado.' : 'Acesso reativado!');
+    }
+
+    function copyApprovedEmailsForNotebookLM() {
+      const emails = (state.access.approvedUsers || [])
+        .filter((u) => !u.revoked && !isEmailRevoked(u.email))
+        .map((u) => u.email);
+      if (emails.length === 0) {
+        showToast('Nenhum e-mail autorizado ainda. Adicione pessoas em "Administrar Acessos".');
+        return;
+      }
+      copyToClipboard(emails.join(', '), `${emails.length} e-mail(s) copiados! Cole no botão "Compartilhar" do NotebookLM.`);
+    }
+
+    // =========================================================================
+    // PUBLICAÇÃO & COMPARTILHAMENTO (BLOQUEIO DE URL EFÊMERA - BUG-001)
+    // =========================================================================
+    function isEphemeralUrl(url) {
+      const u = String(url || '').toLowerCase();
+      return (
+        u.includes('usercontent.goog') ||
+        u.includes('app.netlify.com') ||
+        u.startsWith('blob:') ||
+        u.startsWith('about:') ||
+        u.startsWith('file:') ||
+        /[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}/i.test(u)
+      );
+    }
+
+    function openPublishModal() {
+      document.getElementById('public-html-url-input').value = state.publicHtmlUrl || '';
+      renderModalQr();
+      document.getElementById('publish-modal').classList.remove('hidden');
+    }
+
+    function closePublishModal() {
+      document.getElementById('publish-modal').classList.add('hidden');
+    }
+
+    function savePublicHtmlUrl() {
+      const raw = (document.getElementById('public-html-url-input').value || '').trim();
+      const val = normalizePublicSiteUrl(raw);
+      if (val && (isEphemeralUrl(val) || /seu-link-publico/i.test(val))) {
+        showToast('Esse link é privado/temporário (ex.: app.netlify.com). Clique em "View deploy" no Netlify e use o link terminado em .netlify.app!');
+        return;
+      }
+      state.publicHtmlUrl = val;
+      document.getElementById('public-html-url-input').value = val;
+      const admInput = document.getElementById('adm-public-url-input');
+      if (admInput) admInput.value = val;
+      saveState();
+      renderModalQr();
+      renderAuthorizedUsersList();
+      showToast(val ? `Link público salvo: ${val}` : 'Link público removido.');
+    }
+
+    function renderModalQr() {
+      const box = document.getElementById('modal-qr-box');
+      const url = (state.publicHtmlUrl || '').trim();
+      if (!url) {
+        box.classList.add('hidden');
+        return;
+      }
+      box.classList.remove('hidden');
+      const linkEl = document.getElementById('modal-active-link');
+      linkEl.href = url;
+      linkEl.textContent = url;
+
+      const waEl = document.getElementById('modal-wa-link');
+      waEl.href = `https://wa.me/?text=${encodeURIComponent('Acesse o Portal de Estudos RFB:\n' + url)}`;
+
+      const qrContainer = document.getElementById('modal-qr-svg');
+      try {
+        if (typeof qrcode === 'function') {
+          const qr = qrcode(0, 'M');
+          qr.addData(url);
+          qr.make();
+          qrContainer.innerHTML = qr.createSvgTag({ cellSize: 3, margin: 1, scalable: true });
+          const svg = qrContainer.querySelector('svg');
+          if (svg) {
+            svg.setAttribute('width', '84');
+            svg.setAttribute('height', '84');
+          }
+        }
+      } catch (e) {
+        qrContainer.innerHTML = '';
+      }
+    }
+
+    function copySavedHtmlLink() {
+      if (!state.publicHtmlUrl) return;
+      copyToClipboard(state.publicHtmlUrl, 'Link público copiado!');
+    }
+
+    function downloadPublishableHtml() {
+      try {
+        // Monta bloco PUBLIC_CONFIG atualizado (sem expor segredos em texto puro)
+        const nbLinks = { atrfb: {}, afrfb: {} };
+        for (const role of ['atrfb', 'afrfb']) {
+          (state.subjects[role] || []).forEach((s) => {
+            const list = getSubjectNotebooks(s);
+            if (list.length > 0) {
+              nbLinks[role][s.id] = list.map((n) => ({
+                title: n.title || 'Caderno',
+                url: normalizeNotebookUrl(n.url),
+                level: n.level || 'all'
+              }));
+            }
+          });
+        }
+
+        const exportCfg = {
+          adminEmail: state.access.adminEmail || '',
+          publicUrl: state.publicHtmlUrl || '',
+          gateEnabled: !!state.access.gateEnabled,
+          salt: state.access.salt || 'rfb-portal-2026-v1',
+          adminKeyHash: state.access.adminKeyHash || '',
+          inviteSeed: state.access.inviteSeed || 'rfb-seed-default',
+          revokedEmails: state.access.revokedEmails || [],
+          generalNotebookUrl: state.generalNotebookUrl || '',
+          notebookLinks: nbLinks
+        };
+
+        // Clona o documento, remove estilos dinâmicos injetados pelo Tailwind CDN e limpa dados de sessão
+        const clone = document.documentElement.cloneNode(true);
+        const styles = clone.querySelectorAll('head style');
+        styles.forEach((st, idx) => {
+          if (idx > 0) st.remove();
+        });
+        ['access-gate-overlay', 'access-modal', 'publish-modal', 'reset-modal', 'latest-invite-box'].forEach((id) => {
+          const el = clone.querySelector('#' + id);
+          if (el) el.classList.add('hidden');
+        });
+        ['toast-box', 'authorized-users-list', 'overview-quick-pdfs', 'notebook-subjects-grid', 'pdfs-main-grid', 'focus-checklist-list', 'plan-subjects-tbody', 'plan-distribution-grid'].forEach((id) => {
+          const el = clone.querySelector('#' + id);
+          if (el) el.innerHTML = '';
+        });
+        const shellClone = clone.querySelector('#app-shell');
+        if (shellClone) shellClone.removeAttribute('inert');
+
+        let htmlDoc = '<!DOCTYPE html>\n' + clone.outerHTML;
+        const cfgBlock = `/* PUBLIC_CONFIG_START */\n    const PUBLIC_CONFIG = ${JSON.stringify(exportCfg, null, 2)};\n    /* PUBLIC_CONFIG_END */`;
+        htmlDoc = htmlDoc.replace(/\/\* PUBLIC_CONFIG_START \*\/[\s\S]*?\/\* PUBLIC_CONFIG_END \*\//, cfgBlock);
+
+        const blob = new Blob([htmlDoc], { type: 'text/html;charset=utf-8' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = 'index.html';
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        URL.revokeObjectURL(url);
+        notebookLinksDirty = false;
+        const admBar = document.getElementById('notebook-admin-bar');
+        if (admBar) admBar.classList.add('hidden');
+        showToast('index.html publicável baixado! Arraste no Netlify Drop ou Tiiny.host.');
+      } catch (err) {
+        console.error('Erro ao exportar HTML:', err);
+        showToast('Não foi possível exportar o arquivo.');
+      }
+    }
+
+    // =========================================================================
+    // HUB NOTEBOOKLM & MODO PLANO INCREMENTAL (3 NÍVEIS)
+    // =========================================================================
+    function getSubjectLevel(sub) {
+      if (sub.levelOverride === 1 || sub.levelOverride === 2 || sub.levelOverride === 3) {
+        return sub.levelOverride;
+      }
+      const b = Number(sub.blocks) || 0;
+      if (b >= 10) return 3;
+      if (b >= 5) return 2;
+      return 1;
+    }
+
+    function updateGeneralNotebookUrl(val) {
+      const clean = normalizeNotebookUrl(val);
+      state.generalNotebookUrl = clean;
+      const el = document.getElementById('general-notebook-url');
+      if (el) el.value = clean;
+      notebookLinksDirty = true;
+      saveState();
+      renderNotebookHub();
+      showToast(clean ? 'Link do Caderno Geral salvo!' : 'Link do Caderno Geral removido.');
+    }
+
+    function openGeneralNotebook() {
+      const url = normalizeNotebookUrl(state.generalNotebookUrl || '');
+      if (!url) {
+        showToast('O administrador ainda não cadastrou o link do Caderno Geral.');
+        return;
+      }
+      window.open(url, '_blank', 'noopener,noreferrer');
+    }
+
+    function setModuleFilter(mod) {
+      state.notebookModuleFilter = mod;
+      renderNotebookHub();
+    }
+
+    function setLevelFilter(lvl) {
+      state.notebookLevelFilter = lvl;
+      renderNotebookHub();
+    }
+
+    function setNotebookSearch(q) {
+      state.notebookSearch = String(q || '').toLowerCase();
+      renderNotebookHub();
+    }
+
+    function toggleSubjectTopics(id) {
+      expandedTopicsMap[id] = !expandedTopicsMap[id];
+      renderNotebookHub();
+    }
+
+    function toggleNotebookEditor(id) {
+      if (!isAdminSessionActive()) return;
+      editingNotebookSubjectId = editingNotebookSubjectId === id ? null : id;
+      renderNotebookHub();
+    }
+
+    function addSubjectNotebookLink(id) {
+      if (!isAdminSessionActive()) return;
+      const item = (state.subjects[state.role] || []).find((s) => s.id === id);
+      if (!item) return;
+      const titleEl = document.getElementById(`nb-add-title-${id}`);
+      const urlEl = document.getElementById(`nb-add-url-${id}`);
+      const lvlEl = document.getElementById(`nb-add-lvl-${id}`);
+      const rawUrl = (urlEl ? urlEl.value : '').trim();
+      if (!rawUrl) {
+        showToast('Cole a URL do caderno no NotebookLM.');
+        if (urlEl) urlEl.focus();
+        return;
+      }
+      const cleanUrl = normalizeNotebookUrl(rawUrl);
+      const title = (titleEl ? titleEl.value : '').trim() || 'Caderno Completo';
+      const level = lvlEl ? lvlEl.value : 'all';
+
+      if (!Array.isArray(item.notebooks)) item.notebooks = [];
+      item.notebooks.push({
+        id: 'nb_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6),
+        title,
+        url: cleanUrl,
+        level
+      });
+      item.notebookUrl = item.notebooks[0].url;
+      notebookLinksDirty = true;
+      saveState();
+      renderNotebookHub();
+      showToast(`Link "${title}" adicionado em ${item.name}!`);
+    }
+
+    function removeSubjectNotebookLink(subjectId, nbId) {
+      if (!isAdminSessionActive()) return;
+      const item = (state.subjects[state.role] || []).find((s) => s.id === subjectId);
+      if (!item) return;
+      item.notebooks = getSubjectNotebooks(item).filter((n) => n.id !== nbId);
+      item.notebookUrl = item.notebooks[0] ? item.notebooks[0].url : '';
+      notebookLinksDirty = true;
+      saveState();
+      renderNotebookHub();
+      showToast('Link removido.');
+    }
+
+    function changeSubjectBlocks(id, delta) {
+      const item = (state.subjects[state.role] || []).find((s) => s.id === id);
+      if (!item) return;
+      const oldLvl = getSubjectLevel(item);
+      item.blocks = Math.max(0, (Number(item.blocks) || 0) + delta);
+      const newLvl = getSubjectLevel(item);
+      saveState();
+      renderNotebookHub();
+      if (newLvl > oldLvl) {
+        showToast(`Parabéns! ${item.name} avançou para o ${LEVEL_META[newLvl].short}!`);
+      }
+    }
+
+    function setSubjectManualLevel(id, val) {
+      const item = (state.subjects[state.role] || []).find((s) => s.id === id);
+      if (!item) return;
+      item.levelOverride = val === 'auto' ? null : parseInt(val, 10);
+      saveState();
+      renderNotebookHub();
+    }
+
+    function copyFormulaPrompt(id) {
+      const item = (state.subjects[state.role] || []).find((s) => s.id === id);
+      if (!item) return;
+      const lvl = getSubjectLevel(item);
+      const cargo = state.role === 'atrfb' ? 'Analista-Tributário da Receita Federal (ATRFB)' : 'Auditor-Fiscal da Receita Federal (AFRFB)';
+
+      const levelDirectives = {
+        1: 'NÍVEL 1 — INICIANTE (MASSIFICAÇÃO): Gere 10 questões objetivas diretas (A a E) estritamente baseadas nas fontes deste caderno para fixação de conceitos, definições legais e regras centrais. Ao final, forneça gabarito comentado indicando a citação exata da fonte.',
+        2: 'NÍVEL 2 — INTERMEDIÁRIO (REFORMULAÇÕES): Gere 8 questões objetivas (A a E) cobrando os mesmos conceitos sob ângulos diferentes, comparações entre institutos e pequenos casos práticos. Destaque por que cada alternativa incorreta está errada.',
+        3: 'NÍVEL 3 — AVANÇADO (PADRÃO FGV): Gere 6 questões inéditas estilo FGV de alta complexidade com interpretação densa, casos concretos e blindagem contra pegadinhas clássicas (ex.: exceções legais, prazos, competências e distinguir fato ocorrido de provisão/estimativa). Inclua gabarito comentado detalhado com armadilhas da banca.'
+      };
+
+      const prompt =
+        `Atue como examinador da banca FGV para o concurso de ${cargo}.\n` +
+        `Disciplina: ${item.name}.\n` +
+        (item.topics ? `Temas principais: ${item.topics}.\n` : '') +
+        `Bloco atual: ${item.blocks} bloco(s) concluído(s).\n\n` +
+        `${levelDirectives[lvl]}\n\n` +
+        `Use exclusivamente os materiais carregados neste caderno do NotebookLM e cite os trechos correspondentes na correção.`;
+
+      copyToClipboard(prompt, `Prompt FGV (${LEVEL_META[lvl].short}) copiado! Cole no NotebookLM.`);
+    }
+
+    function exportNotebookGuideHtml() {
+      const roleTitle = state.role === 'atrfb' ? 'Analista-Tributário (ATRFB)' : 'Auditor-Fiscal (AFRFB)';
+      const list = state.subjects[state.role] || [];
+      const rows = list.map((s) => {
+        const lvl = getSubjectLevel(s);
+        const nbs = getSubjectNotebooks(s);
+        const linksHtml = nbs.length > 0
+          ? nbs.map((n) => `<a href="${escapeAttr(n.url)}" target="_blank" style="display:inline-block;margin:2px 6px 2px 0;color:#0284c7;font-weight:700;">${escapeHtml(n.title)} ↗</a>`).join('<br>')
+          : `<span style="color:#94a3b8;">Sem link cadastrado</span>`;
+        const modLabel = s.module === 'manha' ? 'Manhã (Mód. I)' : 'Tarde (Mód. II)';
+        return `<tr><td style="padding:10px;border-bottom:1px solid #e2e8f0;"><strong>${escapeHtml(s.name)}</strong><br><small style="color:#64748b;">${modLabel} • ${s.total}Q</small></td><td style="padding:10px;border-bottom:1px solid #e2e8f0;">${LEVEL_META[lvl].short} (${s.blocks} blocos)</td><td style="padding:10px;border-bottom:1px solid #e2e8f0;">${linksHtml}</td></tr>`;
+      }).join('');
+
+      const doc = `<!DOCTYPE html><html lang="pt-BR"><head><meta charset="UTF-8"><title>Guia NotebookLM — ${roleTitle}</title></head><body style="font-family:Inter,system-ui,sans-serif;max-width:860px;margin:32px auto;padding:0 16px;color:#0f172a;"><h1>Guia de Cadernos NotebookLM — ${roleTitle}</h1>${state.generalNotebookUrl ? `<p><strong>Caderno Geral:</strong> <a href="${escapeAttr(state.generalNotebookUrl)}" target="_blank">${escapeHtml(state.generalNotebookUrl)}</a></p>` : ''}<table style="width:100%;border-collapse:collapse;margin-top:16px;"><thead><tr style="text-align:left;border-bottom:2px solid #cbd5e1;"><th style="padding:10px;">Matéria</th><th style="padding:10px;">Progresso</th><th style="padding:10px;">Cadernos NotebookLM</th></tr></thead><tbody>${rows}</tbody></table></body></html>`;
+      const blob = new Blob([doc], { type: 'text/html;charset=utf-8' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `guia-notebooklm-${state.role}.html`;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+      showToast('Guia NotebookLM (.html) exportado!');
+    }
+
+    function renderNotebookCard(s, isAdmin) {
+      const lvl = getSubjectLevel(s);
+      const meta = LEVEL_META[lvl];
+      const blocks = Number(s.blocks) || 0;
+      const nextGoal = lvl === 1 ? 5 : lvl === 2 ? 10 : 15;
+      const pct = Math.min(100, Math.round((blocks / nextGoal) * 100));
+      const nbs = getSubjectNotebooks(s);
+      const isEditing = isAdmin && editingNotebookSubjectId === s.id;
+      const showTopics = !!expandedTopicsMap[s.id];
+
+      const scopeBadge = s.scopeTag === 'comum'
+        ? `<span class="px-2 py-0.5 rounded-md text-[10px] font-bold bg-emerald-500/15 text-emerald-700 dark:text-emerald-300">Comum</span>`
+        : s.scopeTag === 'atrfb'
+          ? `<span class="px-2 py-0.5 rounded-md text-[10px] font-bold bg-sky-500/15 text-sky-700 dark:text-sky-300">Exclusiva ATRFB</span>`
+          : `<span class="px-2 py-0.5 rounded-md text-[10px] font-bold bg-indigo-500/15 text-indigo-700 dark:text-indigo-300">Exclusiva AFRFB</span>`;
+
+      const lvlLabelShort = (code) => code === '1' ? 'N1' : code === '2' ? 'N2' : code === '3' ? 'N3' : 'Geral';
+
+      const linksBlock = nbs.length > 0
+        ? `<div class="space-y-2">
+            ${nbs.map((n) => `
+              <div class="flex items-center gap-2">
+                <a href="${escapeAttr(n.url)}" target="_blank" rel="noopener noreferrer"
+                  class="flex-1 flex items-center justify-between gap-2 px-3 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white text-xs font-bold transition-colors">
+                  <span class="truncate">📖 ${escapeHtml(n.title)}</span>
+                  <span class="flex items-center gap-1.5 shrink-0">
+                    ${n.level && n.level !== 'all' ? `<span class="px-1.5 py-0.5 rounded bg-white/20 text-[10px]">${lvlLabelShort(String(n.level))}</span>` : ''}
+                    <span>↗</span>
+                  </span>
+                </a>
+                ${isEditing ? `<button type="button" onclick="removeSubjectNotebookLink('${s.id}', '${escapeAttr(n.id)}')" class="p-2 rounded-xl bg-rose-500/10 hover:bg-rose-500/20 text-rose-600 dark:text-rose-400 text-xs font-bold cursor-pointer" title="Remover link">✕</button>` : ''}
+              </div>
+            `).join('')}
+          </div>`
+        : `<div class="px-3 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-950 border border-dashed border-slate-300 dark:border-slate-700 text-[11px] text-slate-500 dark:text-slate-400 text-center">
+            ${isAdmin ? 'Nenhum caderno cadastrado ainda. Clique em <strong>Editar Links</strong> abaixo.' : 'Material em preparação pelo administrador.'}
+          </div>`;
+
+      const editorPanel = isEditing
+        ? `<div class="p-3.5 rounded-xl bg-slate-50 dark:bg-slate-950 border border-indigo-300 dark:border-indigo-500/40 space-y-2.5">
+            <div class="text-[11px] font-bold text-indigo-700 dark:text-indigo-300">Adicionar novo caderno / tema do NotebookLM</div>
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-2">
+              <input id="nb-add-title-${s.id}" type="text" placeholder="Ex.: Caderno Completo ou Crase" class="sm:col-span-2 bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 focus:border-indigo-500 rounded-lg px-2.5 py-1.5 text-xs text-slate-900 dark:text-white focus:outline-none">
+              <select id="nb-add-lvl-${s.id}" class="bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 rounded-lg px-2 py-1.5 text-xs text-slate-700 dark:text-slate-200 focus:outline-none">
+                <option value="all">Geral</option>
+                <option value="1">Nível 1</option>
+                <option value="2">Nível 2</option>
+                <option value="3">Nível 3</option>
+              </select>
+            </div>
+            <input id="nb-add-url-${s.id}" type="url" placeholder="https://notebooklm.google.com/notebook/..." class="w-full bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 focus:border-indigo-500 rounded-lg px-2.5 py-1.5 text-xs text-slate-900 dark:text-white focus:outline-none">
+            <div class="flex justify-end gap-2">
+              <button type="button" onclick="toggleNotebookEditor('${s.id}')" class="px-3 py-1.5 rounded-lg bg-slate-200 dark:bg-slate-800 text-slate-700 dark:text-slate-200 text-[11px] font-semibold cursor-pointer">Fechar</button>
+              <button type="button" onclick="addSubjectNotebookLink('${s.id}')" class="px-3.5 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white text-[11px] font-bold cursor-pointer">+ Salvar Link</button>
+            </div>
+          </div>`
+        : '';
+
+      return `
+        <div class="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-5 flex flex-col justify-between gap-4">
+          <div class="space-y-3">
+            <!-- Cabeçalho -->
+            <div class="flex items-start justify-between gap-2">
+              <div class="min-w-0">
+                <div class="flex flex-wrap items-center gap-1.5 mb-1">
+                  <span class="px-2 py-0.5 rounded-md text-[10px] font-extrabold bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200">${s.total} Q</span>
+                  ${scopeBadge}
+                </div>
+                <h4 class="text-sm font-extrabold text-slate-900 dark:text-white leading-snug">${escapeHtml(s.name)}</h4>
+              </div>
+              <span class="px-2.5 py-1 rounded-lg text-[10px] font-bold shrink-0 ${meta.badgeCls}">${meta.short}</span>
+            </div>
+
+            <!-- Temas do Edital (recolhível) -->
+            ${s.topics ? `
+              <div>
+                <button type="button" onclick="toggleSubjectTopics('${s.id}')" class="text-[11px] font-semibold text-sky-600 dark:text-sky-400 hover:underline cursor-pointer">
+                  ${showTopics ? 'Ocultar temas do edital ▴' : 'Ver temas do edital ▾'}
+                </button>
+                ${showTopics ? `<p class="mt-1.5 p-2.5 rounded-xl bg-slate-50 dark:bg-slate-950/70 border border-slate-200 dark:border-slate-800 text-[11px] text-slate-600 dark:text-slate-300 leading-relaxed">${escapeHtml(s.topics)}</p>` : ''}
+              </div>
+            ` : ''}
+
+            <!-- Links dos Cadernos NotebookLM -->
+            ${linksBlock}
+            ${editorPanel}
+          </div>
+
+          <!-- Rodapé: Progresso Individual + Prompt FGV + Editar (Admin) -->
+          <div class="space-y-2.5 pt-3 border-t border-slate-100 dark:border-slate-800">
+            <div class="flex items-center justify-between gap-2">
+              <div class="flex items-center gap-1.5">
+                <button type="button" onclick="changeSubjectBlocks('${s.id}', -1)" class="w-7 h-7 rounded-lg bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-xs font-bold cursor-pointer">−</button>
+                <span class="px-2 py-1 rounded-lg bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 text-[11px] font-extrabold">${blocks} bl.</span>
+                <button type="button" onclick="changeSubjectBlocks('${s.id}', 1)" class="px-2.5 h-7 rounded-lg bg-sky-600 hover:bg-sky-500 text-white text-[11px] font-bold cursor-pointer">+1 Bloco</button>
+              </div>
+              <select onchange="setSubjectManualLevel('${s.id}', this.value)" class="bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 rounded-lg px-2 py-1 text-[11px] font-semibold text-slate-600 dark:text-slate-300 focus:outline-none cursor-pointer">
+                <option value="auto" ${s.levelOverride === null ? 'selected' : ''}>Automático</option>
+                <option value="1" ${s.levelOverride === 1 ? 'selected' : ''}>Fixar N1</option>
+                <option value="2" ${s.levelOverride === 2 ? 'selected' : ''}>Fixar N2</option>
+                <option value="3" ${s.levelOverride === 3 ? 'selected' : ''}>Fixar N3</option>
+              </select>
+            </div>
+            <div class="w-full h-1.5 rounded-full bg-slate-200 dark:bg-slate-800 overflow-hidden">
+              <div class="h-full bg-indigo-500 transition-all duration-300" style="width: ${pct}%"></div>
+            </div>
+            <div class="flex flex-wrap gap-2">
+              <button type="button" onclick="copyFormulaPrompt('${s.id}')" class="flex-1 py-2 px-3 rounded-xl bg-sky-500/15 hover:bg-sky-500/25 text-sky-700 dark:text-sky-300 text-xs font-bold cursor-pointer">
+                ✨ Prompt FGV (${meta.short.split('•')[0].trim()})
+              </button>
+              ${isAdmin ? `
+                <button type="button" onclick="toggleNotebookEditor('${s.id}')" class="py-2 px-3 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 text-xs font-bold cursor-pointer">
+                  ${isEditing ? 'Fechar Edição' : '✏️ Editar Links'}
+                </button>
+              ` : ''}
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderNotebookHub() {
+      const list = state.subjects[state.role] || [];
+      const linkedCount = list.filter((s) => getSubjectNotebooks(s).length > 0).length;
+      const totalBlocks = list.reduce((acc, s) => acc + (Number(s.blocks) || 0), 0);
+      const isAdmin = isAdminSessionActive();
+
+      document.getElementById('nav-notebook-pill').textContent = `${linkedCount}/${list.length}`;
+      document.getElementById('ov-notebooks').textContent = `${linkedCount}/${list.length}`;
+      document.getElementById('ov-blocks').textContent = `${totalBlocks} bloco(s) concluído(s)`;
+
+      const genInput = document.getElementById('general-notebook-url');
+      if (genInput) genInput.value = state.generalNotebookUrl || '';
+      const genHint = document.getElementById('general-notebook-guest-hint');
+      if (genHint) {
+        genHint.classList.toggle('hidden', isAdmin);
+        genHint.textContent = state.generalNotebookUrl
+          ? 'Caderno geral disponível — clique ao lado para abrir no NotebookLM.'
+          : 'Caderno geral ainda não configurado pelo administrador.';
+      }
+
+      const admBar = document.getElementById('notebook-admin-bar');
+      if (admBar) admBar.classList.toggle('hidden', !(isAdmin && notebookLinksDirty));
+
+      // Estilo filtros de módulo
+      ['all', 'manha', 'tarde', 'linked'].forEach((m) => {
+        const el = document.getElementById(`filter-mod-${m}`);
+        if (!el) return;
+        const active = (state.notebookModuleFilter || 'all') === m;
+        el.className = active
+          ? 'px-3 py-1.5 rounded-lg text-xs font-bold bg-indigo-600 text-white cursor-pointer'
+          : 'px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 cursor-pointer';
+      });
+
+      // Estilo filtros de nível
+      ['all', 1, 2, 3].forEach((f) => {
+        const el = document.getElementById(`filter-lvl-${f}`);
+        if (!el) return;
+        const active = state.notebookLevelFilter === f;
+        el.className = active
+          ? 'px-2.5 py-1 rounded-lg text-[11px] font-bold bg-sky-600 text-white cursor-pointer'
+          : 'px-2.5 py-1 rounded-lg text-[11px] font-semibold bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 cursor-pointer';
+      });
+
+      const q = (state.notebookSearch || '').trim();
+      const filtered = list.filter((s) => {
+        const lvl = getSubjectLevel(s);
+        const mod = s.module || 'tarde';
+        const modFilter = state.notebookModuleFilter || 'all';
+        if (modFilter === 'manha' && mod !== 'manha') return false;
+        if (modFilter === 'tarde' && mod !== 'tarde') return false;
+        if (modFilter === 'linked' && getSubjectNotebooks(s).length === 0) return false;
+        if (state.notebookLevelFilter !== 'all' && lvl !== state.notebookLevelFilter) return false;
+        if (q) {
+          const hay = `${s.name} ${s.topics || ''}`.toLowerCase();
+          if (!hay.includes(q)) return false;
+        }
+        return true;
+      });
+
+      const grid = document.getElementById('notebook-subjects-grid');
+      if (filtered.length === 0) {
+        grid.innerHTML = `<div class="p-8 text-center rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-xs text-slate-500">Nenhuma matéria encontrada para este filtro.</div>`;
+        return;
+      }
+
+      const manhaList = filtered.filter((s) => (s.module || 'tarde') === 'manha');
+      const tardeList = filtered.filter((s) => (s.module || 'tarde') !== 'manha');
+      const isAt = state.role === 'atrfb';
+      const manhaTotal = manhaList.reduce((a, b) => a + (Number(b.total) || 0), 0);
+      const tardeTotal = tardeList.reduce((a, b) => a + (Number(b.total) || 0), 0);
+
+      let htmlOut = '';
+      if (manhaList.length > 0) {
+        htmlOut += `
+          <div class="space-y-3">
+            <div class="flex items-center justify-between gap-2 px-1">
+              <h3 class="text-sm font-extrabold text-slate-900 dark:text-white">☀️ Manhã — Módulo I (Conhecimentos Básicos)</h3>
+              <span class="px-2.5 py-0.5 rounded-full bg-sky-500/15 text-sky-700 dark:text-sky-300 text-[11px] font-bold">${manhaList.length} matérias • ${manhaTotal} Q</span>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+              ${manhaList.map((s) => renderNotebookCard(s, isAdmin)).join('')}
+            </div>
+          </div>
+        `;
+      }
+      if (tardeList.length > 0) {
+        htmlOut += `
+          <div class="space-y-3">
+            <div class="flex flex-wrap items-center justify-between gap-2 px-1">
+              <h3 class="text-sm font-extrabold text-slate-900 dark:text-white">🌆 Tarde — Módulo II (Conhecimentos Específicos)</h3>
+              <span class="px-2.5 py-0.5 rounded-full bg-indigo-500/15 text-indigo-700 dark:text-indigo-300 text-[11px] font-bold">${tardeList.length} matérias • ${tardeTotal} Q + ${isAt ? '1 discursiva (30 pts)' : '2 discursivas (30 pts cada)'}</span>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+              ${tardeList.map((s) => renderNotebookCard(s, isAdmin)).join('')}
+            </div>
+          </div>
+        `;
+      }
+      grid.innerHTML = htmlOut;
+    }
+
+    // =========================================================================
+    // TEMA, NAVEGAÇÃO, PDFs, CHECKLIST, CRONÔMETRO E PLANILHA
+    // =========================================================================
+    function applyTheme() {
+      const isDark = state.theme === 'dark';
+      document.documentElement.classList.toggle('dark', isDark);
+      document.getElementById('theme-icon').textContent = isDark ? '☀️' : '🌙';
+      document.getElementById('theme-label').textContent = isDark ? 'Modo Claro' : 'Modo Escuro';
+    }
+
+    function toggleTheme() {
+      state.theme = state.theme === 'dark' ? 'light' : 'dark';
+      applyTheme();
+      saveState();
+    }
+
+    function toggleMobileSidebar(open) {
+      const sb = document.getElementById('sidebar');
+      const ov = document.getElementById('mobile-overlay');
+      if (open) {
+        sb.classList.remove('-translate-x-full');
+        ov.classList.remove('hidden');
+      } else {
+        sb.classList.add('-translate-x-full');
+        ov.classList.add('hidden');
+      }
+    }
+
+    function selectRole(role) {
+      state.role = role === 'afrfb' ? 'afrfb' : 'atrfb';
+      renderAll();
+      saveState();
+    }
+
+    function switchView(view) {
+      state.view = view;
+      toggleMobileSidebar(false);
+      renderNavigation();
+      saveState();
+    }
+
+    function renderNavigation() {
+      const views = ['overview', 'notebook', 'pdfs', 'focus', 'plan'];
+      const titles = {
+        overview: 'Visão Geral',
+        notebook: 'Plano Incremental & NotebookLM',
+        pdfs: 'Provas & Gabaritos PDF',
+        focus: 'Simulado 4h30 & Protocolo',
+        plan: 'Diagnóstico & Plano Semanal'
+      };
+
+      document.getElementById('topbar-title').textContent = titles[state.view] || 'Visão Geral';
+      document.getElementById('topbar-subtitle').textContent = state.role === 'atrfb'
+        ? 'Analista-Tributário (ATRFB) • 70 Q Manhã + 70 Q & 1 Disc. Tarde'
+        : 'Auditor-Fiscal (AFRFB) • 80 Q Manhã + 60 Q & 2 Disc. Tarde';
+
+      views.forEach((v) => {
+        const sec = document.getElementById(`view-${v}`);
+        const nav = document.getElementById(`nav-${v}`);
+        const active = v === state.view;
+
+        if (sec) {
+          if (v === 'focus') {
+            sec.classList.toggle('hidden', !active);
+            sec.classList.toggle('grid', active);
+          } else {
+            sec.classList.toggle('hidden', !active);
+          }
+        }
+        if (nav) {
+          nav.className = active
+            ? 'w-full flex items-center justify-between gap-3 px-3.5 py-2.5 rounded-xl text-sm font-bold bg-sky-500/15 text-sky-700 dark:text-sky-300 transition-all cursor-pointer'
+            : 'w-full flex items-center justify-between gap-3 px-3.5 py-2.5 rounded-xl text-sm font-semibold text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800/70 hover:text-slate-900 dark:hover:text-white transition-all cursor-pointer';
+        }
+      });
+
+      const isAt = state.role === 'atrfb';
+      const activePill = 'py-2 px-2 rounded-xl text-xs font-bold transition-all cursor-pointer bg-white dark:bg-slate-800 text-sky-600 dark:text-sky-300 shadow-sm';
+      const inactivePill = 'py-2 px-2 rounded-xl text-xs font-semibold transition-all cursor-pointer text-slate-500 dark:text-slate-400 hover:text-slate-800 dark:hover:text-white';
+      document.getElementById('side-role-atrfb').className = isAt ? activePill : inactivePill;
+      document.getElementById('side-role-afrfb').className = !isAt ? activePill : inactivePill;
+
+      const pdfActive = 'px-3 py-1.5 rounded-lg text-xs font-bold cursor-pointer bg-white dark:bg-slate-800 text-sky-600 dark:text-sky-300 shadow-sm';
+      const pdfInactive = 'px-3 py-1.5 rounded-lg text-xs font-semibold cursor-pointer text-slate-500 dark:text-slate-400';
+      document.getElementById('pdf-tab-atrfb').className = isAt ? pdfActive : pdfInactive;
+      document.getElementById('pdf-tab-afrfb').className = !isAt ? pdfActive : pdfInactive;
+    }
+
+    function renderPdfs() {
+      const items = PDF_DATA[state.role] || [];
+      const badgeStyles = {
+        sky: 'bg-sky-500/15 text-sky-600 dark:text-sky-300',
+        indigo: 'bg-indigo-500/15 text-indigo-600 dark:text-indigo-300',
+        emerald: 'bg-emerald-500/15 text-emerald-600 dark:text-emerald-300'
+      };
+
+      document.getElementById('pdfs-main-grid').innerHTML = items.map((item) => `
+        <div class="flex flex-col justify-between p-5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 hover:border-sky-500 transition-all">
+          <div>
+            <span class="inline-block px-2.5 py-1 rounded-lg text-[11px] font-bold ${badgeStyles[item.color]} mb-3">${item.badge}</span>
+            <h3 class="text-sm sm:text-base font-bold text-slate-900 dark:text-white">${item.title}</h3>
+            <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">${item.meta}</p>
+          </div>
+          <div class="mt-5 pt-3 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between gap-2 text-xs font-bold">
+            <a href="${item.url}" target="_blank" rel="noopener noreferrer" class="text-sky-600 dark:text-sky-400 hover:underline">PDF Oficial ↗</a>
+            <a href="${item.localPath}" target="_blank" rel="noopener noreferrer" class="px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:text-sky-600 dark:hover:text-sky-300 text-[11px]">Cópia Local</a>
+          </div>
+        </div>
+      `).join('');
+
+      document.getElementById('overview-quick-pdfs').innerHTML = items.map((item) => `
+        <a href="${item.url}" target="_blank" rel="noopener noreferrer"
+          class="p-3.5 rounded-xl bg-slate-50 dark:bg-slate-950/70 border border-slate-200 dark:border-slate-800 hover:border-sky-500 transition-colors flex flex-col justify-between gap-2">
+          <span class="text-[10px] font-bold uppercase tracking-wider text-sky-600 dark:text-sky-400">${item.badge}</span>
+          <div class="text-xs font-bold text-slate-900 dark:text-white leading-snug">${item.title}</div>
+          <span class="text-[11px] font-semibold text-slate-500 dark:text-slate-400">Abrir PDF ↗</span>
+        </a>
+      `).join('');
+
+      document.getElementById('pdfs-atrfb-extras').classList.toggle('hidden', state.role !== 'atrfb');
+      document.getElementById('chk-visual-pdf').checked = !!state.visualChecked;
+    }
+
+    function toggleVisualCheck(checked) {
+      state.visualChecked = !!checked;
+      saveState();
+      showToast(checked ? 'Conferência visual registrada!' : 'Conferência desmarcada.');
+    }
+
+    function renderChecklist() {
+      const map = state.checklist[state.role] || {};
+      const done = STEPS.filter((s) => map[s.id]).length;
+      const pct = Math.round((done / STEPS.length) * 100);
+
+      document.getElementById('nav-checklist-pill').textContent = `${done}/4`;
+      document.getElementById('focus-steps-badge').textContent = `${done}/4 concluídas`;
+      document.getElementById('ov-steps').textContent = `${done}/4`;
+      document.getElementById('ov-steps-bar').style.width = `${pct}%`;
+
+      const next = STEPS.find((s) => !map[s.id]);
+      if (next) {
+        document.getElementById('next-step-title').textContent = next.title;
+        document.getElementById('next-step-desc').textContent = next.desc;
+      } else {
+        document.getElementById('next-step-title').textContent = 'Diagnóstico Concluído!';
+        document.getElementById('next-step-desc').textContent = 'Todas as 4 etapas foram finalizadas. Confira seu plano semanal recalibrado.';
+      }
+
+      document.getElementById('focus-checklist-list').innerHTML = STEPS.map((step) => {
+        const checked = !!map[step.id];
+        return `
+          <label class="flex items-start gap-3 p-4 rounded-xl border transition-all cursor-pointer ${
+            checked
+              ? 'bg-emerald-50 dark:bg-emerald-500/10 border-emerald-200 dark:border-emerald-500/30'
+              : 'bg-slate-50 dark:bg-slate-950/60 border-slate-200 dark:border-slate-800 hover:border-sky-400'
+          }">
+            <input type="checkbox" ${checked ? 'checked' : ''} onchange="toggleStep('${step.id}', this.checked)"
+              class="mt-1 w-4 h-4 rounded text-sky-600 focus:ring-sky-500 cursor-pointer" />
+            <div>
+              <div class="text-sm font-bold ${checked ? 'text-emerald-700 dark:text-emerald-300 line-through' : 'text-slate-900 dark:text-white'}">${step.title}</div>
+              <p class="text-xs text-slate-600 dark:text-slate-400 mt-0.5 leading-relaxed">${step.desc}</p>
+            </div>
+          </label>
+        `;
+      }).join('');
+    }
+
+    function toggleStep(id, checked) {
+      if (!state.checklist[state.role]) state.checklist[state.role] = {};
+      state.checklist[state.role][id] = !!checked;
+      renderChecklist();
+      saveState();
+    }
+
+    function formatHMS(sec) {
+      const s = Math.max(0, Math.floor(sec));
+      const h = Math.floor(s / 3600);
+      const m = Math.floor((s % 3600) / 60);
+      const r = s % 60;
+      return [h, m, r].map((v) => String(v).padStart(2, '0')).join(':');
+    }
+
+    function renderTimer() {
+      const isManha = state.timer.turn !== 'tarde';
+      const active = 'py-2 rounded-lg text-xs font-bold cursor-pointer bg-white dark:bg-slate-800 text-sky-600 dark:text-sky-300 shadow-sm';
+      const inactive = 'py-2 rounded-lg text-xs font-semibold cursor-pointer text-slate-500 dark:text-slate-400';
+
+      document.getElementById('btn-turn-manha').className = isManha ? active : inactive;
+      document.getElementById('btn-turn-tarde').className = !isManha ? active : inactive;
+
+      const isAt = state.role === 'atrfb';
+      document.getElementById('focus-turn-label').textContent = isManha
+        ? (isAt ? 'Bloco 1 — Manhã (70 Q)' : 'Bloco 1 — Manhã (80 Q)')
+        : (isAt ? 'Bloco 2 — Tarde (70 Q + 1 Disc.)' : 'Bloco 2 — Tarde (60 Q + 2 Disc.)');
+
+      const formatted = formatHMS(state.timer.remaining);
+      document.getElementById('focus-timer-display').textContent = formatted;
+      document.getElementById('ov-timer').textContent = formatted.slice(0, 5);
+      document.getElementById('focus-timer-bar').style.width = `${(state.timer.remaining / LIMIT_SECONDS) * 100}%`;
+    }
+
+    function setTimerTurn(turn) {
+      state.timer.turn = turn;
+      renderTimer();
+      saveState();
+    }
+
+    function startTimer() {
+      if (timerHandle) return;
+      timerHandle = setInterval(() => {
+        if (state.timer.remaining > 0) {
+          state.timer.remaining -= 1;
+          renderTimer();
+          if (state.timer.remaining % 15 === 0) saveState();
+        } else {
+          pauseTimer();
+          showToast('Tempo esgotado! Bloco de 4h30 encerrado.');
+        }
+      }, 1000);
+    }
+
+    function pauseTimer() {
+      if (timerHandle) {
+        clearInterval(timerHandle);
+        timerHandle = null;
+      }
+      saveState();
+    }
+
+    function resetTimer() {
+      pauseTimer();
+      state.timer.remaining = LIMIT_SECONDS;
+      renderTimer();
+      saveState();
+      showToast('Cronômetro reiniciado para 04:30:00.');
+    }
+
+    function renderSubjectsAndPlan() {
+      const list = state.subjects[state.role] || [];
+      let totalHits = 0;
+      let totalErrors = 0;
+
+      document.getElementById('plan-subjects-tbody').innerHTML = list.map((s) => {
+        const hits = Number(s.hits) || 0;
+        const errors = Number(s.errors) || 0;
+        const ans = hits + errors;
+        const acc = ans > 0 ? (hits / ans) * 100 : 0;
+        totalHits += hits;
+        totalErrors += errors;
+
+        const barColor = ans === 0 ? 'bg-slate-300 dark:bg-slate-700' : acc >= 75 ? 'bg-emerald-500' : acc >= 55 ? 'bg-amber-500' : 'bg-rose-500';
+        const inputCls = 'w-14 text-center bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 focus:border-sky-500 rounded-lg py-1 text-xs font-semibold focus:outline-none';
+
+        return `
+          <tr class="hover:bg-slate-50 dark:hover:bg-slate-800/40">
+            <td class="py-2.5 pr-2">
+              <input type="text" value="${escapeAttr(s.name)}" onchange="updateSub('${s.id}', 'name', this.value)"
+                class="w-full bg-transparent font-semibold text-slate-900 dark:text-white text-xs sm:text-sm focus:outline-none focus:bg-slate-100 dark:focus:bg-slate-800 rounded-lg px-2 py-1" />
+            </td>
+            <td class="py-2.5 px-1 text-center"><input type="number" min="0" value="${s.total}" oninput="updateSub('${s.id}', 'total', this.value)" class="${inputCls}" /></td>
+            <td class="py-2.5 px-1 text-center"><input type="number" min="0" value="${hits}" oninput="updateSub('${s.id}', 'hits', this.value)" class="${inputCls} text-emerald-600 dark:text-emerald-400" /></td>
+            <td class="py-2.5 px-1 text-center"><input type="number" min="0" value="${errors}" oninput="updateSub('${s.id}', 'errors', this.value)" class="${inputCls} text-rose-600 dark:text-rose-400" /></td>
+            <td class="py-2.5 px-1 text-center"><input type="number" min="0" value="${s.guesses}" oninput="updateSub('${s.id}', 'guesses', this.value)" class="${inputCls} text-amber-600 dark:text-amber-400" /></td>
+            <td class="py-2.5 px-1 text-center"><input type="number" min="0" value="${s.annulled}" oninput="updateSub('${s.id}', 'annulled', this.value)" class="${inputCls}" /></td>
+            <td class="py-2.5 px-1 text-center"><input type="number" min="0" value="${s.time}" oninput="updateSub('${s.id}', 'time', this.value)" class="${inputCls}" /></td>
+            <td class="py-2.5 px-2">
+              <div class="flex items-center gap-2">
+                <div class="flex-1 h-2 rounded-full bg-slate-200 dark:bg-slate-800 overflow-hidden">
+                  <div class="h-full ${barColor}" style="width: ${acc.toFixed(0)}%"></div>
+                </div>
+                <span class="text-xs font-bold w-9 text-right">${acc.toFixed(0)}%</span>
+              </div>
+            </td>
+            <td class="py-2.5 pl-1 text-right">
+              <button type="button" onclick="removeSub('${s.id}')" class="p-1.5 text-slate-400 hover:text-rose-500 cursor-pointer" title="Remover">✕</button>
+            </td>
+          </tr>
+        `;
+      }).join('');
+
+      const totalAns = totalHits + totalErrors;
+      const overall = totalAns > 0 ? Math.round((totalHits / totalAns) * 100) : 0;
+      document.getElementById('ov-accuracy').textContent = `${overall}%`;
+      document.getElementById('ov-answered').textContent = `${totalAns} questões corrigidas`;
+      document.getElementById('ov-hours').textContent = `${state.weeklyHours}h/sem`;
+      document.getElementById('weekly-hours-slider').value = state.weeklyHours;
+      document.getElementById('weekly-hours-label').textContent = `${state.weeklyHours}h`;
+
+      const scored = list.map((s) => {
+        const total = Math.max(1, Number(s.total) || 1);
+        const h = Number(s.hits) || 0;
+        const e = Number(s.errors) || 0;
+        const g = Number(s.guesses) || 0;
+        const ans = h + e;
+        const acc = ans > 0 ? h / ans : 0.5;
+        const weight = total * ((1.6 - acc) + (ans > 0 ? (g / ans) * 0.4 : 0));
+        return { ...s, weight, ans, accPct: Math.round(acc * 100) };
+      });
+      const sumW = scored.reduce((a, b) => a + b.weight, 0) || 1;
+
+      document.getElementById('plan-distribution-grid').innerHTML = scored
+        .sort((a, b) => b.weight - a.weight)
+        .map((s) => {
+          const share = s.weight / sumW;
+          const hrs = state.weeklyHours * share;
+          const hInt = Math.floor(hrs);
+          const mInt = Math.round((hrs - hInt) * 60);
+          const label = mInt === 60 ? `${hInt + 1}h 00m` : `${hInt}h ${String(mInt).padStart(2, '0')}m`;
+
+          return `
+            <div class="p-4 rounded-xl bg-slate-50 dark:bg-slate-950/70 border border-slate-200 dark:border-slate-800 flex flex-col justify-between gap-2">
+              <div class="flex items-start justify-between gap-2">
+                <span class="text-xs font-bold text-slate-900 dark:text-white">${escapeHtml(s.name)}</span>
+                <span class="px-2 py-0.5 rounded-lg bg-sky-500/15 text-sky-700 dark:text-sky-300 text-xs font-extrabold shrink-0">${label}</span>
+              </div>
+              <div class="flex items-center justify-between text-[11px] text-slate-500 dark:text-slate-400">
+                <span>${(share * 100).toFixed(1)}% da semana</span>
+                <span>${s.ans > 0 ? `Acerto: ${s.accPct}%` : 'Aguardando prova'}</span>
+              </div>
+            </div>
+          `;
+        }).join('');
+    }
+
+    function updateSub(id, field, val) {
+      const item = (state.subjects[state.role] || []).find((s) => s.id === id);
+      if (!item) return;
+      item[field] = field === 'name' ? val : Math.max(0, parseInt(val, 10) || 0);
+      renderSubjectsAndPlan();
+      renderNotebookHub();
+      saveState();
+    }
+
+    function addSubject() {
+      state.subjects[state.role].push({
+        id: 's_' + Date.now(),
+        module: 'tarde',
+        scopeTag: state.role,
+        name: 'Nova Matéria',
+        topics: '',
+        total: 10,
+        hits: 0,
+        errors: 0,
+        guesses: 0,
+        annulled: 0,
+        time: 0,
+        blocks: 0,
+        levelOverride: null,
+        notebookUrl: '',
+        notebooks: []
+      });
+      renderSubjectsAndPlan();
+      renderNotebookHub();
+      saveState();
+      showToast('Matéria adicionada!');
+    }
+
+    function removeSub(id) {
+      state.subjects[state.role] = state.subjects[state.role].filter((s) => s.id !== id);
+      renderSubjectsAndPlan();
+      renderNotebookHub();
+      saveState();
+    }
+
+    function setWeeklyHours(val) {
+      state.weeklyHours = Math.max(10, Math.min(50, parseInt(val, 10) || 20));
+      renderSubjectsAndPlan();
+      saveState();
+    }
+
+    function copyMarkdownReport() {
+      const roleTitle = state.role === 'atrfb' ? 'Analista-Tributário (ATRFB)' : 'Auditor-Fiscal (AFRFB)';
+      let md = `### Diagnóstico RFB — ${roleTitle}\nMeta semanal: **${state.weeklyHours}h**\n\n`;
+      md += `| Matéria | Total | Acertos | Erros | Chutes | Anuladas | Min | % |\n|---|---:|---:|---:|---:|---:|---:|---:|\n`;
+      (state.subjects[state.role] || []).forEach((s) => {
+        const ans = (Number(s.hits) || 0) + (Number(s.errors) || 0);
+        const pct = ans > 0 ? Math.round(((Number(s.hits) || 0) / ans) * 100) + '%' : '-';
+        md += `| ${s.name} | ${s.total} | ${s.hits} | ${s.errors} | ${s.guesses} | ${s.annulled} | ${s.time} | ${pct} |\n`;
+      });
+      copyToClipboard(md, 'Resumo em Markdown copiado!');
+    }
+
+    // =========================================================================
+    // UTILITÁRIOS
+    // =========================================================================
+    function copyToClipboard(text, msg) {
+      if (navigator.clipboard && window.isSecureContext) {
+        navigator.clipboard.writeText(text).then(() => {
+          showToast(msg || 'Copiado!');
+        }).catch(() => fallbackCopy(text, msg));
+      } else {
+        fallbackCopy(text, msg);
+      }
+    }
+
+    function fallbackCopy(text, msg) {
+      try {
+        const ta = document.createElement('textarea');
+        ta.value = text;
+        ta.style.position = 'fixed';
+        ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand('copy');
+        document.body.removeChild(ta);
+        showToast(msg || 'Copiado!');
+      } catch (e) {
+        showToast('Não foi possível copiar automaticamente.');
+      }
+    }
+
+    function showToast(msg) {
+      const box = document.getElementById('toast-box');
+      const el = document.createElement('div');
+      el.className = 'toast-anim pointer-events-auto px-4 py-2.5 rounded-xl bg-slate-900 dark:bg-white text-white dark:text-slate-950 text-xs font-bold shadow-xl';
+      el.textContent = msg;
+      box.appendChild(el);
+      setTimeout(() => {
+        el.style.opacity = '0';
+        el.style.transition = 'opacity 0.2s ease';
+        setTimeout(() => el.remove(), 220);
+      }, 3000);
+    }
+
+    function escapeHtml(str) {
+      return String(str || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+    }
+
+    function escapeAttr(str) {
+      return escapeHtml(str).replace(/'/g, '&#39;');
+    }
+
+    function renderAll() {
+      applyTheme();
+      renderNavigation();
+      renderPdfs();
+      renderChecklist();
+      renderTimer();
+      renderSubjectsAndPlan();
+      renderNotebookHub();
+      renderAuthorizedUsersList();
+      updateResetButtonVisibility();
+    }
+
+    window.addEventListener('DOMContentLoaded', () => {
+      loadState();
+      renderAll();
+      checkInitialAccess();
+    });
+  </script>
+
+
+<script async="" src="/.netlify/scripts/ar" data-netlify-deploy-id="6b27f355c18a2c1cea8ae87d" data-netlify-site-id="f72d558a-ee07-4835-8acb-f643d8656b63" data-agent-runner-id=""></script>
+</body></html>
