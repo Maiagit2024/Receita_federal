@@ -117,7 +117,7 @@
             </button>
           </div>
         </div>
-        <p id="gate-admin-contact-hint" class="text-[11px] text-slate-500 dark:text-slate-400 text-center"></p>
+        <p id="gate-admin-contact-hint" class="text-[11px] text-slate-500 dark:text-slate-400 text-center">O pedido será enviado para: j.maiamendes28@gmail.com</p>
       </div>
 
       <!-- Painel 2: Já tenho Código -->
@@ -140,7 +140,7 @@
         <button type="button" onclick="toggleGateAdminBox()" class="w-full py-2 px-3 rounded-xl bg-indigo-500/10 hover:bg-indigo-500/20 text-center text-xs font-bold text-indigo-600 dark:text-indigo-300 transition-colors cursor-pointer">
           🛡️ Sou o Administrador (Entrar com Chave Mestra)
         </button>
-        <div id="gate-admin-box" class="hidden mt-3 flex gap-2">
+        <div id="gate-admin-box" class="mt-3 flex gap-2">
           <input id="gate-admin-key" type="password" placeholder="Digite sua Chave Mestra" class="flex-1 bg-slate-50 dark:bg-slate-950 border border-slate-300 dark:border-slate-700 focus:border-sky-500 rounded-xl px-3 py-2 text-xs text-slate-900 dark:text-white focus:outline-none">
           <button type="button" onclick="unlockAsAdminFromGate()" class="px-3.5 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white text-xs font-bold cursor-pointer shrink-0">
             Entrar
@@ -189,12 +189,12 @@
 
         <!-- Menu de Navegação -->
         <nav class="space-y-1.5">
-          <button id="nav-overview" type="button" onclick="switchView('overview')" class="w-full flex items-center justify-between gap-3 px-3.5 py-2.5 rounded-xl text-sm font-bold bg-sky-500/15 text-sky-700 dark:text-sky-300 transition-all cursor-pointer">
+          <button id="nav-overview" type="button" onclick="switchView('overview')" class="w-full flex items-center justify-between gap-3 px-3.5 py-2.5 rounded-xl text-sm font-semibold text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800/70 hover:text-slate-900 dark:hover:text-white transition-all cursor-pointer">
             <span class="flex items-center gap-2.5"><span>📊</span> Visão Geral</span>
           </button>
-          <button id="nav-notebook" type="button" onclick="switchView('notebook')" class="w-full flex items-center justify-between gap-3 px-3.5 py-2.5 rounded-xl text-sm font-semibold text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800/70 hover:text-slate-900 dark:hover:text-white transition-all cursor-pointer">
+          <button id="nav-notebook" type="button" onclick="switchView('notebook')" class="w-full flex items-center justify-between gap-3 px-3.5 py-2.5 rounded-xl text-sm font-bold bg-sky-500/15 text-sky-700 dark:text-sky-300 transition-all cursor-pointer">
             <span class="flex items-center gap-2.5"><span>🧠</span> Plano &amp; NotebookLM</span>
-            <span id="nav-notebook-pill" class="px-2 py-0.5 rounded-full text-[11px] font-bold bg-indigo-500/15 text-indigo-600 dark:text-indigo-300">0/12</span>
+            <span id="nav-notebook-pill" class="px-2 py-0.5 rounded-full text-[11px] font-bold bg-indigo-500/15 text-indigo-600 dark:text-indigo-300">1/11</span>
           </button>
           <button id="nav-pdfs" type="button" onclick="switchView('pdfs')" class="w-full flex items-center justify-between gap-3 px-3.5 py-2.5 rounded-xl text-sm font-semibold text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800/70 hover:text-slate-900 dark:hover:text-white transition-all cursor-pointer">
             <span class="flex items-center gap-2.5"><span>📄</span> Provas &amp; Gabaritos</span>
@@ -225,7 +225,7 @@
       <div class="pt-4 mt-4 border-t border-slate-200 dark:border-slate-800 space-y-2">
         <button type="button" onclick="openAccessModal()" class="admin-only w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white text-xs font-bold shadow-md shadow-indigo-500/20 transition-all cursor-pointer">
           <span class="flex items-center gap-2"><span>🛡️</span> Administrar Acessos</span>
-          <span id="side-access-count" class="px-2 py-0.5 rounded-full bg-white/15 text-[11px]">1</span>
+          <span id="side-access-count" class="px-2 py-0.5 rounded-full bg-white/15 text-[11px]">0</span>
         </button>
 
         <button type="button" onclick="toggleTheme()" class="w-full flex items-center justify-between px-3.5 py-2 rounded-xl bg-slate-100 dark:bg-slate-800/80 hover:bg-slate-200 dark:hover:bg-slate-800 text-xs font-semibold text-slate-700 dark:text-slate-200 transition-colors cursor-pointer">
@@ -245,7 +245,7 @@
             ☰
           </button>
           <div class="min-w-0">
-            <h1 id="topbar-title" class="text-base sm:text-lg font-extrabold text-slate-900 dark:text-white truncate">Visão Geral</h1>
+            <h1 id="topbar-title" class="text-base sm:text-lg font-extrabold text-slate-900 dark:text-white truncate">Plano Incremental &amp; NotebookLM</h1>
             <p id="topbar-subtitle" class="text-[11px] sm:text-xs text-slate-500 dark:text-slate-400 truncate">Analista-Tributário (ATRFB) • 70 Q Manhã + 70 Q &amp; 1 Disc. Tarde</p>
           </div>
         </div>
@@ -277,7 +277,7 @@
         <!-- =============================================================== -->
         <!-- VIEW 1: VISÃO GERAL                                             -->
         <!-- =============================================================== -->
-        <section id="view-overview" class="space-y-6">
+        <section id="view-overview" class="space-y-6 hidden">
           <!-- Hero Card -->
           <div class="relative overflow-hidden rounded-3xl bg-gradient-to-br from-slate-900 via-slate-900 to-indigo-950 border border-slate-800 p-6 sm:p-7 text-white shadow-xl">
             <div class="absolute -right-16 -top-16 w-64 h-64 rounded-full bg-sky-500/20 blur-3xl pointer-events-none"></div>
@@ -318,7 +318,7 @@
             </div>
             <div class="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-4 sm:p-5">
               <div class="text-[11px] font-bold uppercase tracking-wider text-slate-400">Cadernos NotebookLM</div>
-              <div id="ov-notebooks" class="text-2xl font-extrabold text-indigo-600 dark:text-indigo-400 mt-1">0/12</div>
+              <div id="ov-notebooks" class="text-2xl font-extrabold text-indigo-600 dark:text-indigo-400 mt-1">1/11</div>
               <div id="ov-blocks" class="text-xs text-slate-500 dark:text-slate-400 mt-1">0 bloco(s) concluído(s)</div>
             </div>
             <div class="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-4 sm:p-5">
@@ -362,7 +362,7 @@
         <!-- =============================================================== -->
         <!-- VIEW 2: PLANO INCREMENTAL & HUB NOTEBOOKLM                      -->
         <!-- =============================================================== -->
-        <section id="view-notebook" class="hidden space-y-6">
+        <section id="view-notebook" class="space-y-6">
           <!-- Banner Hub NotebookLM -->
           <div class="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-5 sm:p-6 space-y-4">
             <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
@@ -386,7 +386,7 @@
             </div>
 
             <!-- Barra Rápida Admin (aparece quando Admin altera links) -->
-            <div id="notebook-admin-bar" class="hidden admin-only p-3.5 rounded-xl bg-sky-50 dark:bg-sky-500/10 border border-sky-200 dark:border-sky-500/30 flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
+            <div id="notebook-admin-bar" class="admin-only p-3.5 rounded-xl bg-sky-50 dark:bg-sky-500/10 border border-sky-200 dark:border-sky-500/30 flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
               <div class="text-xs text-sky-900 dark:text-sky-200">
                 <strong>Você alterou links/temas do NotebookLM.</strong> Baixe o arquivo atualizado e arraste no Netlify para liberar para todos os convidados.
               </div>
@@ -407,7 +407,7 @@
                   Caderno Geral / Guia do Edital (opcional)
                 </label>
                 <input id="general-notebook-url" type="url" placeholder="https://notebooklm.google.com/notebook/..." onchange="updateGeneralNotebookUrl(this.value)" class="admin-only w-full bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 focus:border-indigo-500 rounded-xl px-3 py-2 text-xs text-slate-900 dark:text-white focus:outline-none">
-                <p id="general-notebook-guest-hint" class="hidden text-xs text-slate-500 dark:text-slate-400">Clique ao lado para abrir o caderno geral com o guia do edital.</p>
+                <p id="general-notebook-guest-hint" class="text-xs text-slate-500 dark:text-slate-400 hidden">Caderno geral ainda não configurado pelo administrador.</p>
               </div>
               <div class="flex items-end gap-2 shrink-0 sm:pt-5">
                 <button type="button" onclick="openGeneralNotebook()" class="px-4 py-2 rounded-xl bg-sky-600 hover:bg-sky-500 text-white text-xs font-bold cursor-pointer">
@@ -643,7 +643,7 @@
             <!-- URL Direta visível para conferência -->
             <div>
               <label for="latest-invite-url-preview" class="block text-[10px] font-bold uppercase tracking-wider text-emerald-700 dark:text-emerald-300 mb-1">Link Direto do Convidado</label>
-              <input id="latest-invite-url-preview" type="text" readonly onclick="this.select()" class="w-full font-mono text-[11px] bg-white dark:bg-slate-950 border border-emerald-300 dark:border-emerald-500/40 rounded-lg px-2.5 py-2 text-slate-700 dark:text-slate-200 focus:outline-none">
+              <input id="latest-invite-url-preview" type="text" readonly="" onclick="this.select()" class="w-full font-mono text-[11px] bg-white dark:bg-slate-950 border border-emerald-300 dark:border-emerald-500/40 rounded-lg px-2.5 py-2 text-slate-700 dark:text-slate-200 focus:outline-none">
             </div>
 
             <!-- Botão Primário + Canais de Envio -->
@@ -758,14 +758,14 @@
       </div>
 
       <!-- QR Code -->
-      <div id="modal-qr-box" class="hidden p-4 rounded-2xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 flex items-center gap-4">
-        <div id="modal-qr-svg" class="bg-white p-2 rounded-xl shrink-0 border border-slate-200"></div>
+      <div id="modal-qr-box" class="p-4 rounded-2xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 flex items-center gap-4">
+        <div id="modal-qr-svg" class="bg-white p-2 rounded-xl shrink-0 border border-slate-200"><svg version="1.1" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 101 101" preserveAspectRatio="xMinYMin meet" width="84" height="84"><rect width="100%" height="100%" fill="white" cx="0" cy="0"></rect><path d="M1,1l3,0 0,3 -3,0 0,-3z M4,1l3,0 0,3 -3,0 0,-3z M7,1l3,0 0,3 -3,0 0,-3z M10,1l3,0 0,3 -3,0 0,-3z M13,1l3,0 0,3 -3,0 0,-3z M16,1l3,0 0,3 -3,0 0,-3z M19,1l3,0 0,3 -3,0 0,-3z M25,1l3,0 0,3 -3,0 0,-3z M28,1l3,0 0,3 -3,0 0,-3z M34,1l3,0 0,3 -3,0 0,-3z M37,1l3,0 0,3 -3,0 0,-3z M46,1l3,0 0,3 -3,0 0,-3z M52,1l3,0 0,3 -3,0 0,-3z M64,1l3,0 0,3 -3,0 0,-3z M70,1l3,0 0,3 -3,0 0,-3z M79,1l3,0 0,3 -3,0 0,-3z M82,1l3,0 0,3 -3,0 0,-3z M85,1l3,0 0,3 -3,0 0,-3z M88,1l3,0 0,3 -3,0 0,-3z M91,1l3,0 0,3 -3,0 0,-3z M94,1l3,0 0,3 -3,0 0,-3z M97,1l3,0 0,3 -3,0 0,-3z M1,4l3,0 0,3 -3,0 0,-3z M19,4l3,0 0,3 -3,0 0,-3z M31,4l3,0 0,3 -3,0 0,-3z M34,4l3,0 0,3 -3,0 0,-3z M37,4l3,0 0,3 -3,0 0,-3z M52,4l3,0 0,3 -3,0 0,-3z M58,4l3,0 0,3 -3,0 0,-3z M61,4l3,0 0,3 -3,0 0,-3z M64,4l3,0 0,3 -3,0 0,-3z M67,4l3,0 0,3 -3,0 0,-3z M73,4l3,0 0,3 -3,0 0,-3z M79,4l3,0 0,3 -3,0 0,-3z M97,4l3,0 0,3 -3,0 0,-3z M1,7l3,0 0,3 -3,0 0,-3z M7,7l3,0 0,3 -3,0 0,-3z M10,7l3,0 0,3 -3,0 0,-3z M13,7l3,0 0,3 -3,0 0,-3z M19,7l3,0 0,3 -3,0 0,-3z M28,7l3,0 0,3 -3,0 0,-3z M31,7l3,0 0,3 -3,0 0,-3z M34,7l3,0 0,3 -3,0 0,-3z M40,7l3,0 0,3 -3,0 0,-3z M49,7l3,0 0,3 -3,0 0,-3z M58,7l3,0 0,3 -3,0 0,-3z M67,7l3,0 0,3 -3,0 0,-3z M79,7l3,0 0,3 -3,0 0,-3z M85,7l3,0 0,3 -3,0 0,-3z M88,7l3,0 0,3 -3,0 0,-3z M91,7l3,0 0,3 -3,0 0,-3z M97,7l3,0 0,3 -3,0 0,-3z M1,10l3,0 0,3 -3,0 0,-3z M7,10l3,0 0,3 -3,0 0,-3z M10,10l3,0 0,3 -3,0 0,-3z M13,10l3,0 0,3 -3,0 0,-3z M19,10l3,0 0,3 -3,0 0,-3z M25,10l3,0 0,3 -3,0 0,-3z M37,10l3,0 0,3 -3,0 0,-3z M43,10l3,0 0,3 -3,0 0,-3z M46,10l3,0 0,3 -3,0 0,-3z M52,10l3,0 0,3 -3,0 0,-3z M55,10l3,0 0,3 -3,0 0,-3z M61,10l3,0 0,3 -3,0 0,-3z M64,10l3,0 0,3 -3,0 0,-3z M70,10l3,0 0,3 -3,0 0,-3z M79,10l3,0 0,3 -3,0 0,-3z M85,10l3,0 0,3 -3,0 0,-3z M88,10l3,0 0,3 -3,0 0,-3z M91,10l3,0 0,3 -3,0 0,-3z M97,10l3,0 0,3 -3,0 0,-3z M1,13l3,0 0,3 -3,0 0,-3z M7,13l3,0 0,3 -3,0 0,-3z M10,13l3,0 0,3 -3,0 0,-3z M13,13l3,0 0,3 -3,0 0,-3z M19,13l3,0 0,3 -3,0 0,-3z M25,13l3,0 0,3 -3,0 0,-3z M28,13l3,0 0,3 -3,0 0,-3z M31,13l3,0 0,3 -3,0 0,-3z M34,13l3,0 0,3 -3,0 0,-3z M40,13l3,0 0,3 -3,0 0,-3z M43,13l3,0 0,3 -3,0 0,-3z M55,13l3,0 0,3 -3,0 0,-3z M58,13l3,0 0,3 -3,0 0,-3z M61,13l3,0 0,3 -3,0 0,-3z M64,13l3,0 0,3 -3,0 0,-3z M73,13l3,0 0,3 -3,0 0,-3z M79,13l3,0 0,3 -3,0 0,-3z M85,13l3,0 0,3 -3,0 0,-3z M88,13l3,0 0,3 -3,0 0,-3z M91,13l3,0 0,3 -3,0 0,-3z M97,13l3,0 0,3 -3,0 0,-3z M1,16l3,0 0,3 -3,0 0,-3z M19,16l3,0 0,3 -3,0 0,-3z M25,16l3,0 0,3 -3,0 0,-3z M31,16l3,0 0,3 -3,0 0,-3z M34,16l3,0 0,3 -3,0 0,-3z M37,16l3,0 0,3 -3,0 0,-3z M40,16l3,0 0,3 -3,0 0,-3z M49,16l3,0 0,3 -3,0 0,-3z M58,16l3,0 0,3 -3,0 0,-3z M64,16l3,0 0,3 -3,0 0,-3z M67,16l3,0 0,3 -3,0 0,-3z M73,16l3,0 0,3 -3,0 0,-3z M79,16l3,0 0,3 -3,0 0,-3z M97,16l3,0 0,3 -3,0 0,-3z M1,19l3,0 0,3 -3,0 0,-3z M4,19l3,0 0,3 -3,0 0,-3z M7,19l3,0 0,3 -3,0 0,-3z M10,19l3,0 0,3 -3,0 0,-3z M13,19l3,0 0,3 -3,0 0,-3z M16,19l3,0 0,3 -3,0 0,-3z M19,19l3,0 0,3 -3,0 0,-3z M25,19l3,0 0,3 -3,0 0,-3z M31,19l3,0 0,3 -3,0 0,-3z M37,19l3,0 0,3 -3,0 0,-3z M43,19l3,0 0,3 -3,0 0,-3z M49,19l3,0 0,3 -3,0 0,-3z M55,19l3,0 0,3 -3,0 0,-3z M61,19l3,0 0,3 -3,0 0,-3z M67,19l3,0 0,3 -3,0 0,-3z M73,19l3,0 0,3 -3,0 0,-3z M79,19l3,0 0,3 -3,0 0,-3z M82,19l3,0 0,3 -3,0 0,-3z M85,19l3,0 0,3 -3,0 0,-3z M88,19l3,0 0,3 -3,0 0,-3z M91,19l3,0 0,3 -3,0 0,-3z M94,19l3,0 0,3 -3,0 0,-3z M97,19l3,0 0,3 -3,0 0,-3z M25,22l3,0 0,3 -3,0 0,-3z M28,22l3,0 0,3 -3,0 0,-3z M46,22l3,0 0,3 -3,0 0,-3z M49,22l3,0 0,3 -3,0 0,-3z M52,22l3,0 0,3 -3,0 0,-3z M55,22l3,0 0,3 -3,0 0,-3z M64,22l3,0 0,3 -3,0 0,-3z M70,22l3,0 0,3 -3,0 0,-3z M1,25l3,0 0,3 -3,0 0,-3z M13,25l3,0 0,3 -3,0 0,-3z M19,25l3,0 0,3 -3,0 0,-3z M22,25l3,0 0,3 -3,0 0,-3z M25,25l3,0 0,3 -3,0 0,-3z M37,25l3,0 0,3 -3,0 0,-3z M52,25l3,0 0,3 -3,0 0,-3z M58,25l3,0 0,3 -3,0 0,-3z M64,25l3,0 0,3 -3,0 0,-3z M67,25l3,0 0,3 -3,0 0,-3z M73,25l3,0 0,3 -3,0 0,-3z M76,25l3,0 0,3 -3,0 0,-3z M79,25l3,0 0,3 -3,0 0,-3z M82,25l3,0 0,3 -3,0 0,-3z M85,25l3,0 0,3 -3,0 0,-3z M88,25l3,0 0,3 -3,0 0,-3z M97,25l3,0 0,3 -3,0 0,-3z M1,28l3,0 0,3 -3,0 0,-3z M4,28l3,0 0,3 -3,0 0,-3z M7,28l3,0 0,3 -3,0 0,-3z M10,28l3,0 0,3 -3,0 0,-3z M13,28l3,0 0,3 -3,0 0,-3z M16,28l3,0 0,3 -3,0 0,-3z M22,28l3,0 0,3 -3,0 0,-3z M25,28l3,0 0,3 -3,0 0,-3z M28,28l3,0 0,3 -3,0 0,-3z M34,28l3,0 0,3 -3,0 0,-3z M40,28l3,0 0,3 -3,0 0,-3z M43,28l3,0 0,3 -3,0 0,-3z M46,28l3,0 0,3 -3,0 0,-3z M49,28l3,0 0,3 -3,0 0,-3z M55,28l3,0 0,3 -3,0 0,-3z M67,28l3,0 0,3 -3,0 0,-3z M70,28l3,0 0,3 -3,0 0,-3z M76,28l3,0 0,3 -3,0 0,-3z M88,28l3,0 0,3 -3,0 0,-3z M91,28l3,0 0,3 -3,0 0,-3z M94,28l3,0 0,3 -3,0 0,-3z M1,31l3,0 0,3 -3,0 0,-3z M4,31l3,0 0,3 -3,0 0,-3z M10,31l3,0 0,3 -3,0 0,-3z M16,31l3,0 0,3 -3,0 0,-3z M19,31l3,0 0,3 -3,0 0,-3z M22,31l3,0 0,3 -3,0 0,-3z M31,31l3,0 0,3 -3,0 0,-3z M34,31l3,0 0,3 -3,0 0,-3z M46,31l3,0 0,3 -3,0 0,-3z M49,31l3,0 0,3 -3,0 0,-3z M52,31l3,0 0,3 -3,0 0,-3z M61,31l3,0 0,3 -3,0 0,-3z M64,31l3,0 0,3 -3,0 0,-3z M67,31l3,0 0,3 -3,0 0,-3z M70,31l3,0 0,3 -3,0 0,-3z M76,31l3,0 0,3 -3,0 0,-3z M88,31l3,0 0,3 -3,0 0,-3z M94,31l3,0 0,3 -3,0 0,-3z M1,34l3,0 0,3 -3,0 0,-3z M4,34l3,0 0,3 -3,0 0,-3z M13,34l3,0 0,3 -3,0 0,-3z M31,34l3,0 0,3 -3,0 0,-3z M43,34l3,0 0,3 -3,0 0,-3z M49,34l3,0 0,3 -3,0 0,-3z M52,34l3,0 0,3 -3,0 0,-3z M55,34l3,0 0,3 -3,0 0,-3z M61,34l3,0 0,3 -3,0 0,-3z M64,34l3,0 0,3 -3,0 0,-3z M73,34l3,0 0,3 -3,0 0,-3z M79,34l3,0 0,3 -3,0 0,-3z M97,34l3,0 0,3 -3,0 0,-3z M4,37l3,0 0,3 -3,0 0,-3z M7,37l3,0 0,3 -3,0 0,-3z M10,37l3,0 0,3 -3,0 0,-3z M16,37l3,0 0,3 -3,0 0,-3z M19,37l3,0 0,3 -3,0 0,-3z M28,37l3,0 0,3 -3,0 0,-3z M37,37l3,0 0,3 -3,0 0,-3z M40,37l3,0 0,3 -3,0 0,-3z M43,37l3,0 0,3 -3,0 0,-3z M55,37l3,0 0,3 -3,0 0,-3z M58,37l3,0 0,3 -3,0 0,-3z M61,37l3,0 0,3 -3,0 0,-3z M70,37l3,0 0,3 -3,0 0,-3z M79,37l3,0 0,3 -3,0 0,-3z M85,37l3,0 0,3 -3,0 0,-3z M88,37l3,0 0,3 -3,0 0,-3z M1,40l3,0 0,3 -3,0 0,-3z M4,40l3,0 0,3 -3,0 0,-3z M16,40l3,0 0,3 -3,0 0,-3z M22,40l3,0 0,3 -3,0 0,-3z M25,40l3,0 0,3 -3,0 0,-3z M28,40l3,0 0,3 -3,0 0,-3z M37,40l3,0 0,3 -3,0 0,-3z M40,40l3,0 0,3 -3,0 0,-3z M49,40l3,0 0,3 -3,0 0,-3z M58,40l3,0 0,3 -3,0 0,-3z M67,40l3,0 0,3 -3,0 0,-3z M70,40l3,0 0,3 -3,0 0,-3z M82,40l3,0 0,3 -3,0 0,-3z M88,40l3,0 0,3 -3,0 0,-3z M13,43l3,0 0,3 -3,0 0,-3z M19,43l3,0 0,3 -3,0 0,-3z M25,43l3,0 0,3 -3,0 0,-3z M31,43l3,0 0,3 -3,0 0,-3z M34,43l3,0 0,3 -3,0 0,-3z M37,43l3,0 0,3 -3,0 0,-3z M40,43l3,0 0,3 -3,0 0,-3z M43,43l3,0 0,3 -3,0 0,-3z M49,43l3,0 0,3 -3,0 0,-3z M58,43l3,0 0,3 -3,0 0,-3z M70,43l3,0 0,3 -3,0 0,-3z M76,43l3,0 0,3 -3,0 0,-3z M79,43l3,0 0,3 -3,0 0,-3z M85,43l3,0 0,3 -3,0 0,-3z M88,43l3,0 0,3 -3,0 0,-3z M91,43l3,0 0,3 -3,0 0,-3z M94,43l3,0 0,3 -3,0 0,-3z M1,46l3,0 0,3 -3,0 0,-3z M4,46l3,0 0,3 -3,0 0,-3z M16,46l3,0 0,3 -3,0 0,-3z M22,46l3,0 0,3 -3,0 0,-3z M28,46l3,0 0,3 -3,0 0,-3z M31,46l3,0 0,3 -3,0 0,-3z M34,46l3,0 0,3 -3,0 0,-3z M43,46l3,0 0,3 -3,0 0,-3z M52,46l3,0 0,3 -3,0 0,-3z M55,46l3,0 0,3 -3,0 0,-3z M58,46l3,0 0,3 -3,0 0,-3z M61,46l3,0 0,3 -3,0 0,-3z M64,46l3,0 0,3 -3,0 0,-3z M70,46l3,0 0,3 -3,0 0,-3z M76,46l3,0 0,3 -3,0 0,-3z M79,46l3,0 0,3 -3,0 0,-3z M82,46l3,0 0,3 -3,0 0,-3z M4,49l3,0 0,3 -3,0 0,-3z M16,49l3,0 0,3 -3,0 0,-3z M19,49l3,0 0,3 -3,0 0,-3z M28,49l3,0 0,3 -3,0 0,-3z M31,49l3,0 0,3 -3,0 0,-3z M34,49l3,0 0,3 -3,0 0,-3z M40,49l3,0 0,3 -3,0 0,-3z M43,49l3,0 0,3 -3,0 0,-3z M46,49l3,0 0,3 -3,0 0,-3z M49,49l3,0 0,3 -3,0 0,-3z M52,49l3,0 0,3 -3,0 0,-3z M64,49l3,0 0,3 -3,0 0,-3z M73,49l3,0 0,3 -3,0 0,-3z M79,49l3,0 0,3 -3,0 0,-3z M85,49l3,0 0,3 -3,0 0,-3z M94,49l3,0 0,3 -3,0 0,-3z M1,52l3,0 0,3 -3,0 0,-3z M4,52l3,0 0,3 -3,0 0,-3z M7,52l3,0 0,3 -3,0 0,-3z M13,52l3,0 0,3 -3,0 0,-3z M25,52l3,0 0,3 -3,0 0,-3z M28,52l3,0 0,3 -3,0 0,-3z M31,52l3,0 0,3 -3,0 0,-3z M34,52l3,0 0,3 -3,0 0,-3z M37,52l3,0 0,3 -3,0 0,-3z M46,52l3,0 0,3 -3,0 0,-3z M52,52l3,0 0,3 -3,0 0,-3z M55,52l3,0 0,3 -3,0 0,-3z M64,52l3,0 0,3 -3,0 0,-3z M70,52l3,0 0,3 -3,0 0,-3z M88,52l3,0 0,3 -3,0 0,-3z M91,52l3,0 0,3 -3,0 0,-3z M94,52l3,0 0,3 -3,0 0,-3z M4,55l3,0 0,3 -3,0 0,-3z M10,55l3,0 0,3 -3,0 0,-3z M13,55l3,0 0,3 -3,0 0,-3z M19,55l3,0 0,3 -3,0 0,-3z M22,55l3,0 0,3 -3,0 0,-3z M25,55l3,0 0,3 -3,0 0,-3z M31,55l3,0 0,3 -3,0 0,-3z M43,55l3,0 0,3 -3,0 0,-3z M46,55l3,0 0,3 -3,0 0,-3z M49,55l3,0 0,3 -3,0 0,-3z M55,55l3,0 0,3 -3,0 0,-3z M61,55l3,0 0,3 -3,0 0,-3z M70,55l3,0 0,3 -3,0 0,-3z M73,55l3,0 0,3 -3,0 0,-3z M79,55l3,0 0,3 -3,0 0,-3z M82,55l3,0 0,3 -3,0 0,-3z M88,55l3,0 0,3 -3,0 0,-3z M4,58l3,0 0,3 -3,0 0,-3z M7,58l3,0 0,3 -3,0 0,-3z M10,58l3,0 0,3 -3,0 0,-3z M13,58l3,0 0,3 -3,0 0,-3z M22,58l3,0 0,3 -3,0 0,-3z M25,58l3,0 0,3 -3,0 0,-3z M28,58l3,0 0,3 -3,0 0,-3z M31,58l3,0 0,3 -3,0 0,-3z M40,58l3,0 0,3 -3,0 0,-3z M43,58l3,0 0,3 -3,0 0,-3z M49,58l3,0 0,3 -3,0 0,-3z M58,58l3,0 0,3 -3,0 0,-3z M67,58l3,0 0,3 -3,0 0,-3z M70,58l3,0 0,3 -3,0 0,-3z M76,58l3,0 0,3 -3,0 0,-3z M82,58l3,0 0,3 -3,0 0,-3z M94,58l3,0 0,3 -3,0 0,-3z M97,58l3,0 0,3 -3,0 0,-3z M4,61l3,0 0,3 -3,0 0,-3z M7,61l3,0 0,3 -3,0 0,-3z M10,61l3,0 0,3 -3,0 0,-3z M13,61l3,0 0,3 -3,0 0,-3z M16,61l3,0 0,3 -3,0 0,-3z M19,61l3,0 0,3 -3,0 0,-3z M22,61l3,0 0,3 -3,0 0,-3z M25,61l3,0 0,3 -3,0 0,-3z M28,61l3,0 0,3 -3,0 0,-3z M31,61l3,0 0,3 -3,0 0,-3z M34,61l3,0 0,3 -3,0 0,-3z M40,61l3,0 0,3 -3,0 0,-3z M49,61l3,0 0,3 -3,0 0,-3z M58,61l3,0 0,3 -3,0 0,-3z M67,61l3,0 0,3 -3,0 0,-3z M70,61l3,0 0,3 -3,0 0,-3z M76,61l3,0 0,3 -3,0 0,-3z M79,61l3,0 0,3 -3,0 0,-3z M85,61l3,0 0,3 -3,0 0,-3z M88,61l3,0 0,3 -3,0 0,-3z M94,61l3,0 0,3 -3,0 0,-3z M97,61l3,0 0,3 -3,0 0,-3z M1,64l3,0 0,3 -3,0 0,-3z M4,64l3,0 0,3 -3,0 0,-3z M7,64l3,0 0,3 -3,0 0,-3z M16,64l3,0 0,3 -3,0 0,-3z M28,64l3,0 0,3 -3,0 0,-3z M31,64l3,0 0,3 -3,0 0,-3z M37,64l3,0 0,3 -3,0 0,-3z M40,64l3,0 0,3 -3,0 0,-3z M52,64l3,0 0,3 -3,0 0,-3z M55,64l3,0 0,3 -3,0 0,-3z M58,64l3,0 0,3 -3,0 0,-3z M61,64l3,0 0,3 -3,0 0,-3z M64,64l3,0 0,3 -3,0 0,-3z M70,64l3,0 0,3 -3,0 0,-3z M76,64l3,0 0,3 -3,0 0,-3z M82,64l3,0 0,3 -3,0 0,-3z M88,64l3,0 0,3 -3,0 0,-3z M91,64l3,0 0,3 -3,0 0,-3z M94,64l3,0 0,3 -3,0 0,-3z M10,67l3,0 0,3 -3,0 0,-3z M16,67l3,0 0,3 -3,0 0,-3z M19,67l3,0 0,3 -3,0 0,-3z M22,67l3,0 0,3 -3,0 0,-3z M25,67l3,0 0,3 -3,0 0,-3z M28,67l3,0 0,3 -3,0 0,-3z M31,67l3,0 0,3 -3,0 0,-3z M37,67l3,0 0,3 -3,0 0,-3z M46,67l3,0 0,3 -3,0 0,-3z M52,67l3,0 0,3 -3,0 0,-3z M61,67l3,0 0,3 -3,0 0,-3z M64,67l3,0 0,3 -3,0 0,-3z M70,67l3,0 0,3 -3,0 0,-3z M73,67l3,0 0,3 -3,0 0,-3z M82,67l3,0 0,3 -3,0 0,-3z M85,67l3,0 0,3 -3,0 0,-3z M94,67l3,0 0,3 -3,0 0,-3z M7,70l3,0 0,3 -3,0 0,-3z M10,70l3,0 0,3 -3,0 0,-3z M16,70l3,0 0,3 -3,0 0,-3z M28,70l3,0 0,3 -3,0 0,-3z M31,70l3,0 0,3 -3,0 0,-3z M34,70l3,0 0,3 -3,0 0,-3z M37,70l3,0 0,3 -3,0 0,-3z M40,70l3,0 0,3 -3,0 0,-3z M43,70l3,0 0,3 -3,0 0,-3z M46,70l3,0 0,3 -3,0 0,-3z M49,70l3,0 0,3 -3,0 0,-3z M52,70l3,0 0,3 -3,0 0,-3z M64,70l3,0 0,3 -3,0 0,-3z M70,70l3,0 0,3 -3,0 0,-3z M79,70l3,0 0,3 -3,0 0,-3z M1,73l3,0 0,3 -3,0 0,-3z M4,73l3,0 0,3 -3,0 0,-3z M7,73l3,0 0,3 -3,0 0,-3z M19,73l3,0 0,3 -3,0 0,-3z M22,73l3,0 0,3 -3,0 0,-3z M25,73l3,0 0,3 -3,0 0,-3z M43,73l3,0 0,3 -3,0 0,-3z M49,73l3,0 0,3 -3,0 0,-3z M52,73l3,0 0,3 -3,0 0,-3z M58,73l3,0 0,3 -3,0 0,-3z M61,73l3,0 0,3 -3,0 0,-3z M64,73l3,0 0,3 -3,0 0,-3z M67,73l3,0 0,3 -3,0 0,-3z M73,73l3,0 0,3 -3,0 0,-3z M76,73l3,0 0,3 -3,0 0,-3z M79,73l3,0 0,3 -3,0 0,-3z M82,73l3,0 0,3 -3,0 0,-3z M85,73l3,0 0,3 -3,0 0,-3z M88,73l3,0 0,3 -3,0 0,-3z M25,76l3,0 0,3 -3,0 0,-3z M40,76l3,0 0,3 -3,0 0,-3z M43,76l3,0 0,3 -3,0 0,-3z M46,76l3,0 0,3 -3,0 0,-3z M55,76l3,0 0,3 -3,0 0,-3z M73,76l3,0 0,3 -3,0 0,-3z M85,76l3,0 0,3 -3,0 0,-3z M91,76l3,0 0,3 -3,0 0,-3z M94,76l3,0 0,3 -3,0 0,-3z M1,79l3,0 0,3 -3,0 0,-3z M4,79l3,0 0,3 -3,0 0,-3z M7,79l3,0 0,3 -3,0 0,-3z M10,79l3,0 0,3 -3,0 0,-3z M13,79l3,0 0,3 -3,0 0,-3z M16,79l3,0 0,3 -3,0 0,-3z M19,79l3,0 0,3 -3,0 0,-3z M25,79l3,0 0,3 -3,0 0,-3z M31,79l3,0 0,3 -3,0 0,-3z M40,79l3,0 0,3 -3,0 0,-3z M43,79l3,0 0,3 -3,0 0,-3z M46,79l3,0 0,3 -3,0 0,-3z M52,79l3,0 0,3 -3,0 0,-3z M61,79l3,0 0,3 -3,0 0,-3z M64,79l3,0 0,3 -3,0 0,-3z M67,79l3,0 0,3 -3,0 0,-3z M73,79l3,0 0,3 -3,0 0,-3z M79,79l3,0 0,3 -3,0 0,-3z M85,79l3,0 0,3 -3,0 0,-3z M88,79l3,0 0,3 -3,0 0,-3z M94,79l3,0 0,3 -3,0 0,-3z M1,82l3,0 0,3 -3,0 0,-3z M19,82l3,0 0,3 -3,0 0,-3z M37,82l3,0 0,3 -3,0 0,-3z M46,82l3,0 0,3 -3,0 0,-3z M52,82l3,0 0,3 -3,0 0,-3z M55,82l3,0 0,3 -3,0 0,-3z M61,82l3,0 0,3 -3,0 0,-3z M64,82l3,0 0,3 -3,0 0,-3z M73,82l3,0 0,3 -3,0 0,-3z M85,82l3,0 0,3 -3,0 0,-3z M94,82l3,0 0,3 -3,0 0,-3z M97,82l3,0 0,3 -3,0 0,-3z M1,85l3,0 0,3 -3,0 0,-3z M7,85l3,0 0,3 -3,0 0,-3z M10,85l3,0 0,3 -3,0 0,-3z M13,85l3,0 0,3 -3,0 0,-3z M19,85l3,0 0,3 -3,0 0,-3z M25,85l3,0 0,3 -3,0 0,-3z M37,85l3,0 0,3 -3,0 0,-3z M40,85l3,0 0,3 -3,0 0,-3z M43,85l3,0 0,3 -3,0 0,-3z M46,85l3,0 0,3 -3,0 0,-3z M55,85l3,0 0,3 -3,0 0,-3z M58,85l3,0 0,3 -3,0 0,-3z M61,85l3,0 0,3 -3,0 0,-3z M73,85l3,0 0,3 -3,0 0,-3z M76,85l3,0 0,3 -3,0 0,-3z M79,85l3,0 0,3 -3,0 0,-3z M82,85l3,0 0,3 -3,0 0,-3z M85,85l3,0 0,3 -3,0 0,-3z M88,85l3,0 0,3 -3,0 0,-3z M94,85l3,0 0,3 -3,0 0,-3z M97,85l3,0 0,3 -3,0 0,-3z M1,88l3,0 0,3 -3,0 0,-3z M7,88l3,0 0,3 -3,0 0,-3z M10,88l3,0 0,3 -3,0 0,-3z M13,88l3,0 0,3 -3,0 0,-3z M19,88l3,0 0,3 -3,0 0,-3z M28,88l3,0 0,3 -3,0 0,-3z M49,88l3,0 0,3 -3,0 0,-3z M52,88l3,0 0,3 -3,0 0,-3z M58,88l3,0 0,3 -3,0 0,-3z M67,88l3,0 0,3 -3,0 0,-3z M70,88l3,0 0,3 -3,0 0,-3z M73,88l3,0 0,3 -3,0 0,-3z M79,88l3,0 0,3 -3,0 0,-3z M82,88l3,0 0,3 -3,0 0,-3z M85,88l3,0 0,3 -3,0 0,-3z M88,88l3,0 0,3 -3,0 0,-3z M91,88l3,0 0,3 -3,0 0,-3z M94,88l3,0 0,3 -3,0 0,-3z M1,91l3,0 0,3 -3,0 0,-3z M7,91l3,0 0,3 -3,0 0,-3z M10,91l3,0 0,3 -3,0 0,-3z M13,91l3,0 0,3 -3,0 0,-3z M19,91l3,0 0,3 -3,0 0,-3z M28,91l3,0 0,3 -3,0 0,-3z M34,91l3,0 0,3 -3,0 0,-3z M40,91l3,0 0,3 -3,0 0,-3z M43,91l3,0 0,3 -3,0 0,-3z M49,91l3,0 0,3 -3,0 0,-3z M55,91l3,0 0,3 -3,0 0,-3z M58,91l3,0 0,3 -3,0 0,-3z M67,91l3,0 0,3 -3,0 0,-3z M70,91l3,0 0,3 -3,0 0,-3z M79,91l3,0 0,3 -3,0 0,-3z M82,91l3,0 0,3 -3,0 0,-3z M85,91l3,0 0,3 -3,0 0,-3z M88,91l3,0 0,3 -3,0 0,-3z M1,94l3,0 0,3 -3,0 0,-3z M19,94l3,0 0,3 -3,0 0,-3z M34,94l3,0 0,3 -3,0 0,-3z M52,94l3,0 0,3 -3,0 0,-3z M55,94l3,0 0,3 -3,0 0,-3z M58,94l3,0 0,3 -3,0 0,-3z M61,94l3,0 0,3 -3,0 0,-3z M64,94l3,0 0,3 -3,0 0,-3z M70,94l3,0 0,3 -3,0 0,-3z M73,94l3,0 0,3 -3,0 0,-3z M76,94l3,0 0,3 -3,0 0,-3z M79,94l3,0 0,3 -3,0 0,-3z M1,97l3,0 0,3 -3,0 0,-3z M4,97l3,0 0,3 -3,0 0,-3z M7,97l3,0 0,3 -3,0 0,-3z M10,97l3,0 0,3 -3,0 0,-3z M13,97l3,0 0,3 -3,0 0,-3z M16,97l3,0 0,3 -3,0 0,-3z M19,97l3,0 0,3 -3,0 0,-3z M25,97l3,0 0,3 -3,0 0,-3z M28,97l3,0 0,3 -3,0 0,-3z M37,97l3,0 0,3 -3,0 0,-3z M40,97l3,0 0,3 -3,0 0,-3z M43,97l3,0 0,3 -3,0 0,-3z M46,97l3,0 0,3 -3,0 0,-3z M52,97l3,0 0,3 -3,0 0,-3z M55,97l3,0 0,3 -3,0 0,-3z M64,97l3,0 0,3 -3,0 0,-3z M67,97l3,0 0,3 -3,0 0,-3z M70,97l3,0 0,3 -3,0 0,-3z M73,97l3,0 0,3 -3,0 0,-3z M76,97l3,0 0,3 -3,0 0,-3z M97,97l3,0 0,3 -3,0 0,-3z " stroke="transparent" fill="black"></path></svg></div>
         <div class="min-w-0 flex-1">
           <div class="text-[11px] font-bold uppercase text-emerald-600 dark:text-emerald-400">Link Público Ativo</div>
-          <a id="modal-active-link" href="#" target="_blank" rel="noopener noreferrer" class="block text-xs font-semibold text-sky-600 dark:text-sky-400 truncate underline mt-0.5"></a>
+          <a id="modal-active-link" href="https://rainbow-cucurucho-22b4cc.netlify.app" target="_blank" rel="noopener noreferrer" class="block text-xs font-semibold text-sky-600 dark:text-sky-400 truncate underline mt-0.5">https://rainbow-cucurucho-22b4cc.netlify.app</a>
           <div class="flex gap-2 mt-2.5">
             <button type="button" onclick="copySavedHtmlLink()" class="px-3 py-1.5 rounded-lg bg-sky-600 hover:bg-sky-500 text-white text-[11px] font-bold cursor-pointer">Copiar Link</button>
-            <a id="modal-wa-link" href="#" target="_blank" rel="noopener noreferrer" class="px-3 py-1.5 rounded-lg bg-emerald-500/15 text-emerald-700 dark:text-emerald-300 text-[11px] font-bold">WhatsApp ↗</a>
+            <a id="modal-wa-link" href="https://wa.me/?text=Acesse%20o%20Portal%20de%20Estudos%20RFB%3A%0Ahttps%3A%2F%2Frainbow-cucurucho-22b4cc.netlify.app" target="_blank" rel="noopener noreferrer" class="px-3 py-1.5 rounded-lg bg-emerald-500/15 text-emerald-700 dark:text-emerald-300 text-[11px] font-bold">WhatsApp ↗</a>
           </div>
         </div>
       </div>
@@ -811,7 +811,7 @@
     /* PUBLIC_CONFIG_START */
     const PUBLIC_CONFIG = {
   "adminEmail": "j.maiamendes28@gmail.com",
-  "publicUrl": "https://maiagit2024.github.io/Receita_federal",
+  "publicUrl": "https://rainbow-cucurucho-22b4cc.netlify.app",
   "gateEnabled": true,
   "salt": "rfb-portal-2026-v1",
   "adminKeyHash": "562dd231405e00b53494ba4e7166d9d199effd0e82c9076a1015f78834ea5d26",
@@ -819,14 +819,22 @@
   "revokedEmails": [],
   "generalNotebookUrl": "",
   "notebookLinks": {
-    "atrfb": {},
+    "atrfb": {
+      "at1": [
+        {
+          "title": "Caderno Completo",
+          "url": "https://notebooklm.google.com/notebook/c2629344-ab40-4647-a839-fe1180412b48",
+          "level": "all"
+        }
+      ]
+    },
     "afrfb": {}
   }
 };
     /* PUBLIC_CONFIG_END */
 
-    const DEFAULT_PUBLIC_URL = 'https://maiagit2024.github.io/Receita_federal';
-    const STORE_KEY = 'rfb_portal_ux_v5';
+    const DEFAULT_PUBLIC_URL = 'https://rainbow-cucurucho-22b4cc.netlify.app';
+    const STORE_KEY = 'rfb_portal_ux_v4';
     const SESSION_KEY = 'rfb_portal_session_v3';
     const LIMIT_SECONDS = 4 * 3600 + 30 * 60;
 
