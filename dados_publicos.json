@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-22T02:12:20.144Z",
+  "updatedAt": "2026-12-22T23:13:52.385Z",
   "generalNotebookUrl": "",
   "notebookLinks": {
     "atrfb": {
@@ -81,7 +81,99 @@
         }
       ]
     },
-    "afrfb": {}
+    "afrfb": {
+      "af1": [
+        {
+          "title": "Caderno Completo",
+          "url": "https://notebooklm.google.com/notebook/46c22fb6-cbfd-47c6-8a6d-96d98e510c5a",
+          "level": "all"
+        }
+      ],
+      "af2": [
+        {
+          "title": "Caderno Completo",
+          "url": "https://notebooklm.google.com/notebook/9d1558b1-7ed2-4b6d-a1e1-cd019b6e505f",
+          "level": "all"
+        }
+      ],
+      "af3": [
+        {
+          "title": "Caderno Completo",
+          "url": "https://notebooklm.google.com/notebook/086ec4ec-f99e-4fad-87f4-bf0102465800",
+          "level": "all"
+        }
+      ],
+      "af4": [
+        {
+          "title": "Caderno Completo",
+          "url": "https://notebooklm.google.com/notebook/980a4e5b-4b99-473b-890f-c87b0391ccfc",
+          "level": "all"
+        }
+      ],
+      "af5": [
+        {
+          "title": "Caderno Completo",
+          "url": "https://notebooklm.google.com/notebook/0a62de39-d55a-4686-8495-f331b91df675",
+          "level": "all"
+        }
+      ],
+      "af6": [
+        {
+          "title": "Caderno Completo",
+          "url": "https://notebooklm.google.com/notebook/0a62de39-d55a-4686-8495-f331b91df675",
+          "level": "all"
+        }
+      ],
+      "af7": [
+        {
+          "title": "Caderno Completo",
+          "url": "https://notebooklm.google.com/notebook/a8489748-19e1-4521-9d4d-1f3b75dece26",
+          "level": "all"
+        }
+      ],
+      "af11": [
+        {
+          "title": "Caderno Completo",
+          "url": "https://notebooklm.google.com/notebook/0079e012-5f63-4e0b-910c-158e5bbbbf28",
+          "level": "all"
+        }
+      ],
+      "af12": [
+        {
+          "title": "Caderno Completo",
+          "url": "https://notebooklm.google.com/notebook/0e0ed897-1ea9-40c6-831d-dd2f20e586a1",
+          "level": "all"
+        }
+      ],
+      "af13": [
+        {
+          "title": "Caderno Completo",
+          "url": "https://notebooklm.google.com/notebook/6136f74d-892e-424b-92a0-649fe16e140b",
+          "level": "all"
+        }
+      ],
+      "af14": [
+        {
+          "title": "Caderno Completo",
+          "url": "https://notebooklm.google.com/notebook/67344c35-2d97-49d6-b33b-c6dc64bd8cd6",
+          "level": "all"
+        }
+      ],
+      "af15": [
+        {
+          "title": "Caderno Completo",
+          "url": "https://notebooklm.google.com/notebook/0079e012-5f63-4e0b-910c-158e5bbbbf28",
+          "level": "all"
+        }
+      ],
+      "af16": [
+        {
+          "title": "Caderno Completo",
+          "url": "https://notebooklm.google.com/notebook/96d67210-2a99-489e-ad6f-baa809abf5dd",
+          "level": "all"
+        }
+      ]
+    }
   },
   "revokedEmails": []
 }
