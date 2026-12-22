@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-20T22:34:24.068Z",
+  "updatedAt": "2026-12-22T02:12:20.144Z",
   "generalNotebookUrl": "",
   "notebookLinks": {
     "atrfb": {
@@ -7,6 +7,76 @@
         {
           "title": "Caderno Completo",
           "url": "https://notebooklm.google.com/notebook/46c22fb6-cbfd-47c6-8a6d-96d98e510c5a",
+          "level": "all"
+        }
+      ],
+      "at2": [
+        {
+          "title": "Caderno Completo",
+          "url": "https://notebooklm.google.com/notebook/9d1558b1-7ed2-4b6d-a1e1-cd019b6e505f",
+          "level": "all"
+        }
+      ],
+      "at3": [
+        {
+          "title": "Caderno Completo",
+          "url": "https://notebooklm.google.com/notebook/086ec4ec-f99e-4fad-87f4-bf0102465800",
+          "level": "all"
+        }
+      ],
+      "at4": [
+        {
+          "title": "Caderno Completo",
+          "url": "https://notebooklm.google.com/notebook/980a4e5b-4b99-473b-890f-c87b0391ccfc",
+          "level": "all"
+        }
+      ],
+      "at5": [
+        {
+          "title": "Caderno Completo",
+          "url": "https://notebooklm.google.com/notebook/07805892-3714-4d8e-af65-bc772e4dd09b",
+          "level": "all"
+        }
+      ],
+      "at6": [
+        {
+          "title": "Caderno Completo",
+          "url": "https://notebooklm.google.com/notebook/0a62de39-d55a-4686-8495-f331b91df675",
+          "level": "all"
+        }
+      ],
+      "at7": [
+        {
+          "title": "Caderno Completo",
+          "url": "https://notebooklm.google.com/notebook/0079e012-5f63-4e0b-910c-158e5bbbbf28",
+          "level": "all"
+        }
+      ],
+      "at8": [
+        {
+          "title": "Caderno Completo",
+          "url": "https://notebooklm.google.com/notebook/67344c35-2d97-49d6-b33b-c6dc64bd8cd6",
+          "level": "all"
+        }
+      ],
+      "at9": [
+        {
+          "title": "Caderno Completo",
+          "url": "https://notebooklm.google.com/notebook/96d67210-2a99-489e-ad6f-baa809abf5dd",
+          "level": "all"
+        }
+      ],
+      "at10": [
+        {
+          "title": "Caderno Completo",
+          "url": "https://notebooklm.google.com/notebook/0e0ed897-1ea9-40c6-831d-dd2f20e586a1",
+          "level": "all"
+        }
+      ],
+      "at11": [
+        {
+          "title": "Caderno Completo",
+          "url": "https://notebooklm.google.com/notebook/6136f74d-892e-424b-92a0-649fe16e140b",
           "level": "all"
         }
       ]
