@@ -3,14 +3,15 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Portal RFB — Dashboard de Estudos, Acesso &amp; NotebookLM</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%230284c7'/%3E%3Ctext x='50%25' y='55%25' dominant-baseline='middle' text-anchor='middle' fill='white' font-family='sans-serif' font-weight='800' font-size='22'%3ERFB%3C/text%3E%3C/svg%3E">
   <!-- Tailwind CSS via CDN -->
-  <link rel="stylesheet" crossorigin="anonymous" href="https://gc.kis.v2.scr.kaspersky-labs.com/E3E8934C-235A-4B0E-825A-35A08381A191/abn/main.css?attr=aHR0cHM6Ly9yYWluYm93LWN1Y3VydWNoby0yMmI0Y2MubmV0bGlmeS5hcHAv"><script src="https://cdn.tailwindcss.com"></script>
-  <!-- Google Fonts: Inter -->
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <!-- Google Fonts: Inter (não-bloqueante) -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
-  <!-- QR Code SVG generator -->
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcode-generator/1.4.4/qrcode.min.js" crossorigin="anonymous"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+  <!-- QR Code SVG generator (carregamento adiado) -->
+  <script defer src="https://cdnjs.cloudflare.com/ajax/libs/qrcode-generator/1.4.4/qrcode.min.js" crossorigin="anonymous"></script>
 
   <script>
     tailwind.config = {
@@ -2002,8 +2003,9 @@
           notebookLinks: nbLinks
         };
 
-        // Clona o documento, remove estilos dinâmicos injetados pelo Tailwind CDN e limpa dados de sessão
+        // Clona o documento, remove estilos dinâmicos do CDN e scripts/links injetados por antivírus ou hosts
         const clone = document.documentElement.cloneNode(true);
+        clone.querySelectorAll('link[href*="kaspersky"], script[src*="kaspersky"], script[src*="/.netlify/"]').forEach((el) => el.remove());
         const styles = clone.querySelectorAll('head style');
         styles.forEach((st, idx) => {
           if (idx > 0) st.remove();
