@@ -257,6 +257,12 @@
             <span class="hidden sm:inline">Redefinir</span>
           </button>
 
+          <!-- Botão Publicar no GitHub (sempre visível para Admin) -->
+          <button type="button" onclick="openGitHubPublishModal()" class="admin-only inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold shadow-sm transition-colors cursor-pointer" title="Publicar links do NotebookLM no GitHub">
+            <span>🚀</span>
+            <span class="hidden lg:inline">Publicar no GitHub</span>
+          </button>
+
           <!-- Botão Administrar Acessos -->
           <button type="button" onclick="openAccessModal()" class="admin-only inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white text-xs font-bold shadow-sm transition-colors cursor-pointer">
             <span>🛡️</span>
@@ -376,6 +382,9 @@
                 </p>
               </div>
               <div class="flex flex-wrap gap-2 shrink-0">
+                <button type="button" onclick="openGitHubPublishModal()" class="admin-only px-3.5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-extrabold shadow-sm cursor-pointer">
+                  🚀 Publicar no GitHub
+                </button>
                 <button type="button" onclick="copyApprovedEmailsForNotebookLM()" class="admin-only px-3.5 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white text-xs font-bold cursor-pointer">
                   📋 Copiar E-mails p/ NotebookLM
                 </button>
@@ -1487,7 +1496,7 @@
       }
       const url = provider === 'outlook'
         ? `https://outlook.live.com/mail/0/deeplink/compose?to=${encodeURIComponent(adminEmail)}&subject=${encodeURIComponent(data.subject)}&body=${encodeURIComponent(data.body)}`
-        : `https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(adminEmail)}&su=${encodeURIComponent(data.subject)}&body=${encodeURIComponent(data.body)}`;
+        : `https://mail.google.com/mail/u/0/?fs=1&tf=cm&to=${encodeURIComponent(adminEmail)}&su=${encodeURIComponent(data.subject)}&body=${encodeURIComponent(data.body)}`;
       window.open(url, '_blank', 'noopener,noreferrer');
       showToast(`Abrindo ${provider === 'outlook' ? 'Outlook Web' : 'Gmail Web'} já preenchido!`);
     }
@@ -1715,7 +1724,16 @@
     function buildInviteDetails(name, email, code) {
       const cleanBase = getBasePublicUrl().replace(/\/+$/, '');
       const magicLink = `${cleanBase}/?email=${encodeURIComponent(email)}&code=${encodeURIComponent(code)}`;
-      const subject = 'Seu acesso ao Portal de Estudos RFB + NotebookLM foi liberado!';
+      const subject = 'Acesso liberado - Portal de Estudos RFB e NotebookLM';
+      const plainBody =
+        `Ola, ${name || 'estudante'}!\n\n` +
+        `Seu acesso ao Portal de Estudos RFB foi aprovado.\n\n` +
+        `Link direto (clique para entrar automaticamente):\n${magicLink}\n\n` +
+        `Ou acesse ${cleanBase} e informe:\n` +
+        `- E-mail: ${email}\n` +
+        `- Codigo: ${code}\n\n` +
+        `NotebookLM: abra a aba "Plano & NotebookLM" dentro do portal para acessar os cadernos de cada materia.\n\n` +
+        `Bons estudos!`;
       const body =
         `Olá, ${name || 'estudante'}!\n\n` +
         `Seu acesso ao Portal de Estudos RFB foi aprovado.\n\n` +
@@ -1725,9 +1743,9 @@
         `• Código: ${code}\n\n` +
         `📚 NotebookLM: dentro do portal, abra a aba "Plano & NotebookLM" para acessar os cadernos de cada matéria.\n\n` +
         `Bons estudos!`;
-      const mailto = `mailto:${encodeURIComponent(email)}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
-      const gmailUrl = `https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(email)}&su=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
-      const outlookUrl = `https://outlook.live.com/mail/0/deeplink/compose?to=${encodeURIComponent(email)}&subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+      const mailto = `mailto:${encodeURIComponent(email)}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(plainBody)}`;
+      const gmailUrl = `https://mail.google.com/mail/u/0/?fs=1&tf=cm&to=${encodeURIComponent(email)}&su=${encodeURIComponent(subject)}&body=${encodeURIComponent(plainBody)}`;
+      const outlookUrl = `https://outlook.live.com/mail/0/deeplink/compose?to=${encodeURIComponent(email)}&subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(plainBody)}`;
       const whatsappUrl = `https://wa.me/?text=${encodeURIComponent(body)}`;
       return { name, email, code, magicLink, subject, body, mailto, gmailUrl, outlookUrl, whatsappUrl };
     }
