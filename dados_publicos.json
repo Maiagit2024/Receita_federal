@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-22T23:13:52.385Z",
+  "updatedAt": "2026-12-23T02:21:41.915Z",
   "generalNotebookUrl": "",
   "notebookLinks": {
     "atrfb": {
@@ -131,6 +131,32 @@
           "level": "all"
         }
       ],
+      "af8": [
+        {
+          "title": "Contabilidade Geral",
+          "url": "https://notebooklm.google.com/notebook/07805892-3714-4d8e-af65-bc772e4dd09b",
+          "level": "all"
+        },
+        {
+          "title": "Contabilidade Publica",
+          "url": "https://notebooklm.google.com/notebook/3551ae0e-0328-4620-9967-c9ef6335fe50",
+          "level": "all"
+        }
+      ],
+      "af9": [
+        {
+          "title": "Caderno Completo",
+          "url": "https://notebooklm.google.com/notebook/91291b73-1ab9-4c47-a73b-82c17fee0d0f",
+          "level": "all"
+        }
+      ],
+      "af10": [
+        {
+          "title": "Caderno Completo",
+          "url": "https://notebooklm.google.com/notebook/b629535a-c8e3-4800-a391-8920c1a95b6b",
+          "level": "all"
+        }
+      ],
       "af11": [
         {
           "title": "Caderno Completo",
@@ -170,6 +196,13 @@
         {
           "title": "Caderno Completo",
           "url": "https://notebooklm.google.com/notebook/96d67210-2a99-489e-ad6f-baa809abf5dd",
+          "level": "all"
+        }
+      ],
+      "af17": [
+        {
+          "title": "Caderno Completo",
+          "url": "https://notebooklm.google.com/notebook/0f0161c0-6ca1-4bc5-b420-e94ecf616a37",
           "level": "all"
         }
       ]
