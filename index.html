@@ -103,18 +103,18 @@
         <div class="pt-1 flex flex-col gap-2">
           <div class="grid grid-cols-2 gap-2">
             <button type="button" onclick="sendAccessRequestVia('gmail')" class="py-2.5 px-3 rounded-xl bg-sky-600 hover:bg-sky-500 text-white text-xs font-bold transition-colors cursor-pointer">
-              📧 Gmail Web ↗
+              Gmail Web ↗
             </button>
             <button type="button" onclick="sendAccessRequestVia('outlook')" class="py-2.5 px-3 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white text-xs font-bold transition-colors cursor-pointer">
-              📨 Outlook Web ↗
+              Outlook Web ↗
             </button>
           </div>
           <div class="grid grid-cols-2 gap-2">
             <button type="button" onclick="sendAccessRequestEmail()" class="py-2 px-3 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 text-xs font-semibold transition-colors cursor-pointer">
-              ✉️ App de E-mail
+              App de E-mail
             </button>
             <button type="button" onclick="copyAccessRequestMessage()" class="py-2 px-3 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 text-xs font-semibold transition-colors cursor-pointer">
-              📋 Copiar Pedido
+              Copiar Pedido
             </button>
           </div>
         </div>
@@ -139,7 +139,7 @@
       <!-- Rodapé Admin -->
       <div class="pt-3 border-t border-slate-200 dark:border-slate-800">
         <button type="button" onclick="toggleGateAdminBox()" class="w-full py-2 px-3 rounded-xl bg-indigo-500/10 hover:bg-indigo-500/20 text-center text-xs font-bold text-indigo-600 dark:text-indigo-300 transition-colors cursor-pointer">
-          🛡️ Sou o Administrador (Entrar com Chave Mestra)
+          Sou o Administrador (Entrar com Chave Mestra)
         </button>
         <div id="gate-admin-box" class="hidden mt-3 flex gap-2">
           <input id="gate-admin-key" type="password" placeholder="Digite sua Chave Mestra" class="flex-1 bg-slate-50 dark:bg-slate-950 border border-slate-300 dark:border-slate-700 focus:border-sky-500 rounded-xl px-3 py-2 text-xs text-slate-900 dark:text-white focus:outline-none">
@@ -191,21 +191,21 @@
         <!-- Menu de Navegação -->
         <nav class="space-y-1.5">
           <button id="nav-overview" type="button" onclick="switchView('overview')" class="w-full flex items-center justify-between gap-3 px-3.5 py-2.5 rounded-xl text-sm font-bold bg-sky-500/15 text-sky-700 dark:text-sky-300 transition-all cursor-pointer">
-            <span class="flex items-center gap-2.5"><span>📊</span> Visão Geral</span>
+            <span>Visão Geral</span>
           </button>
           <button id="nav-notebook" type="button" onclick="switchView('notebook')" class="w-full flex items-center justify-between gap-3 px-3.5 py-2.5 rounded-xl text-sm font-semibold text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800/70 hover:text-slate-900 dark:hover:text-white transition-all cursor-pointer">
-            <span class="flex items-center gap-2.5"><span>🧠</span> Plano &amp; NotebookLM</span>
+            <span>Plano &amp; NotebookLM</span>
             <span id="nav-notebook-pill" class="px-2 py-0.5 rounded-full text-[11px] font-bold bg-indigo-500/15 text-indigo-600 dark:text-indigo-300">0/12</span>
           </button>
           <button id="nav-pdfs" type="button" onclick="switchView('pdfs')" class="w-full flex items-center justify-between gap-3 px-3.5 py-2.5 rounded-xl text-sm font-semibold text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800/70 hover:text-slate-900 dark:hover:text-white transition-all cursor-pointer">
-            <span class="flex items-center gap-2.5"><span>📄</span> Provas &amp; Gabaritos</span>
+            <span>Provas &amp; Gabaritos</span>
           </button>
           <button id="nav-focus" type="button" onclick="switchView('focus')" class="w-full flex items-center justify-between gap-3 px-3.5 py-2.5 rounded-xl text-sm font-semibold text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800/70 hover:text-slate-900 dark:hover:text-white transition-all cursor-pointer">
-            <span class="flex items-center gap-2.5"><span>⏱️</span> Simulado 4h30</span>
+            <span>Simulado 4h30</span>
             <span id="nav-checklist-pill" class="px-2 py-0.5 rounded-full text-[11px] font-bold bg-slate-200 dark:bg-slate-800 text-slate-600 dark:text-slate-300">0/4</span>
           </button>
           <button id="nav-plan" type="button" onclick="switchView('plan')" class="w-full flex items-center justify-between gap-3 px-3.5 py-2.5 rounded-xl text-sm font-semibold text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800/70 hover:text-slate-900 dark:hover:text-white transition-all cursor-pointer">
-            <span class="flex items-center gap-2.5"><span>📈</span> Planilha &amp; Horas</span>
+            <span>Planilha &amp; Horas</span>
           </button>
         </nav>
 
@@ -225,13 +225,13 @@
       <!-- Rodapé Sidebar -->
       <div class="pt-4 mt-4 border-t border-slate-200 dark:border-slate-800 space-y-2">
         <button type="button" onclick="openAccessModal()" class="admin-only w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white text-xs font-bold shadow-md shadow-indigo-500/20 transition-all cursor-pointer">
-          <span class="flex items-center gap-2"><span>🛡️</span> Administrar Acessos</span>
+          <span>Administrar Acessos</span>
           <span id="side-access-count" class="px-2 py-0.5 rounded-full bg-white/15 text-[11px]">1</span>
         </button>
 
         <button type="button" onclick="toggleTheme()" class="w-full flex items-center justify-between px-3.5 py-2 rounded-xl bg-slate-100 dark:bg-slate-800/80 hover:bg-slate-200 dark:hover:bg-slate-800 text-xs font-semibold text-slate-700 dark:text-slate-200 transition-colors cursor-pointer">
           <span id="theme-label">Modo Claro</span>
-          <span id="theme-icon">☀️</span>
+          <span id="theme-icon" class="text-[11px] font-bold text-slate-500 dark:text-slate-400">Claro</span>
         </button>
       </div>
     </aside>
@@ -260,20 +260,19 @@
 
           <!-- Botão Publicar no GitHub (sempre visível para Admin) -->
           <button type="button" onclick="openGitHubPublishModal()" class="admin-only inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold shadow-sm transition-colors cursor-pointer" title="Publicar links do NotebookLM no GitHub">
-            <span>🚀</span>
             <span class="hidden lg:inline">Publicar no GitHub</span>
+            <span class="lg:hidden">Publicar</span>
           </button>
 
           <!-- Botão Administrar Acessos -->
           <button type="button" onclick="openAccessModal()" class="admin-only inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white text-xs font-bold shadow-sm transition-colors cursor-pointer">
-            <span>🛡️</span>
             <span class="hidden md:inline">Administrar Acessos</span>
+            <span class="md:hidden">Acessos</span>
           </button>
 
           <!-- Botão Compartilhar / Publicar HTML -->
           <button type="button" onclick="openPublishModal()" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-sky-600 hover:bg-sky-500 text-white text-xs font-bold shadow-sm transition-colors cursor-pointer">
-            <span>🌐</span>
-            <span class="hidden sm:inline">Compartilhar</span>
+            <span>Compartilhar</span>
           </button>
         </div>
       </header>
@@ -303,7 +302,7 @@
                   Abrir Hub NotebookLM →
                 </button>
                 <button type="button" onclick="openPublishModal()" class="px-4 py-2.5 rounded-xl bg-white/10 hover:bg-white/15 border border-white/15 text-white text-xs font-bold transition-colors cursor-pointer">
-                  Publicar / Gerar Link 🌐
+                  Publicar / Gerar Link
                 </button>
               </div>
             </div>
@@ -384,10 +383,10 @@
               </div>
               <div class="flex flex-wrap gap-2 shrink-0">
                 <button type="button" onclick="openGitHubPublishModal()" class="admin-only px-3.5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-extrabold shadow-sm cursor-pointer">
-                  🚀 Publicar no GitHub
+                  Publicar no GitHub
                 </button>
                 <button type="button" onclick="copyApprovedEmailsForNotebookLM()" class="admin-only px-3.5 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white text-xs font-bold cursor-pointer">
-                  📋 Copiar E-mails p/ NotebookLM
+                  Copiar E-mails p/ NotebookLM
                 </button>
                 <button type="button" onclick="exportNotebookGuideHtml()" class="px-3.5 py-2 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 text-xs font-bold cursor-pointer">
                   Exportar Guia HTML ↗
@@ -402,10 +401,10 @@
               </div>
               <div class="flex flex-wrap gap-2 shrink-0">
                 <button type="button" onclick="quickPublishToGitHub()" class="px-3.5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-extrabold shadow-sm cursor-pointer">
-                  🚀 Publicar Agora no GitHub
+                  Publicar Agora no GitHub
                 </button>
                 <button type="button" onclick="downloadPublishableHtml()" class="px-3 py-2 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-200 text-xs font-semibold cursor-pointer">
-                  ⬇️ Baixar HTML
+                  Baixar HTML
                 </button>
               </div>
             </div>
@@ -431,22 +430,16 @@
               </div>
             </div>
 
-            <!-- Filtros por Módulo, Material, Nível e Busca -->
+            <!-- Filtros por Módulo, Material e Busca -->
             <div class="flex flex-col gap-3 pt-2 border-t border-slate-200 dark:border-slate-800">
               <div class="flex flex-col md:flex-row md:items-center justify-between gap-2.5">
                 <div class="flex flex-wrap gap-1.5">
                   <button id="filter-mod-all" type="button" onclick="setModuleFilter('all')" class="px-3 py-1.5 rounded-lg text-xs font-bold bg-indigo-600 text-white cursor-pointer">Todas</button>
-                  <button id="filter-mod-manha" type="button" onclick="setModuleFilter('manha')" class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 cursor-pointer">☀️ Manhã (Mód. I)</button>
-                  <button id="filter-mod-tarde" type="button" onclick="setModuleFilter('tarde')" class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 cursor-pointer">🌆 Tarde (Mód. II)</button>
-                  <button id="filter-mod-linked" type="button" onclick="setModuleFilter('linked')" class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 cursor-pointer">📚 Com Material</button>
+                  <button id="filter-mod-manha" type="button" onclick="setModuleFilter('manha')" class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 cursor-pointer">Manhã (Mód. I)</button>
+                  <button id="filter-mod-tarde" type="button" onclick="setModuleFilter('tarde')" class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 cursor-pointer">Tarde (Mód. II)</button>
+                  <button id="filter-mod-linked" type="button" onclick="setModuleFilter('linked')" class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 cursor-pointer">Com Material</button>
                 </div>
                 <input id="notebook-search" type="search" placeholder="Buscar matéria ou tema (ex.: crase)..." oninput="setNotebookSearch(this.value)" class="w-full md:w-64 bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 focus:border-sky-500 rounded-xl px-3 py-1.5 text-xs text-slate-900 dark:text-white focus:outline-none">
-              </div>
-              <div class="flex flex-wrap gap-1.5">
-                <button id="filter-lvl-all" type="button" onclick="setLevelFilter('all')" class="px-2.5 py-1 rounded-lg text-[11px] font-bold bg-sky-600 text-white cursor-pointer">Todos os níveis</button>
-                <button id="filter-lvl-1" type="button" onclick="setLevelFilter(1)" class="px-2.5 py-1 rounded-lg text-[11px] font-semibold bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 cursor-pointer">N1: Iniciante (0–4)</button>
-                <button id="filter-lvl-2" type="button" onclick="setLevelFilter(2)" class="px-2.5 py-1 rounded-lg text-[11px] font-semibold bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 cursor-pointer">N2: Intermediário (5–9)</button>
-                <button id="filter-lvl-3" type="button" onclick="setLevelFilter(3)" class="px-2.5 py-1 rounded-lg text-[11px] font-semibold bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 cursor-pointer">N3: Avançado FGV (10+)</button>
               </div>
             </div>
           </div>
@@ -475,18 +468,15 @@
 
           <!-- Alerta Obrigatório ATRFB (WARN-006) -->
           <div id="pdfs-atrfb-extras" class="rounded-2xl bg-amber-50 dark:bg-amber-500/10 border border-amber-200 dark:border-amber-500/30 p-5">
-            <div class="flex items-start gap-3">
-              <span class="text-lg">⚠️</span>
-              <div class="space-y-1.5">
-                <h3 class="text-sm font-extrabold text-amber-900 dark:text-amber-200">Atenção na Correção do Analista-Tributário (ATRFB)</h3>
-                <p class="text-xs text-amber-900/90 dark:text-amber-100/90 leading-relaxed">
-                  <strong>Q61 (Manhã) anulada</strong> no gabarito definitivo oficial. Além disso, há uma divergência conhecida de cabeçalho na <strong>pág. 2 da cópia de reserva</strong> (onde constam Q62 e Q69 anuladas). Sempre confira visualmente o PDF oficial da FGV e lance as anuladas na coluna separada da planilha.
-                </p>
-                <label class="mt-3 inline-flex items-center gap-2.5 px-3.5 py-2 rounded-xl bg-white dark:bg-slate-950/70 border border-amber-300 dark:border-amber-500/40 cursor-pointer select-none">
-                  <input id="chk-visual-pdf" type="checkbox" onchange="toggleVisualCheck(this.checked)" class="w-4 h-4 rounded text-amber-500 focus:ring-amber-400 cursor-pointer">
-                  <span class="text-xs font-semibold text-amber-900 dark:text-amber-200">Já conferi o PDF oficial da FGV (pág. 2)</span>
-                </label>
-              </div>
+            <div class="space-y-1.5">
+              <h3 class="text-sm font-extrabold text-amber-900 dark:text-amber-200">Atenção na Correção do Analista-Tributário (ATRFB)</h3>
+              <p class="text-xs text-amber-900/90 dark:text-amber-100/90 leading-relaxed">
+                <strong>Q61 (Manhã) anulada</strong> no gabarito definitivo oficial. Além disso, há uma divergência conhecida de cabeçalho na <strong>pág. 2 da cópia de reserva</strong> (onde constam Q62 e Q69 anuladas). Sempre confira visualmente o PDF oficial da FGV e lance as anuladas na coluna separada da planilha.
+              </p>
+              <label class="mt-3 inline-flex items-center gap-2.5 px-3.5 py-2 rounded-xl bg-white dark:bg-slate-950/70 border border-amber-300 dark:border-amber-500/40 cursor-pointer select-none">
+                <input id="chk-visual-pdf" type="checkbox" onchange="toggleVisualCheck(this.checked)" class="w-4 h-4 rounded text-amber-500 focus:ring-amber-400 cursor-pointer">
+                <span class="text-xs font-semibold text-amber-900 dark:text-amber-200">Já conferi o PDF oficial da FGV (pág. 2)</span>
+              </label>
             </div>
           </div>
         </section>
@@ -614,7 +604,7 @@
     <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-3xl w-full max-w-2xl p-6 shadow-2xl space-y-5 my-auto max-h-[90vh] overflow-y-auto">
       <div class="flex items-start justify-between gap-3">
         <div>
-          <h2 class="text-lg font-extrabold text-slate-900 dark:text-white">🛡️ Administrar Acessos por E-mail</h2>
+          <h2 class="text-lg font-extrabold text-slate-900 dark:text-white">Administrar Acessos por E-mail</h2>
           <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">Autorize terceiros, envie o link mágico por e-mail e copie a lista para o NotebookLM.</p>
         </div>
         <button type="button" onclick="closeAccessModal()" class="p-1.5 rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-500 hover:text-slate-900 dark:hover:text-white cursor-pointer">✕</button>
@@ -644,7 +634,7 @@
             <input id="invite-name" type="text" placeholder="Nome da pessoa" class="bg-slate-50 dark:bg-slate-950 border border-slate-300 dark:border-slate-700 focus:border-emerald-500 rounded-xl px-3 py-2 text-xs text-slate-900 dark:text-white focus:outline-none">
             <input id="invite-email" type="email" placeholder="email.da.pessoa@gmail.com" class="bg-slate-50 dark:bg-slate-950 border border-slate-300 dark:border-slate-700 focus:border-emerald-500 rounded-xl px-3 py-2 text-xs text-slate-900 dark:text-white focus:outline-none">
             <button type="button" onclick="authorizeUserByEmail()" class="py-2 px-4 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold cursor-pointer">
-              ✨ Gerar Link de Acesso
+              Gerar Link de Acesso
             </button>
           </div>
 
@@ -664,25 +654,25 @@
             <!-- Botão Primário + Canais de Envio -->
             <div class="space-y-2">
               <button type="button" onclick="copyLatestInviteLink()" class="w-full py-2.5 px-4 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-extrabold shadow-sm cursor-pointer">
-                📋 Copiar Link Direto (Recomendado — entra em 1 clique)
+                Copiar Link Direto (Recomendado — entra em 1 clique)
               </button>
               <div class="flex flex-wrap gap-2">
                 <a id="latest-invite-whatsapp" href="#" target="_blank" rel="noopener noreferrer" class="flex-1 text-center px-3 py-2 rounded-lg bg-emerald-500/20 hover:bg-emerald-500/30 text-emerald-800 dark:text-emerald-200 text-[11px] font-bold">
-                  💬 Enviar no WhatsApp ↗
+                  Enviar no WhatsApp ↗
                 </a>
                 <a id="latest-invite-gmail" href="#" target="_blank" rel="noopener noreferrer" class="flex-1 text-center px-3 py-2 rounded-lg bg-sky-600 hover:bg-sky-500 text-white text-[11px] font-bold">
-                  📧 Enviar pelo Gmail Web ↗
+                  Enviar pelo Gmail Web ↗
                 </a>
                 <a id="latest-invite-outlook" href="#" target="_blank" rel="noopener noreferrer" class="px-3 py-2 rounded-lg bg-indigo-600 hover:bg-indigo-500 text-white text-[11px] font-bold">
-                  📨 Outlook Web ↗
+                  Outlook Web ↗
                 </a>
               </div>
               <div class="flex flex-wrap gap-2 pt-0.5">
                 <button type="button" onclick="copyLatestInviteText()" class="px-3 py-1.5 rounded-lg bg-white dark:bg-slate-900 border border-emerald-300 dark:border-emerald-500/40 text-emerald-800 dark:text-emerald-200 text-[11px] font-semibold cursor-pointer">
-                  📄 Copiar Mensagem Completa
+                  Copiar Mensagem Completa
                 </button>
                 <a id="latest-invite-mailto" href="#" class="px-3 py-1.5 rounded-lg bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300 text-[11px] font-semibold">
-                  ✉️ App de E-mail
+                  App de E-mail
                 </a>
               </div>
             </div>
@@ -694,7 +684,7 @@
           <div class="flex flex-wrap items-center justify-between gap-2">
             <h3 class="text-xs font-extrabold uppercase tracking-wider text-slate-600 dark:text-slate-300">2. Pessoas Autorizadas</h3>
             <button type="button" onclick="copyApprovedEmailsForNotebookLM()" class="px-3 py-1.5 rounded-lg bg-indigo-500/15 hover:bg-indigo-500/25 text-indigo-700 dark:text-indigo-300 text-[11px] font-bold cursor-pointer">
-              📋 Copiar E-mails Ativos (p/ NotebookLM)
+              Copiar E-mails Ativos (p/ NotebookLM)
             </button>
           </div>
           <div id="authorized-users-list" class="divide-y divide-slate-200 dark:divide-slate-800 rounded-2xl border border-slate-200 dark:border-slate-800 overflow-hidden bg-slate-50/50 dark:bg-slate-950/50"></div>
@@ -703,7 +693,7 @@
         <!-- 3. Configurações Avançadas do Portal (Recolhível) -->
         <details class="group rounded-2xl bg-slate-50 dark:bg-slate-950/70 border border-slate-200 dark:border-slate-800 p-4">
           <summary class="flex items-center justify-between cursor-pointer select-none text-xs font-extrabold uppercase tracking-wider text-slate-600 dark:text-slate-300">
-            <span>⚙️ Configurações Avançadas do Portal</span>
+            <span>Configurações Avançadas do Portal</span>
             <span class="text-[11px] font-semibold text-slate-400">Expandir ▾</span>
           </summary>
           <div class="mt-4 space-y-3.5 pt-3 border-t border-slate-200 dark:border-slate-800">
@@ -731,10 +721,10 @@
               </button>
               <div class="flex flex-wrap gap-2">
                 <button type="button" onclick="openGitHubPublishModal()" class="px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold cursor-pointer">
-                  🚀 Publicar no GitHub
+                  Publicar no GitHub
                 </button>
                 <button type="button" onclick="downloadPublishableHtml()" class="px-3.5 py-2 rounded-xl bg-sky-600 hover:bg-sky-500 text-white text-xs font-bold cursor-pointer">
-                  ⬇️ Baixar HTML
+                  Baixar HTML
                 </button>
               </div>
             </div>
@@ -751,7 +741,7 @@
     <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-3xl w-full max-w-lg p-6 shadow-2xl space-y-5 my-auto">
       <div class="flex items-start justify-between gap-3">
         <div>
-          <h2 class="text-lg font-extrabold text-slate-900 dark:text-white">🌐 Compartilhar Página Web</h2>
+          <h2 class="text-lg font-extrabold text-slate-900 dark:text-white">Compartilhar Página Web</h2>
           <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">Publique gratuitamente em segundos e salve o link público oficial.</p>
         </div>
         <button type="button" onclick="closePublishModal()" class="p-1.5 rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-500 hover:text-slate-900 dark:hover:text-white cursor-pointer">✕</button>
@@ -793,7 +783,7 @@
       <!-- Ações -->
       <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 pt-2 border-t border-slate-200 dark:border-slate-800">
         <button type="button" onclick="downloadPublishableHtml()" class="sm:col-span-2 py-2.5 px-3 rounded-xl bg-sky-600 hover:bg-sky-500 text-white text-xs font-bold cursor-pointer">
-          ⬇️ Baixar index.html Publicável
+          Baixar index.html Publicável
         </button>
         <a href="https://app.netlify.com/drop" target="_blank" rel="noopener noreferrer" class="py-2 px-3 rounded-xl bg-slate-50 dark:bg-slate-950 hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-600 dark:text-slate-300 text-[11px] font-semibold border border-slate-200 dark:border-slate-800 text-center">
           Abrir Netlify Drop ↗
@@ -828,7 +818,7 @@
     <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-3xl w-full max-w-lg p-6 shadow-2xl space-y-4 my-auto">
       <div class="flex items-start justify-between gap-3">
         <div>
-          <h2 class="text-lg font-extrabold text-slate-900 dark:text-white">🚀 Publicar no GitHub (1 Clique)</h2>
+          <h2 class="text-lg font-extrabold text-slate-900 dark:text-white">Publicar no GitHub (1 Clique)</h2>
           <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">Atualiza <code>dados_publicos.json</code> direto no seu repositório para todos os convidados.</p>
         </div>
         <button type="button" onclick="closeGitHubPublishModal()" class="p-1.5 rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-500 hover:text-slate-900 dark:hover:text-white cursor-pointer">✕</button>
@@ -867,7 +857,7 @@
       <div class="flex justify-end gap-2 pt-2 border-t border-slate-200 dark:border-slate-800">
         <button type="button" onclick="closeGitHubPublishModal()" class="px-4 py-2 rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 text-xs font-semibold cursor-pointer">Fechar</button>
         <button id="gh-publish-submit-btn" type="button" onclick="publishDataToGitHub()" class="px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-extrabold cursor-pointer">
-          🚀 Publicar Agora
+          Publicar Agora
         </button>
       </div>
     </div>
@@ -1738,11 +1728,11 @@
       const body =
         `Olá, ${name || 'estudante'}!\n\n` +
         `Seu acesso ao Portal de Estudos RFB foi aprovado.\n\n` +
-        `🔗 Link direto (basta clicar para entrar):\n${magicLink}\n\n` +
-        `🔑 Ou acesse ${cleanBase} e informe:\n` +
+        `Link direto (basta clicar para entrar):\n${magicLink}\n\n` +
+        `Ou acesse ${cleanBase} e informe:\n` +
         `• E-mail: ${email}\n` +
         `• Código: ${code}\n\n` +
-        `📚 NotebookLM: dentro do portal, abra a aba "Plano & NotebookLM" para acessar os cadernos de cada matéria.\n\n` +
+        `NotebookLM: dentro do portal, abra a aba "Plano & NotebookLM" para acessar os cadernos de cada matéria.\n\n` +
         `Bons estudos!`;
       const mailto = `mailto:${encodeURIComponent(email)}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(plainBody)}`;
       const gmailUrl = `https://mail.google.com/mail/u/0/?fs=1&tf=cm&to=${encodeURIComponent(email)}&su=${encodeURIComponent(subject)}&body=${encodeURIComponent(plainBody)}`;
@@ -1880,7 +1870,7 @@
       saveState();
       renderAuthorizedUsersList();
       renderNotebookHub();
-      showToast(revoke ? 'Acesso revogado! Clique em "🚀 Publicar no GitHub" para aplicar para todos.' : 'Acesso reativado! Publique no GitHub para sincronizar.');
+      showToast(revoke ? 'Acesso revogado! Clique em "Publicar no GitHub" para aplicar para todos.' : 'Acesso reativado! Publique no GitHub para sincronizar.');
     }
 
     function copyApprovedEmailsForNotebookLM() {
@@ -2240,7 +2230,7 @@
               <div class="flex items-center gap-2">
                 <a href="${escapeAttr(n.url)}" target="_blank" rel="noopener noreferrer"
                   class="flex-1 flex items-center justify-between gap-2 px-3 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white text-xs font-bold transition-colors">
-                  <span class="truncate">📖 ${escapeHtml(n.title)}</span>
+                  <span class="truncate">${escapeHtml(n.title)}</span>
                   <span class="flex items-center gap-1.5 shrink-0">
                     ${n.level && n.level !== 'all' ? `<span class="px-1.5 py-0.5 rounded bg-white/20 text-[10px]">${lvlLabelShort(String(n.level))}</span>` : ''}
                     <span>↗</span>
@@ -2324,11 +2314,11 @@
             </div>
             <div class="flex flex-wrap gap-2">
               <button type="button" onclick="copyFormulaPrompt('${s.id}')" class="flex-1 py-2 px-3 rounded-xl bg-sky-500/15 hover:bg-sky-500/25 text-sky-700 dark:text-sky-300 text-xs font-bold cursor-pointer">
-                ✨ Prompt FGV (${meta.short.split('•')[0].trim()})
+                Prompt FGV (${meta.short.split('•')[0].trim()})
               </button>
               ${isAdmin ? `
                 <button type="button" onclick="toggleNotebookEditor('${s.id}')" class="py-2 px-3 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 text-xs font-bold cursor-pointer">
-                  ${isEditing ? 'Fechar Edição' : '✏️ Editar Links'}
+                  ${isEditing ? 'Fechar Edição' : 'Editar Links'}
                 </button>
               ` : ''}
             </div>
@@ -2370,25 +2360,13 @@
           : 'px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 cursor-pointer';
       });
 
-      // Estilo filtros de nível
-      ['all', 1, 2, 3].forEach((f) => {
-        const el = document.getElementById(`filter-lvl-${f}`);
-        if (!el) return;
-        const active = state.notebookLevelFilter === f;
-        el.className = active
-          ? 'px-2.5 py-1 rounded-lg text-[11px] font-bold bg-sky-600 text-white cursor-pointer'
-          : 'px-2.5 py-1 rounded-lg text-[11px] font-semibold bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 cursor-pointer';
-      });
-
       const q = (state.notebookSearch || '').trim();
       const filtered = list.filter((s) => {
-        const lvl = getSubjectLevel(s);
         const mod = s.module || 'tarde';
         const modFilter = state.notebookModuleFilter || 'all';
         if (modFilter === 'manha' && mod !== 'manha') return false;
         if (modFilter === 'tarde' && mod !== 'tarde') return false;
         if (modFilter === 'linked' && getSubjectNotebooks(s).length === 0) return false;
-        if (state.notebookLevelFilter !== 'all' && lvl !== state.notebookLevelFilter) return false;
         if (q) {
           const hay = `${s.name} ${s.topics || ''}`.toLowerCase();
           if (!hay.includes(q)) return false;
@@ -2413,7 +2391,7 @@
         htmlOut += `
           <div class="space-y-3">
             <div class="flex items-center justify-between gap-2 px-1">
-              <h3 class="text-sm font-extrabold text-slate-900 dark:text-white">☀️ Manhã — Módulo I (Conhecimentos Básicos)</h3>
+              <h3 class="text-sm font-extrabold text-slate-900 dark:text-white">Manhã — Módulo I (Conhecimentos Básicos)</h3>
               <span class="px-2.5 py-0.5 rounded-full bg-sky-500/15 text-sky-700 dark:text-sky-300 text-[11px] font-bold">${manhaList.length} matérias • ${manhaTotal} Q</span>
             </div>
             <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
@@ -2426,7 +2404,7 @@
         htmlOut += `
           <div class="space-y-3">
             <div class="flex flex-wrap items-center justify-between gap-2 px-1">
-              <h3 class="text-sm font-extrabold text-slate-900 dark:text-white">🌆 Tarde — Módulo II (Conhecimentos Específicos)</h3>
+              <h3 class="text-sm font-extrabold text-slate-900 dark:text-white">Tarde — Módulo II (Conhecimentos Específicos)</h3>
               <span class="px-2.5 py-0.5 rounded-full bg-indigo-500/15 text-indigo-700 dark:text-indigo-300 text-[11px] font-bold">${tardeList.length} matérias • ${tardeTotal} Q + ${isAt ? '1 discursiva (30 pts)' : '2 discursivas (30 pts cada)'}</span>
             </div>
             <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
@@ -2444,7 +2422,7 @@
     function applyTheme() {
       const isDark = state.theme === 'dark';
       document.documentElement.classList.toggle('dark', isDark);
-      document.getElementById('theme-icon').textContent = isDark ? '☀️' : '🌙';
+      document.getElementById('theme-icon').textContent = isDark ? 'Claro' : 'Escuro';
       document.getElementById('theme-label').textContent = isDark ? 'Modo Claro' : 'Modo Escuro';
     }
 
@@ -3047,15 +3025,15 @@
 
         notebookLinksDirty = false;
         renderNotebookHub();
-        setStatus('✅ Publicado no GitHub com sucesso! Em ~1 minuto todos os usuários verão os novos links.', true);
-        showToast('✅ Links publicados no GitHub! Propagando em ~1 min.');
+        setStatus('Publicado no GitHub com sucesso! Em ~1 minuto todos os usuários verão os novos links.', true);
+        showToast('Links publicados no GitHub! Propagando em ~1 min.');
       } catch (err) {
         setStatus(`Erro: ${err.message || 'Falha na comunicação com o GitHub.'}`, false);
         showToast(err.message || 'Erro ao publicar no GitHub.');
       } finally {
         if (btnEl) {
           btnEl.disabled = false;
-          btnEl.textContent = '🚀 Publicar Agora';
+          btnEl.textContent = 'Publicar Agora';
         }
       }
     }
